@@ -248,47 +248,31 @@
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Estoque de Questões (ENEM & Provas)</h2>
             <p class="text-slate-600 text-xs sm:text-sm mt-1">
-              Acumule provas de vários anos, filtre por Área, Disciplina, Ano ou Tema e gere simulados sob medida sem pesar o site.
+              Selecione os pacotes de provas disponíveis, filtre por Área, Disciplina, Ano ou Tema e gere simulados sob medida.
             </p>
           </div>
+
           <div class="flex flex-col sm:flex-row gap-2 shrink-0">
             <button onclick="loadDemoEnemBank()" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
               🧪 Testar Estoque Exemplo
             </button>
             <button onclick="tryLoadRepoManifest(true)" class="min-h-[42px] px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition">
-              🔄 Ler Repositório
+              🔄 Atualizar Provas
             </button>
           </div>
         </div>
 
-        <!-- Painel de Conexão GitHub Pages -->
+        <!-- Painel de Pacotes Disponíveis -->
         <div id="bank-repo-panel" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <p id="bank-repo-status-text" class="text-xs sm:text-sm font-medium text-slate-700">
-              Aguardando leitura de <code>./estoque/manifest.json</code>...
+              Verificando provas disponíveis...
             </p>
             <button id="btn-load-all-manifest" onclick="loadAllManifestEntries()" class="hidden min-h-[36px] px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
-              ⬇ Carregar Todo o Estoque do Site
+              ⬇ Carregar Todas as Provas
             </button>
           </div>
           <div id="bank-manifest-list" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- Importar arquivos manualmente para acumular no estoque -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div id="bank-dropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-5 flex flex-col items-center justify-center text-center bg-slate-50/70 transition cursor-pointer" onclick="document.getElementById('bank-file-input').click()">
-            <input type="file" id="bank-file-input" multiple accept=".json,application/json,text/plain" class="hidden" onchange="handleBankFileSelect(event)" />
-            <p class="font-semibold text-slate-800 text-sm">📦 Adicionar arquivos (.json) ao Estoque</p>
-            <p class="text-xs text-slate-500 mt-1">Você pode selecionar vários arquivos de uma vez (por ano ou área)</p>
-          </div>
-
-          <div class="flex flex-col min-w-0">
-            <label for="bank-json-paste" class="text-xs font-semibold text-slate-700 mb-1.5">Ou cole um JSON de prova/estoque para somar ao banco:</label>
-            <textarea id="bank-json-paste" rows="3" placeholder='{ "tipo": "estoque", "questoes": [...] }' class="w-full rounded-xl border border-slate-300 p-2.5 text-base sm:text-xs font-mono text-slate-700 bg-slate-50 focus:ring-2 focus:ring-indigo-500 outline-none resize-y"></textarea>
-            <button onclick="loadBankFromTextarea()" class="mt-2 w-full min-h-[40px] py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
-              + Somar ao Estoque
-            </button>
-          </div>
         </div>
 
         <div id="bank-msg" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium border"></div>
@@ -300,18 +284,15 @@
           <div>
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">Montar Simulado do Estoque</h3>
             <p id="bank-summary-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Nenhuma questão no estoque ainda. Carregue um arquivo acima ou teste o exemplo.
+              Nenhuma questão carregada ainda. Selecione um pacote acima ou teste o exemplo.
             </p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
             <button onclick="resetBankFilters()" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
               Limpar Filtros
             </button>
-            <button id="btn-export-merged-bank" onclick="exportMergedBankJson()" class="hidden min-h-[38px] px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
-              💾 Exportar Estoque Mesclado (.json)
-            </button>
           </div>
-        </div>
+          </div>
 
         <!-- Grade de Filtros -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -421,58 +402,6 @@
         <!-- Fontes carregadas no estoque -->
         <div id="bank-sources-list" class="hidden pt-3 border-t border-slate-100 flex flex-wrap gap-2"></div>
       </div>
-
-      <!-- Guia Pronto para GitHub Pages -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-1.5">
-              Deploy no GitHub Pages
-            </span>
-            <h3 class="text-lg font-bold text-slate-900">Como organizar seu repositório quando chegar em casa</h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Salve este arquivo como <code>index.html</code> na raiz do repositório e suba as pastas abaixo para o site carregar tudo sob demanda sem ficar pesado.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <button id="btn-copy-manifest" onclick="copyManifestTemplate()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              📋 Copiar manifest.json
-            </button>
-            <button id="btn-copy-enem-q" onclick="copyEnemQuestionTemplate()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
-              📋 Copiar Modelo Questão + Figura
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto leading-relaxed"><code>seu-repositorio/
-├── index.html                   (este arquivo StudyFlow v7)
-├── estoque/
-│   ├── manifest.json            (lista os arquivos disponíveis)
-│   ├── 2023-matematica.json
-│   └── 2023-natureza.json
-└── assets/
-    └── enem/
-        └── 2023/
-            ├── q142.webp        (figuras recortadas da prova)
-            └── q145-alt-a.webp  (figuras em alternativas)</code></pre>
-
-          <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto leading-relaxed"><code>// Exemplo de estoque/manifest.json
-{
-  "versao": 1,
-  "arquivos": [
-    {
-      "titulo": "ENEM 2023 • Matemática",
-      "area": "Matemática",
-      "ano": 2023,
-      "arquivo": "estoque/2023-matematica.json",
-      "totalEstimado": 45
-    }
-  ]
-}</code></pre>
-        </div>
-      </div>
-    </section>
 
     <!-- ==================== VIEW: QUIZ ATIVO ==================== -->
     <section id="view-quiz" class="hidden fade-in space-y-4 sm:space-y-5">
@@ -983,7 +912,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="sm:col-span-2">
           <label for="modal-profile-name" class="text-xs font-semibold text-slate-700 block mb-1">Seu Nome ou Apelido</label>
-          <input id="modal-profile-name" type="text" maxlength="32" placeholder="Ex: Gabriel" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <input id="modal-profile-name" type="text" maxlength="32" placeholder="Digite seu nome ou apelido" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none" />
         </div>
         <div>
           <label for="modal-profile-goal" class="text-xs font-semibold text-slate-700 block mb-1">Meta de Questões</label>
