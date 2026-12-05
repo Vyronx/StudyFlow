@@ -402,6 +402,7 @@
         <!-- Fontes carregadas no estoque -->
         <div id="bank-sources-list" class="hidden pt-3 border-t border-slate-100 flex flex-wrap gap-2"></div>
       </div>
+    </section>
 
     <!-- ==================== VIEW: QUIZ ATIVO ==================== -->
     <section id="view-quiz" class="hidden fade-in space-y-4 sm:space-y-5">
@@ -3465,7 +3466,7 @@
       }
     }
 
-    // ==================== ESTOQUE DE QUESTÕES (ENEM, FILTROS & GITHUB PAGES) ====================
+    // ==================== ESTOQUE DE QUESTÕES (ENEM & FILTROS) ====================
     function showBankMsg(msg, isError = false) {
       const el = document.getElementById('bank-msg');
       if (!el) return;
@@ -3514,85 +3515,6 @@
       updateNavIndicators();
       renderBankView();
       return { added, skipped, total: appState.bankQuestions.length };
-    }
-
-    const bankDropzone = document.getElementById('bank-dropzone');
-    if (bankDropzone) {
-      bankDropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        bankDropzone.classList.add('dropzone-active');
-      });
-      bankDropzone.addEventListener('dragleave', () => {
-        bankDropzone.classList.remove('dropzone-active');
-      });
-      bankDropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        bankDropzone.classList.remove('dropzone-active');
-        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          readBankFiles(e.dataTransfer.files);
-        }
-      });
-    }
-
-    function handleBankFileSelect(event) {
-      const files = event.target.files;
-      if (files && files.length > 0) {
-        readBankFiles(files);
-      }
-      event.target.value = '';
-    }
-
-    function readBankFiles(files) {
-      let totalAdded = 0;
-      let totalSkipped = 0;
-      let processed = 0;
-      const totalFiles = files.length;
-
-      Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          try {
-            const cleaned = e.target.result
-              .replace(/^```json\s*/i, '')
-              .replace(/^```\s*/i, '')
-              .replace(/```\s*$/i, '')
-              .trim();
-            const parsed = JSON.parse(cleaned);
-            const res = addQuestionsToBank(parsed, file.name);
-            totalAdded += res.added;
-            totalSkipped += res.skipped;
-          } catch (err) {
-            showBankMsg(`Erro em "${file.name}": ${err.message}`, true);
-          } finally {
-            processed++;
-            if (processed === totalFiles) {
-              showBankMsg(`✓ ${totalAdded} questão(ões) somada(s) ao estoque (${totalSkipped} repetida(s) ignorada(s)). Total no banco: ${appState.bankQuestions.length}.`, false);
-            }
-          }
-        };
-        reader.readAsText(file, 'UTF-8');
-      });
-    }
-
-    function loadBankFromTextarea() {
-      const raw = document.getElementById('bank-json-paste').value.trim();
-      if (!raw) {
-        showBankMsg('Cole o JSON de questões antes de somar ao estoque.', true);
-        return;
-      }
-      try {
-        const cleaned = raw
-          .replace(/^```json\s*/i, '')
-          .replace(/^```\s*/i, '')
-          .replace(/```\s*$/i, '')
-          .trim();
-        const parsed = JSON.parse(cleaned);
-        const res = addQuestionsToBank(parsed, parsed.modulo || parsed.titulo || 'JSON Colado');
-        document.getElementById('bank-json-paste').value = '';
-        showBankMsg(`✓ ${res.added} questão(ões) adicionada(s) ao estoque (${res.skipped} já existente(s)). Total: ${res.total}.`, false);
-      } catch (err) {
-        showBankMsg('Erro ao ler JSON para o estoque: ' + err.message, true);
-      }
     }
 
     function loadDemoEnemBank() {
@@ -3713,28 +3635,28 @@
       if (!window.location.protocol.startsWith('http')) {
         appState.bankRepoStatus = 'local';
         if (statusEl) {
-          statusEl.innerHTML = '📁 <strong>Modo offline/preview:</strong> quando subir no GitHub Pages, o site lerá <code>./estoque/manifest.json</code> automaticamente. Por enquanto, carregue ou teste os arquivos abaixo.';
+          statusEl.innerHTML = '📁 <strong>Modo offline/preview:</strong> as provas do catálogo carregam automaticamente quando o site está publicado. Por enquanto, clique em <strong>Testar Estoque Exemplo</strong>.';
         }
         return;
       }
 
       try {
-        if (statusEl) statusEl.textContent = '🔄 Verificando ./estoque/manifest.json no repositório...';
+        if (statusEl) statusEl.textContent = '🔄 Buscando catálogo de provas...';
         const resp = await fetch('./estoque/manifest.json', { cache: 'no-store' });
-        if (!resp.ok) throw new Error('manifest.json não encontrado neste endereço.');
+        if (!resp.ok) throw new Error('Catálogo de provas indisponível neste endereço.');
         const manifest = await resp.json();
         const entries = Array.isArray(manifest.arquivos) ? manifest.arquivos : [];
         appState.bankManifest = entries;
         appState.bankRepoStatus = 'connected';
 
         if (entries.length === 0) {
-          statusEl.textContent = '🌐 manifest.json encontrado, mas a lista "arquivos" está vazia.';
+          statusEl.textContent = '📚 Nenhum pacote de provas disponível no momento.';
           listEl.classList.add('hidden');
           loadAllBtn.classList.add('hidden');
           return;
         }
 
-        statusEl.innerHTML = `🌐 <strong>Repositório conectado!</strong> ${entries.length} pacote(s) prontos para carregar sob demanda.`;
+        statusEl.innerHTML = `🌐 <strong>Catálogo disponível!</strong> ${entries.length} pacote(s) pronto(s) para carregar sob demanda.`;
         loadAllBtn.classList.remove('hidden');
         listEl.classList.remove('hidden');
         listEl.innerHTML = entries.map((item, idx) => `
@@ -3752,8 +3674,8 @@
         appState.bankRepoStatus = 'not_found';
         if (statusEl) {
           statusEl.innerHTML = manualTrigger
-            ? 'ℹ️ <code>./estoque/manifest.json</code> ainda não existe neste servidor. Crie a pasta <code>estoque/</code> no GitHub Pages ou carregue JSONs manualmente abaixo.'
-            : '📁 Suba <code>estoque/manifest.json</code> no seu GitHub Pages para carregamento automático, ou carregue seus arquivos manualmente abaixo.';
+            ? 'ℹ️ Nenhum pacote de provas encontrado no momento. Você pode usar <strong>Testar Estoque Exemplo</strong>.'
+            : '📁 Catálogo de provas indisponível no momento. Clique em <strong>Testar Estoque Exemplo</strong> para experimentar.';
         }
         if (listEl) listEl.classList.add('hidden');
         if (loadAllBtn) loadAllBtn.classList.add('hidden');
@@ -3789,18 +3711,16 @@
           }
         } catch (e) {}
       }
-      showBankMsg(`✓ Todo o estoque do repositório foi carregado (+${totalAdded} questões). Total: ${appState.bankQuestions.length}.`, false);
+      showBankMsg(`✓ Todas as provas disponíveis foram carregadas (+${totalAdded} questões). Total: ${appState.bankQuestions.length}.`, false);
     }
 
     function renderBankView() {
       const total = appState.bankQuestions.length;
       const summaryEl = document.getElementById('bank-summary-subtitle');
-      const mergeBtn = document.getElementById('btn-export-merged-bank');
       const sourcesEl = document.getElementById('bank-sources-list');
 
       if (total === 0) {
-        summaryEl.textContent = 'Nenhuma questão no estoque ainda. Carregue arquivos acima ou clique em "Testar Estoque Exemplo".';
-        mergeBtn.classList.add('hidden');
+        summaryEl.textContent = 'Nenhuma questão carregada ainda. Selecione um pacote acima ou clique em "Testar Estoque Exemplo".';
         sourcesEl.classList.add('hidden');
       } else {
         const unseen = appState.bankQuestions.filter(q => !appState.questionStats[getQuestionKey(q)]).length;
@@ -3808,11 +3728,10 @@
           const st = appState.questionStats[getQuestionKey(q)];
           return st && st.misses > 0;
         }).length;
-        summaryEl.textContent = `${total} questão(ões) no estoque • ${unseen} inéditas • ${missed} com erros registrados`;
-        mergeBtn.classList.remove('hidden');
+        summaryEl.textContent = `${total} questão(ões) carregadas • ${unseen} inéditas • ${missed} com erros registrados`;
 
         sourcesEl.classList.remove('hidden');
-        sourcesEl.innerHTML = `<span class="text-xs font-semibold text-slate-500 self-center">Lotes no estoque:</span>` +
+        sourcesEl.innerHTML = `<span class="text-xs font-semibold text-slate-500 self-center">Pacotes ativos:</span>` +
           appState.bankSources.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(s)}</span>`).join('');
       }
 
@@ -3952,88 +3871,6 @@
       };
 
       startModule(moduleObj, selected, false);
-    }
-
-    function exportMergedBankJson() {
-      if (appState.bankQuestions.length === 0) return;
-      const payload = {
-        tipo: 'estoque',
-        versao: 1,
-        exportadoEm: new Date().toISOString(),
-        total: appState.bankQuestions.length,
-        questoes: appState.bankQuestions
-      };
-      const jsonStr = JSON.stringify(payload, null, 2);
-      try {
-        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `studyflow-estoque-mesclado-${appState.bankQuestions.length}q.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (e) {}
-      showBankMsg(`💾 Arquivo mesclado com ${appState.bankQuestions.length} questões gerado!`, false);
-    }
-
-    function copyManifestTemplate() {
-      const tpl = {
-        versao: 1,
-        arquivos: [
-          {
-            titulo: 'ENEM 2023 • Matemática',
-            area: 'Matemática',
-            ano: 2023,
-            arquivo: 'estoque/2023-matematica.json',
-            totalEstimado: 45
-          },
-          {
-            titulo: 'ENEM 2023 • Ciências da Natureza',
-            area: 'Ciências da Natureza',
-            ano: 2023,
-            arquivo: 'estoque/2023-natureza.json',
-            totalEstimado: 45
-          }
-        ]
-      };
-      copyTextToClipboard(JSON.stringify(tpl, null, 2), 'btn-copy-manifest', '📋 Copiar manifest.json');
-    }
-
-    function copyEnemQuestionTemplate() {
-      const tpl = {
-        tipo: 'estoque',
-        versao: 1,
-        questoes: [
-          {
-            id: 'enem-2023-142',
-            ano: 2023,
-            dia: 2,
-            area: 'Matemática',
-            disciplina: 'Matemática',
-            topico: 'Geometria Espacial',
-            habilidade: 'H8',
-            dificuldade: 'media',
-            enunciadoAntes: 'Texto de apoio opcional antes da figura...',
-            imagens: [
-              {
-                src: 'assets/enem/2023/q142.webp',
-                legenda: 'Fonte: INEP 2023'
-              }
-            ],
-            pergunta: 'Enunciado principal da questão?',
-            alternativas: [
-              'Alternativa A em texto simples',
-              { texto: 'Alternativa B com imagem', imagem: 'assets/enem/2023/q142-b.webp' }
-            ],
-            correta: 0,
-            dica: 'Dica opcional',
-            explicacao: 'Resolução comentada.'
-          }
-        ]
-      };
-      copyTextToClipboard(JSON.stringify(tpl, null, 2), 'btn-copy-enem-q', '📋 Copiar Modelo Questão + Figura');
     }
 
     // Inicialização da tela
