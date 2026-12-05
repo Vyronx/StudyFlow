@@ -1,0 +1,12 @@
+{
+  "versao": 1,
+  "arquivos": [
+    {
+      "titulo": "ENEM 2026 • Dia 1 (Caderno Azul)",
+      "area": "Linguagens e Humanas",
+      "ano": 2026,
+      "arquivo": "estoque/2026-d1-cazul-completo-95q.json",
+      "totalEstimado": 95
+    }
+  ]
+}
