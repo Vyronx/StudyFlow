@@ -1,12 +1,25 @@
 {
-  "versao": 1,
-  "arquivos": [
-    {
-      "titulo": "ENEM 2026 • Dia 1 (Caderno Azul)",
-      "area": "Linguagens e Humanas",
-      "ano": 2026,
-      "arquivo": "estoque/2026-d1-cazul-completo-95q.json",
-      "totalEstimado": 95
-    }
-  ]
+  "id": "novo-pacote",
+  "titulo": "Sem título",
+  "cor": "#4f46e5",
+  "arquivo": "novo-pacote.json",
+  "total": 185,
+  "ano": 2026,
+  "materias": [
+    "Inglês",
+    "Espanhol",
+    "Artes",
+    "Português",
+    "Literatura",
+    "Educação Física",
+    "Geografia",
+    "História",
+    "Filosofia",
+    "Sociologia",
+    "Química",
+    "Biologia",
+    "Física",
+    "Matemática"
+  ],
+  "atualizadoEm": "2026-12-07"
 }

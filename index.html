@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<head><script src="https://cdn.tailwindcss.com"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudyFlow — Simulador de Estudos Modular</title>
@@ -390,8 +390,20 @@
               <option value="30">30 questões</option>
               <option value="45">45 questões (bloco ENEM)</option>
               <option value="90">90 questões (1 dia ENEM)</option>
+              <option value="180">180 questões (2 dias ENEM)</option>
               <option value="all">Todas as filtradas</option>
             </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5 justify-center">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="bank-shuffle-q" class="w-4 h-4 rounded border-slate-300 text-indigo-600" />
+              <span>Embaralhar questões</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="bank-shuffle-a" class="w-4 h-4 rounded border-slate-300 text-indigo-600" />
+              <span>Embaralhar alternativas</span>
+            </label>
           </div>
 
           <button id="btn-start-bank-quiz" onclick="generateQuizFromBank()" disabled class="min-h-[42px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-bold transition shadow-sm">
@@ -712,7 +724,7 @@
         <!-- Aviso de alterações não exportadas -->
         <div id="profile-unsaved-alert" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p class="text-xs sm:text-sm text-amber-900 font-medium">
-            ⚠️ Você respondeu novas questões ou alterou módulos nesta sessão. Exporte seu perfil antes de fechar a página para manter tudo salvo!
+            ⚠️ Há alterações ainda não exportadas. O navegador salva sozinho, mas baixe o backup (.json) de vez em quando.
           </p>
           <button onclick="exportProfileJson()" class="shrink-0 min-h-[38px] px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
             💾 Salvar Progresso Agora
@@ -839,6 +851,8 @@
             </div>
             <textarea id="profile-export-preview" readonly rows="3" placeholder="Clique em Copiar ou Baixar Perfil para gerar seu código completo de backup aqui..." class="w-full rounded-xl border border-slate-200 p-2.5 text-xs font-mono text-slate-600 bg-slate-50 outline-none resize-y"></textarea>
           </div>
+          <button onclick="clearAutosave()" class="min-h-[34px] px-3 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">🗑 Apagar salvamento automático deste navegador</button>
+          <span id="autosave-status" class="text-[11px] text-slate-500 ml-2"></span>
           <div id="profile-export-msg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"></div>
         </div>
 
@@ -853,7 +867,6 @@
               Envie seu arquivo <code>.json</code> exportado anteriormente ou cole o código de backup do perfil para restaurar tudo na hora.
             </p>
           </div>
-
           <div id="profile-dropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-4 min-h-[110px] flex flex-col items-center justify-center text-center bg-slate-50/70 transition cursor-pointer" onclick="document.getElementById('profile-file-input').click()">
             <input type="file" id="profile-file-input" accept=".json,application/json,text/plain" class="hidden" onchange="handleProfileFileSelect(event)" />
             <p class="font-semibold text-slate-800 text-sm">📂 Toque ou arraste seu arquivo de perfil (.json)</p>
@@ -1181,6 +1194,7 @@
         "Regras técnicas OBRIGATÓRIAS (JSON válido):",
         "- Responda APENAS com o JSON válido pronto para copiar.",
         "- 'correta' deve ser um número inteiro começando em 0 (0 = 1ª opção, 1 = 2ª, 2 = 3ª, 3 = 4ª).",
+        "- 'id' deve ser um número inteiro sequencial (1, 2, 3...), nunca texto.",
         "- Não deixe vírgula sobrando após o último item e use aspas simples (' ') dentro dos textos se precisar.",
         "",
         "Modelo exato:",
@@ -1233,6 +1247,7 @@
     }
 
     function updateNavIndicators() {
+      scheduleAutosave();
       const loadedBadge = document.getElementById('badge-loaded-count');
       if (appState.loadedModules.length > 0) {
         loadedBadge.textContent = appState.loadedModules.length;
@@ -1356,7 +1371,7 @@
         if (data && !Array.isArray(data) && (data.tipo === 'estoque' || data.isStock === true)) {
           const added = addQuestionsToBank(data, data.titulo || data.modulo || 'Arquivo de Estoque');
           showView('bank');
-          showBankMsg(`✓ ${added.added} questão(ões) adicionada(s) ao Estoque (${added.skipped} já existentes).`, false);
+          showBankMsg(`${added.rejected.length ? '⚠' : '✓'} Estoque: ${bankResultText(added)}.`, added.rejected.length > 0);
           return;
         }
 
@@ -1397,11 +1412,11 @@
       return copy;
     }
 
-    function prepareQuestions(rawQuestions) {
-      const shuffleQ = document.getElementById('opt-shuffle-q').checked;
-      const shuffleA = document.getElementById('opt-shuffle-a').checked;
+    function prepareQuestions(rawQuestions, opts = null) {
+      const shuffleQ = opts ? opts.shuffleQ : document.getElementById('opt-shuffle-q').checked;
+      const shuffleA = opts ? opts.shuffleA : document.getElementById('opt-shuffle-a').checked;
 
-      let list = rawQuestions.map(q => {
+      let list = rawQuestions.filter(q => !q.anulada).map(q => {
         const cloned = {
           ...q,
           imagens: Array.isArray(q.imagens) ? q.imagens.map(img => typeof img === 'object' ? { ...img } : img) : [],
@@ -1475,6 +1490,7 @@
         rec.elapsedSec = 0;
         rec.answersLog = [];
         rec.historyId = null;
+        rec.lastSnapshot = null;
         rec.isRetryMissed = isRetryMissed;
       }
 
@@ -1483,6 +1499,7 @@
     }
 
     function syncActiveModuleState() {
+      scheduleAutosave();
       const rec = getActiveModuleRecord();
       if (!rec) return;
       rec.questions = appState.questions;
@@ -1509,7 +1526,7 @@
     }
 
     function startModule(moduleObj, customQuestions = null, isRetryMissed = false) {
-      const prepared = prepareQuestions(customQuestions || moduleObj.questoes);
+      const prepared = prepareQuestions(customQuestions || moduleObj.questoes, moduleObj.shuffleOpts || null);
       registerOrUpdateModuleRecord(moduleObj, prepared, isRetryMissed);
 
       appState.currentModule = moduleObj;
@@ -1721,6 +1738,7 @@
     }
 
     function deleteLoadedModule(uid) {
+      if (!confirm('Excluir este módulo e o histórico dele? As estatísticas por questão são mantidas.')) return;
       appState.loadedModules = appState.loadedModules.filter(m => m.uid !== uid);
       appState.history = appState.history.filter(h => h.uid !== uid);
       document.getElementById('badge-modules-count').textContent = appState.history.length;
@@ -2004,7 +2022,7 @@
       const snapshot = {
         id: appState.currentHistoryId,
         uid: appState.activeModuleUid,
-        timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        timestamp: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
         materia: appState.currentModule.materia || 'Estudo',
         modulo: appState.currentModule.modulo || 'Módulo',
         total: totalAnswered,
@@ -2305,9 +2323,9 @@
       if (entries.length === 0) {
         weakEl.innerHTML = `<p class="text-sm text-slate-500">Os tópicos aparecerão após concluir um módulo.</p>`;
       } else {
-        entries.forEach(item => {
+        weakEl.innerHTML = entries.map(item => {
           const color = item.pct >= 70 ? 'bg-emerald-500' : item.pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
-          weakEl.innerHTML += `
+          return `
             <div class="p-3 rounded-xl border border-slate-200 bg-white">
               <div class="flex justify-between gap-2 text-xs font-semibold mb-1.5">
                 <span class="text-slate-800 break-words">${escapeHtml(item.topic)}</span>
@@ -2318,7 +2336,7 @@
               </div>
             </div>
           `;
-        });
+        }).join('');
       }
     }
 
@@ -2378,9 +2396,11 @@
       }
       if (document.getElementById('view-quiz').classList.contains('hidden')) return;
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (appState.isPaused) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       if (!appState.answered) {
-        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
         const idx = keyMap[e.key.toLowerCase()];
         if (idx !== undefined && idx < appState.questions[appState.currentIndex].alternativas.length) {
           selectOption(idx);
@@ -2440,24 +2460,51 @@
       return String(alt.texto || alt.legenda || alt.imagem || (alt.svg ? '[Figura SVG]' : ''));
     }
 
-    function getQuestionKey(q) {
-      const text = (q.pergunta || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      const rawCorrect = q.alternativas && q.alternativas[q.correta] !== undefined ? q.alternativas[q.correta] : '';
-      const correctAns = getAltLabel(rawCorrect).trim().toLowerCase().replace(/\s+/g, ' ');
-      return 'q_' + hashString(text + '||' + correctAns);
+    const STABLE_ID_RE = /^[a-z0-9]+(?:[-_][a-z0-9]+){2,}$/i; // ex.: enem-2026-d1-q01, enem-demo-2023-142
+
+function getQuestionKey(q) {
+    if (q && typeof q.id === 'string' && STABLE_ID_RE.test(q.id.trim())) return 'id_' + q.id.trim();
+  return getLegacyQuestionKey(q);
+}
+
+// Converte progresso antigo (chave por hash) para a chave por id
+function migrateLegacyStats(list) {
+  (list || []).forEach(q => {
+    const nk = getQuestionKey(q);
+    if (!nk.startsWith('id_')) return;
+    const lk = getLegacyQuestionKey(q);
+    if (appState.questionStats[lk] && !appState.questionStats[nk]) {
+      appState.questionStats[nk] = appState.questionStats[lk];
+      delete appState.questionStats[lk];
     }
+  });
+}
+
+function getLegacyQuestionKey(q) {
+  const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const label = (a) => {
+    if (typeof a === 'string') return norm(a);
+    if (!a || typeof a !== 'object') return '';
+    return norm(a.texto || a.legenda || a.imagem || (a.svg ? 'svg:' + hashString(a.svg) : ''));
+  };
+  const alts = (q.alternativas || []).map(label);
+  const correct = alts[q.correta] !== undefined ? alts[q.correta] : '';
+  const ctx = norm(q.enunciadoAntes).slice(0, 160);
+  return 'q_' + hashString([q.ano || '', q.dia || '', norm(q.pergunta), ctx, [...alts].sort().join('|'), correct].join('||'));
+}
 
     function normalizeQuestion(q, idx, defaultMeta = {}) {
       if (!q || !q.pergunta || !Array.isArray(q.alternativas) || q.alternativas.length < 2) {
         throw new Error(`Questão ${idx + 1} está sem enunciado ou alternativas válidas.`);
       }
-      let corretaIdx = q.correta;
+      const isAnulada = q.anulada === true || q.correta === -1;
+      let corretaIdx = isAnulada ? -1 : q.correta;
       if (typeof corretaIdx === 'string') {
         const letter = corretaIdx.trim().toUpperCase();
         const map = { A: 0, B: 1, C: 2, D: 3, E: 4 };
         corretaIdx = map[letter] !== undefined ? map[letter] : parseInt(corretaIdx, 10);
       }
-      if (typeof corretaIdx !== 'number' || isNaN(corretaIdx) || corretaIdx < 0 || corretaIdx >= q.alternativas.length) {
+      if (!isAnulada && (typeof corretaIdx !== 'number' || isNaN(corretaIdx) || corretaIdx < 0 || corretaIdx >= q.alternativas.length)) {
         throw new Error(`Questão ${idx + 1} possui índice 'correta' inválido.`);
       }
 
@@ -2470,13 +2517,13 @@
           if (typeof item === 'string') {
             const trimmed = item.trim();
             if (!trimmed) return null;
-            if (trimmed.startsWith('<svg')) return { svg: trimmed, src: '', legenda: '' };
+            if (trimmed.startsWith('<svg')) return { svg: sanitizeSvg(trimmed), src: '', legenda: '' };
             return { src: trimmed, svg: '', legenda: '' };
           }
           if (item && typeof item === 'object') {
             return {
               src: item.src || item.url || '',
-              svg: item.svg || '',
+              svg: sanitizeSvg(item.svg || ''),
               legenda: item.legenda || item.caption || ''
             };
           }
@@ -2490,15 +2537,15 @@
           return {
             texto: alt.texto || '',
             imagem: alt.imagem || alt.src || '',
-            svg: alt.svg || '',
+            svg: sanitizeSvg(alt.svg || ''),
             legenda: alt.legenda || ''
           };
         }
         return String(alt);
       });
 
-      const anoVal = q.ano || defaultMeta.ano || null;
-      const diaVal = q.dia || defaultMeta.dia || null;
+      const anoVal = q.ano || defaultMeta.ano || ((String(q.id || '').match(/-(\d{4})-d\d/) || [])[1]) || null;
+      const diaVal = q.dia || defaultMeta.dia || ((String(q.id || '').match(/-d(\d)-q/) || [])[1]) || null;
       const rawLang = String(q.idioma || defaultMeta.idioma || '').trim().toLowerCase();
       const discLower = String(q.disciplina || defaultMeta.disciplina || '').trim().toLowerCase();
       let idiomaNorm = '';
@@ -2511,13 +2558,14 @@
         id: q.id || idx + 1,
         ano: anoVal ? Number(anoVal) : null,
         dia: diaVal ? Number(diaVal) : null,
-        idioma: idiomaNorm,
+        idioma: idiomaNorm || (/-en$/i.test(String(q.id || '')) ? 'Inglês' : /-es$/i.test(String(q.id || '')) ? 'Espanhol' : ''),
+        anulada: isAnulada,
 
         area: q.area || defaultMeta.area || defaultMeta.materia || 'Estudo Geral',
         disciplina: q.disciplina || defaultMeta.disciplina || q.area || defaultMeta.area || 'Geral',
         topico: q.topico || 'Geral',
         habilidade: q.habilidade || '',
-        dificuldade: (q.dificuldade || 'media').toLowerCase(),
+        dificuldade: String(q.dificuldade || 'media').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
         enunciadoAntes: q.enunciadoAntes || q.contexto || '',
         imagens,
         pergunta: q.pergunta,
@@ -2562,7 +2610,7 @@
             <img src="${safeSrc}" alt="${escapeHtml(item.legenda || 'Figura ' + (idx + 1))}"
               loading="lazy"
               onclick="openImageZoom(decodeURIComponent('${srcEncoded}'), decodeURIComponent('${capEncoded}'), '')"
-              onerror="handleQuestionImgError(this, '${safeSrc}')"
+              onerror="handleQuestionImgError(this)"
               class="${maxH} w-auto max-w-full rounded-lg object-contain cursor-zoom-in bg-white" />
             ${capHtml}
             <span class="text-[10px] font-semibold text-indigo-600 mt-1">🔍 Toque na imagem para ampliar</span>
@@ -2595,7 +2643,7 @@
             <img src="${safeSrc}" alt="${escapeHtml(altItem.texto || 'Alternativa')}"
               loading="lazy"
               onclick="event.stopPropagation(); openImageZoom(decodeURIComponent('${srcEncoded}'), 'Alternativa (imagem)', '')"
-              onerror="handleQuestionImgError(this, '${safeSrc}')"
+              onerror="handleQuestionImgError(this)"
               class="max-h-36 w-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain cursor-zoom-in" />
           </div>
         `;
@@ -2603,7 +2651,31 @@
       return textHtml + mediaHtml;
     }
 
-    function handleQuestionImgError(imgEl, expectedPath) {
+    function sanitizeSvg(str) {
+  if (!str) return '';
+  try {
+    const t = document.createElement('template');
+    t.innerHTML = str;
+    t.content.querySelectorAll(
+      'script,foreignObject,iframe,object,embed,animate,set,animateMotion,animateTransform'
+    ).forEach(n => n.remove());
+    t.content.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(a => {
+        const n = a.name.toLowerCase();
+        const v = a.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+        const isHref = n === 'href' || n === 'xlink:href';
+        if (n.startsWith('on') ||
+            (isHref && (v.startsWith('javascript:') || v.startsWith('data:text') || v.startsWith('vbscript:')))) {
+          el.removeAttribute(a.name);
+        }
+      });
+    });
+    return t.innerHTML;
+  } catch (e) { return ''; }
+}
+
+function handleQuestionImgError(imgEl) {
+      const expectedPath = imgEl.getAttribute('src') || '';
       const parent = imgEl.parentElement;
       if (!parent || imgEl.dataset.handled) return;
       imgEl.dataset.handled = '1';
@@ -3061,6 +3133,10 @@
     }
 
     function buildProfileExportPayload() {
+      return packExportPayload(buildRawProfilePayload());
+    }
+
+    function buildRawProfilePayload() {
       if (!appState.profile) {
         const codes = generateUniqueProfileCodes();
         const now = new Date().toISOString();
@@ -3430,6 +3506,7 @@
           .replace(/```\s*$/i, '')
           .trim();
         const data = JSON.parse(cleaned);
+        if (data && data.profile) Object.assign(data, unpackImportedData(data));
         if (!data || !data.profile || !data.profile.profileId) {
           throw new Error('Arquivo inválido: não contém um perfil válido do StudyFlow.');
         }
@@ -3443,6 +3520,21 @@
         appState.questionStats = data.questionStats && typeof data.questionStats === 'object' ? data.questionStats : {};
         appState.loadedModules = Array.isArray(data.loadedModules) ? data.loadedModules : [];
         appState.history = Array.isArray(data.history) ? data.history : [];
+        // zera o estado da sessão anterior
+        appState.questions = []; appState.answersLog = []; appState.currentIndex = 0;
+        appState.hits = 0; appState.misses = 0; appState.streak = 0; appState.bestStreak = 0;
+        appState.hintsUsed = 0; appState.currentHistoryId = null;
+        // higieniza campos usados em onclick/innerHTML
+        appState.profile.internalNumber = Number(appState.profile.internalNumber) || 0;
+        appState.loadedModules.forEach(r => { r.uid = String(r.uid || '').replace(/[^\w-]/g, ''); });
+        appState.history.forEach(h => {
+          h.uid = String(h.uid || '').replace(/[^\w-]/g, '');
+          h.timestamp = String(h.timestamp || '').replace(/[<>&"']/g, '');
+        });
+        migrateLegacyStats(appState.bankQuestions);
+               migrateLegacyStats(appState.loadedModules.flatMap(r => r.questions || []));
+        sanitizeStoredQuestions();
+        refreshStoredQuestions(appState.bankQuestions);
         appState.activeModuleUid = null;
         appState.currentModule = null;
         appState.unsavedChanges = false;
@@ -3474,48 +3566,157 @@
       el.className = `p-3.5 rounded-xl text-xs sm:text-sm font-medium border ${isError ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`;
       el.classList.remove('hidden');
     }
+	
+	const dc = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
+
+function altSig(a) {
+  if (typeof a === 'string') return 't:' + a.trim().toLowerCase();
+  if (!a || typeof a !== 'object') return '';
+  return 'o:' + [a.texto, a.legenda, a.imagem, a.svg ? hashString(a.svg) : '']
+    .map(x => String(x || '').trim().toLowerCase()).join('|');
+}
+
+function sameQuestionContent(a, b) {
+  return JSON.stringify({ ...a, sourceName: '' }) === JSON.stringify({ ...b, sourceName: '' });
+}
+
+// Percorre toda cópia de questão guardada no perfil (módulos, logs, histórico), uma vez por objeto
+function forEachStoredQuestion(fn) {
+  const seen = new Set();
+  const visit = (q) => {
+    if (q && typeof q === 'object' && !seen.has(q)) { seen.add(q); fn(q); }
+  };
+  const visitLog = (log) => (log || []).forEach(e => visit(e && e.question));
+  (appState.loadedModules || []).forEach(r => {
+    (r.questions || []).forEach(visit);
+    visitLog(r.answersLog);
+    if (r.lastSnapshot) visitLog(r.lastSnapshot.answersLog);
+    if (r.moduleObj && Array.isArray(r.moduleObj.questoes)) r.moduleObj.questoes.forEach(visit);
+  });
+  (appState.history || []).forEach(h => visitLog(h.answersLog));
+  (appState.questions || []).forEach(visit);
+  visitLog(appState.answersLog);
+}
+
+function sanitizeStoredQuestions() {
+  forEachStoredQuestion(q => {
+    (q.imagens || []).forEach(im => { if (im && im.svg) im.svg = sanitizeSvg(im.svg); });
+    (q.alternativas || []).forEach(a => {
+      if (a && typeof a === 'object' && a.svg) a.svg = sanitizeSvg(a.svg);
+    });
+  });
+}
+
+// Atualiza uma cópia antiga com a versão corrigida, preservando a ordem embaralhada das alternativas
+function mergeFreshQuestion(old, fresh) {
+  const before = JSON.stringify(old);
+  ['pergunta', 'enunciadoAntes', 'imagens', 'explicacao', 'dica', 'topico',
+   'habilidade', 'dificuldade', 'disciplina', 'area'].forEach(f => { old[f] = dc(fresh[f]); });
+
+  if (!old.anulada && !fresh.anulada && Array.isArray(old.alternativas)) {
+    const oldSig = old.alternativas.map(altSig);
+    const pool = fresh.alternativas.map(altSig);
+    const order = oldSig.map(s => {
+      const j = pool.indexOf(s);
+      if (j >= 0) pool[j] = null;
+      return j;
+    });
+    if (oldSig.length === pool.length && order.every(j => j >= 0)) {
+      old.alternativas = order.map(j => dc(fresh.alternativas[j]));
+      old.correta = order.indexOf(fresh.correta);
+    }
+  }
+  return JSON.stringify(old) !== before;
+}
+
+function refreshStoredQuestions(freshList) {
+  const byKey = new Map();
+  (freshList || []).forEach(q => { if (q && !q.anulada) byKey.set(getQuestionKey(q), q); });
+  if (byKey.size === 0) return 0;
+  let changed = 0;
+  forEachStoredQuestion(q => {
+    const f = byKey.get(getQuestionKey(q));
+    if (f && mergeFreshQuestion(q, f)) changed++;
+  });
+  return changed;
+}
+
+function bankResultText(res) {
+  let t = `+${res.added} novas`;
+  if (res.updated) t += `, ${res.updated} atualizadas`;
+  t += `, ${res.skipped} sem mudança`;
+  if (res.refreshed) t += `, ${res.refreshed} cópia(s) em módulos corrigida(s)`;
+  if (res.rejected.length) {
+    t += `. ⚠ ${res.rejected.length} rejeitada(s): ` + res.rejected.slice(0, 3).join(' | ') +
+      (res.rejected.length > 3 ? ' …' : '');
+  }
+  return t;
+}
 
     function addQuestionsToBank(rawData, sourceLabel = 'Lote Manual') {
-      const list = Array.isArray(rawData)
-        ? rawData
-        : (rawData && Array.isArray(rawData.questoes) ? rawData.questoes : null);
-      if (!list || list.length === 0) {
-        throw new Error('O arquivo não possui questões válidas na lista "questoes".');
-      }
+  const list = Array.isArray(rawData)
+    ? rawData
+    : (rawData && Array.isArray(rawData.questoes) ? rawData.questoes : null);
+  if (!list || list.length === 0) {
+    throw new Error('O arquivo não possui questões válidas na lista "questoes".');
+  }
 
-      const defaultMeta = {
-        ano: !Array.isArray(rawData) ? rawData.ano : null,
-        dia: !Array.isArray(rawData) ? rawData.dia : null,
-        idioma: !Array.isArray(rawData) ? rawData.idioma : '',
-        area: !Array.isArray(rawData) ? (rawData.area || rawData.materia) : 'Estudo Geral',
-        disciplina: !Array.isArray(rawData) ? rawData.disciplina : '',
-        sourceName: sourceLabel
-      };
+  const defaultMeta = {
+    ano: !Array.isArray(rawData) ? rawData.ano : null,
+    dia: !Array.isArray(rawData) ? rawData.dia : null,
+    idioma: !Array.isArray(rawData) ? rawData.idioma : '',
+    area: !Array.isArray(rawData) ? (rawData.area || rawData.materia) : 'Estudo Geral',
+    disciplina: !Array.isArray(rawData) ? rawData.disciplina : '',
+    sourceName: sourceLabel
+  };
 
-
-      let added = 0;
-      let skipped = 0;
-
-      list.forEach((rawQ, idx) => {
-        const norm = normalizeQuestion(rawQ, idx, defaultMeta);
-        const key = getQuestionKey(norm);
-        if (!appState.bankIndexMap[key]) {
-          appState.bankIndexMap[key] = true;
-          appState.bankQuestions.push(norm);
-          added++;
-        } else {
-          skipped++;
-        }
-      });
-
-      if (!appState.bankSources.includes(sourceLabel)) {
-        appState.bankSources.push(sourceLabel);
-      }
-
-      updateNavIndicators();
-      renderBankView();
-      return { added, skipped, total: appState.bankQuestions.length };
+  const prepared = [];
+  const rejected = [];
+  list.forEach((rawQ, idx) => {
+    try {
+      prepared.push(normalizeQuestion(rawQ, idx, defaultMeta));
+    } catch (e) {
+      rejected.push(e.message + (rawQ && rawQ.id ? ` (id ${rawQ.id})` : ''));
     }
+  });
+  if (prepared.length === 0) {
+    throw new Error('Nenhuma questão válida. ' + rejected.slice(0, 3).join(' | ') + (rejected.length > 3 ? ' ...' : ''));
+  }
+
+  migrateLegacyStats(prepared);
+
+  let added = 0, updated = 0, skipped = 0;
+  prepared.forEach(norm => {
+    const key = getQuestionKey(norm);
+    const at = appState.bankIndexMap[key];
+    if (at === undefined) {
+      appState.bankIndexMap[key] = appState.bankQuestions.length;
+      appState.bankQuestions.push(norm);
+      added++;
+    } else if (sameQuestionContent(appState.bankQuestions[at], norm)) {
+      skipped++;
+    } else {
+      appState.bankQuestions[at] = norm;
+      updated++;
+    }
+  });
+
+  // corrige cópias antigas dentro de módulos/histórico restaurados
+  const refreshed = refreshStoredQuestions(prepared);
+  if (refreshed > 0) {
+    appState.unsavedChanges = true;
+    scheduleAutosave();
+  }
+
+  if (!appState.bankSources.includes(sourceLabel)) {
+    appState.bankSources.push(sourceLabel);
+  }
+
+  updateNavIndicators();
+  renderBankView();
+  return { added, updated, skipped, refreshed, rejected, total: appState.bankQuestions.length };
+}
+
 
     function loadDemoEnemBank() {
       const demoStock = {
@@ -3624,10 +3825,20 @@
       };
 
       const res = addQuestionsToBank(demoStock, 'Amostra ENEM');
-      showBankMsg(`✓ Amostra ENEM carregada! ${res.added} questão(ões) adicionada(s) ao estoque (${res.skipped} já existente(s)).`, false);
+      showBankMsg(`✓ Amostra ENEM carregada! ${bankResultText(res)}.`, false);
     }
 
-    async function tryLoadRepoManifest(manualTrigger = false) {
+    function manifestPath(item) {
+  const f = String(item.arquivo || item.file || item.caminho || '').replace(/^\.\//, '');
+  return f.includes('/') ? f : 'estoque/' + f;
+}
+function manifestMeta(item) {
+  const area = item.area || (Array.isArray(item.materias) ? item.materias.join(', ') : '') || 'Geral';
+  const total = item.totalEstimado || item.total || 0;
+  return { area, total };
+}
+
+async function tryLoadRepoManifest(manualTrigger = false) {
       const statusEl = document.getElementById('bank-repo-status-text');
       const listEl = document.getElementById('bank-manifest-list');
       const loadAllBtn = document.getElementById('btn-load-all-manifest');
@@ -3645,7 +3856,7 @@
         const resp = await fetch('./estoque/manifest.json', { cache: 'no-store' });
         if (!resp.ok) throw new Error('Catálogo de provas indisponível neste endereço.');
         const manifest = await resp.json();
-        const entries = Array.isArray(manifest.arquivos) ? manifest.arquivos : [];
+        const entries = Array.isArray(manifest) ? manifest : (Array.isArray(manifest.arquivos) ? manifest.arquivos : []);
         appState.bankManifest = entries;
         appState.bankRepoStatus = 'connected';
 
@@ -3663,7 +3874,7 @@
           <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="font-bold text-xs text-slate-900 truncate">${escapeHtml(item.titulo || item.arquivo)}</p>
-              <p class="text-[11px] text-slate-500">${escapeHtml(item.area || 'Geral')}${item.ano ? ` • ${item.ano}` : ''}${item.totalEstimado ? ` • ~${item.totalEstimado} q` : ''}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(manifestMeta(item).area)}${item.ano ? ` • ${item.ano}` : ''}${manifestMeta(item).total ? ` • ~${manifestMeta(item).total} q` : ''}</p>
             </div>
             <button onclick="loadManifestEntry(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
               Carregar
@@ -3685,33 +3896,47 @@
     async function loadManifestEntry(idx) {
       const entries = appState.bankManifest || [];
       const item = entries[idx];
-      if (!item || !item.arquivo) return;
+      if (!item) return;
       try {
-        const resp = await fetch('./' + item.arquivo.replace(/^\.\//, ''), { cache: 'no-store' });
+        const resp = await fetch('./' + manifestPath(item), { cache: 'no-store' });
         if (!resp.ok) throw new Error(`Falha ao abrir ${item.arquivo}`);
         const data = await resp.json();
         const res = addQuestionsToBank(data, item.titulo || item.arquivo);
-        showBankMsg(`✓ "${item.titulo || item.arquivo}" carregado (+${res.added} novas questões). Total no estoque: ${res.total}.`, false);
+        showBankMsg(`${res.rejected.length ? '⚠' : '✓'} "${item.titulo || item.arquivo}" carregado (${bankResultText(res)}). Total no estoque: ${res.total}.`, res.rejected.length > 0);
       } catch (err) {
         showBankMsg('Erro ao carregar arquivo do repositório: ' + err.message, true);
       }
     }
 
-    async function loadAllManifestEntries() {
+        async function loadAllManifestEntries() {
       const entries = appState.bankManifest || [];
       if (entries.length === 0) return;
       let totalAdded = 0;
+      let totalSkipped = 0;
+	  let totalUpdated = 0;
+	  let totalRejected = 0;
+      const failed = [];
       for (let i = 0; i < entries.length; i++) {
+        const name = entries[i].titulo || entries[i].arquivo;
         try {
-          const resp = await fetch('./' + entries[i].arquivo.replace(/^\.\//, ''), { cache: 'no-store' });
-          if (resp.ok) {
-            const data = await resp.json();
-            const res = addQuestionsToBank(data, entries[i].titulo || entries[i].arquivo);
-            totalAdded += res.added;
-          }
-        } catch (e) {}
+          const resp = await fetch('./' + manifestPath(entries[i]), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          const res = addQuestionsToBank(data, name);
+          totalAdded += res.added;
+          totalSkipped += res.skipped;
+		  totalUpdated += res.updated;
+		  totalRejected += res.rejected.length;
+        } catch (e) {
+          failed.push(`${name} (${e.message})`);
+        }
       }
-      showBankMsg(`✓ Todas as provas disponíveis foram carregadas (+${totalAdded} questões). Total: ${appState.bankQuestions.length}.`, false);
+      const base = `Provas carregadas (+${totalAdded} novas, ${totalUpdated} atualizadas, ${totalSkipped} sem mudança${totalRejected ? `, ⚠ ${totalRejected} questão(ões) rejeitada(s)` : ''}). Total: ${appState.bankQuestions.length}.`;
+      if (failed.length > 0) {
+        showBankMsg(`${base} Falharam: ${failed.join('; ')}`, true);
+      } else {
+        showBankMsg((totalRejected ? '⚠ ' : '✓ ') + base, totalRejected > 0);
+      }
     }
 
     function renderBankView() {
@@ -3776,6 +4001,7 @@
       const search = document.getElementById('filter-search').value.trim().toLowerCase();
 
       return appState.bankQuestions.filter(q => {
+        if (q.anulada) return false;
         if (area !== 'all' && q.area !== area) return false;
         if (disc !== 'all' && q.disciplina !== disc) return false;
         if (ano !== 'all' && String(q.ano) !== ano) return false;
@@ -3829,13 +4055,34 @@
       if (searchEl) searchEl.value = '';
       updateBankFilterCounts();
     }
+	
+    function sortByExamOrder(list) {
+      const keyOf = (q, i) => {
+        const m = String(q.id).match(/-d(\d)-q(\d+)(?:-(es|en))?$/);
+        return m
+          ? [q.ano || 0, +m[1], m[3] ? 0 : 1, m[3] || '', +m[2], i]
+          : [q.ano || 0, 9, 2, '', 0, i];
+      };
+      return list
+        .map((q, i) => ({ q, k: keyOf(q, i) }))
+        .sort((a, b) => {
+          for (let j = 0; j < a.k.length; j++) {
+            if (a.k[j] < b.k[j]) return -1;
+            if (a.k[j] > b.k[j]) return 1;
+          }
+          return 0;
+        })
+        .map(o => o.q);
+    }
 
     function generateQuizFromBank() {
       const filtered = getFilteredBankQuestions();
       if (filtered.length === 0) return;
 
       const limitVal = document.getElementById('filter-limit').value;
-      let selected = shuffleArray(filtered);
+      const shuffleQ = document.getElementById('bank-shuffle-q').checked;
+      const shuffleA = document.getElementById('bank-shuffle-a').checked;
+      let selected = shuffleQ ? shuffleArray(filtered) : sortByExamOrder(filtered);
       if (limitVal !== 'all') {
         const limitNum = parseInt(limitVal, 10);
         if (!isNaN(limitNum) && limitNum > 0) {
@@ -3859,23 +4106,116 @@
       if (idioma === 'hide_en' || idioma === 'only_es') parts.push('Espanhol');
       if (topico !== 'all') parts.push(topico);
 
-      const moduleTitle = parts.length > 0
+      const stamp = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const moduleTitle = (parts.length > 0
         ? `Simulado Estoque • ${parts.join(' • ')}`
-        : `Simulado Geral do Estoque (${selected.length} questões)`;
+        : `Simulado Geral do Estoque (${selected.length} questões)`) + ` • ${stamp}`;
 
       const moduleObj = {
         materia: disc !== 'all' ? disc : (area !== 'all' ? area : 'Estoque ENEM / Banco'),
         modulo: moduleTitle,
         descricao: 'Simulado gerado dinamicamente a partir do Estoque de Questões.',
-        questoes: selected
+        shuffleOpts: { shuffleQ, shuffleA },
+		questoes: selected
       };
 
       startModule(moduleObj, selected, false);
     }
 
-    // Inicialização da tela
+    // ==================== EXPORT COMPACTO + AUTOSAVE ====================
+// Cada questão é gravada uma única vez (qTable); o resto usa referências { $q: n }.
+function packExportPayload(p) {
+  const table = [];
+  const idx = new Map();
+  const ref = (q) => {
+    if (!q || typeof q !== 'object') return q;
+    if (!idx.has(q)) { idx.set(q, table.length); table.push(q); }
+    return { $q: idx.get(q) };
+  };
+  const packLog = (log) => (log || []).map(e => ({ ...e, question: ref(e.question) }));
+  const loadedModules = (p.loadedModules || []).map(r => ({
+    ...r,
+    questions: (r.questions || []).map(ref),
+    answersLog: packLog(r.answersLog),
+    lastSnapshot: r.lastSnapshot ? { ...r.lastSnapshot, answersLog: packLog(r.lastSnapshot.answersLog) } : null
+  }));
+  const history = (p.history || []).map(h => ({ ...h, answersLog: packLog(h.answersLog) }));
+  return { ...p, schemaVersion: 3, loadedModules, history, qTable: table };
+}
+
+function unpackImportedData(d) {
+  if (!Array.isArray(d.qTable)) return {};
+  const t = d.qTable;
+  const res = (q) => (q && typeof q.$q === 'number') ? t[q.$q] : q;
+  const unLog = (log) => (log || []).map(e => ({ ...e, question: res(e.question) }));
+  return {
+    loadedModules: (d.loadedModules || []).map(r => ({
+      ...r,
+      questions: (r.questions || []).map(res),
+      answersLog: unLog(r.answersLog),
+      lastSnapshot: r.lastSnapshot ? { ...r.lastSnapshot, answersLog: unLog(r.lastSnapshot.answersLog) } : null
+    })),
+    history: (d.history || []).map(h => ({ ...h, answersLog: unLog(h.answersLog) }))
+  };
+}
+
+const AUTOSAVE_KEY = 'studyflow.v11.autosave';
+const LEGACY_AUTOSAVE_KEYS = ['studyflow.v10.autosave'];
+let autosaveTimer = null;
+
+function setAutosaveStatus(ok) {
+  const el = document.getElementById('autosave-status');
+  if (!el) return;
+  el.textContent = ok
+    ? '✓ Salvo automaticamente às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+    : '⚠ Não foi possível salvar automaticamente (armazenamento cheio ou bloqueado). Exporte o perfil.';
+  el.className = 'text-[11px] ml-2 ' + (ok ? 'text-slate-500' : 'text-rose-700 font-semibold');
+}
+
+function scheduleAutosave() {
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => {
+    try {
+      if (!appState.profile) return; // só salva depois de criar o perfil
+      const payload = packExportPayload({
+        app: 'StudyFlow Quiz',
+        exportedAt: new Date().toISOString(),
+        profile: appState.profile,
+        questionStats: appState.questionStats,
+        loadedModules: appState.loadedModules,
+        history: appState.history
+      });
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
+LEGACY_AUTOSAVE_KEYS.forEach(k => localStorage.removeItem(k)); // só apaga a antiga depois de gravar a nova
+      setAutosaveStatus(true);
+    } catch (e) { setAutosaveStatus(false); }
+  }, 800);
+}
+
+function restoreAutosave() {
+  try {
+    let raw = localStorage.getItem(AUTOSAVE_KEY);
+    if (!raw) {
+      for (const k of LEGACY_AUTOSAVE_KEYS) {
+        raw = localStorage.getItem(k);
+        if (raw) break;
+      }
+    }
+    if (raw) restoreProfileFromText(raw); // o restore agenda o autosave, que grava na chave nova
+  } catch (e) {}
+}
+
+function clearAutosave() {
+  if (!confirm('Apagar o progresso salvo automaticamente neste navegador? O arquivo .json exportado não é afetado.')) return;
+  clearTimeout(autosaveTimer);
+  try { [AUTOSAVE_KEY, ...LEGACY_AUTOSAVE_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+}
+
+// Inicialização da tela
     renderHomeProfileBanner();
     updateNavIndicators();
+    restoreAutosave();
     tryLoadRepoManifest(false);
   </script>
 </body>

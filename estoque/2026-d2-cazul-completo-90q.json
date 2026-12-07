@@ -1,0 +1,2592 @@
+{
+  "tipo": "estoque",
+  "versao": 1,
+  "exportadoEm": "2026-12-07T14:45:55.425Z",
+  "total": 90,
+  "questoes": [
+    {
+      "id": "enem-2026-d2-q91",
+      "numero": 91,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Hidrólise Enzimática e Propriedades do HCN",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A química dos povos indígenas da América do Sul\nA mandioca, alimento que se destaca na culinária brasileira, possui em seus tubos leitosos o glicosídeo de ácido cianídrico, chamado linamarina. A variedade mandioca-brava é venenosa, pois contém doses de ácido cianídrico acima de 100 mg por quilograma de polpa. A ingestão de 200 g a 500 g desse tubérculo fresco já seria letal. No entanto, esse é um dos principais alimentos de grupos indígenas da América do Sul. Para um consumo seguro, eles realizam a fervura da mandioca com água.\nSOENTGEN, Jens; HILBERT, Klaus. A química dos povos indígenas da América do Sul. Química Nova, n. 9, 2016 (adaptado).\nOs esquemas reacionais envolvidos nesse processo estão representados a seguir.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q91.webp",
+          "svg": "",
+          "legenda": "NDUBUISI, Njoku D.; CHIDIEBERE, Ano C. U. Cyanide in Cassava: A Review. International Journal of Genomics and Data Mining, n. 118, 2018 (adaptado)."
+        }
+      ],
+      "pergunta": "Esse processo, como um todo, garante o consumo seguro porque",
+      "alternativas": [
+        "a linamarina é transformada em compostos pouco tóxicos para os seres vivos.",
+        "o ácido cianídrico produzido na reação de hidrólise reduz a atividade da enzima.",
+        "o ácido cianídrico obtido durante as etapas do tratamento é volátil e solúvel em água.",
+        "a linamarina é um composto que interage com a água e é evaporada juntamente com ela.",
+        "a linamarina é hidrolisada com o aquecimento que atua como catalisador na reação química."
+      ],
+      "correta": 2,
+      "dica": "Pense no destino do HCN liberado na hidrólise: o que acontece com uma substância volátil e solúvel quando a mandioca é fervida em água?",
+      "explicacao": "A linamarina é hidrolisada e libera HCN (ácido cianídrico). Como o HCN é volátil e solúvel em água, ele é eliminado com o vapor e com a água de cozimento, o que torna o alimento seguro.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q92",
+      "numero": 92,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Transformações Físicas e Químicas — Intemperismo do Petróleo",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O intemperismo é um fenômeno que também ocorre com o petróleo, modificando suas características, quando ele é misturado com a água do mar. Os diversos processos que acontecem durante o fenômeno estão ilustrados na figura. O estudo do intemperismo é fundamental para entender o comportamento das manchas que aparecem no mar quando ocorre vazamento de petróleo e para minimizar danos ao meio ambiente.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q92.webp",
+          "svg": "",
+          "legenda": "Disponível em: www.marinha.mil.br. Acesso em: 1 dez. 2019 (adaptado)."
+        }
+      ],
+      "pergunta": "Dentre os processos ilustrados, aquele que corresponde a uma transformação química é o",
+      "alternativas": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "correta": 2,
+      "dica": "Transformação química altera a composição das substâncias. Mudanças de estado, dispersão e dissolução são apenas físicas.",
+      "explicacao": "No intemperismo do petróleo, evaporação, dispersão, emulsificação e dissolução são processos físicos. Apenas o processo III, indicado no gabarito, forma novas substâncias e portanto é uma transformação química.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q93",
+      "numero": 93,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Fixação Biológica de Nitrogênio",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "A cientista brasileira Mariangela Hungria, pesquisadora da Embrapa Soja, foi laureada em 2025 com o Prêmio Mundial de Alimentação, o World Food Prize (WFP), reconhecido como o “Nobel” da agricultura. Sua pesquisa inclui plantas cultivadas, como a soja, inoculadas com bactérias simbióticas que formam nódulos em suas raízes. Graças a essas associações, os agricultores têm gastos menores com fertilizantes nitrogenados.\nLANDGRAF, Lebna. Disponível em: www.embrapa.br. Acesso em: 8 abr. 2026 (adaptado).",
+      "imagens": [],
+      "pergunta": "Essa economia acontece porque os microrganismos citados",
+      "alternativas": [
+        "auxiliam o processo de absorção de nitritos do solo pelas plantas.",
+        "capturam íons de nitrogênio em formas orgânicas absorvíveis pelas plantas.",
+        "convertem nitrogênio atmosférico em compostos assimiláveis pelas plantas.",
+        "aceleram a decomposição de grandes moléculas nitrogenadas para as plantas.",
+        "transformam moléculas orgânicas nitrogenadas em formas inorgânicas para as plantas."
+      ],
+      "correta": 2,
+      "dica": "Bactérias simbióticas em nódulos de raízes de leguminosas: qual é a fonte de nitrogênio que elas utilizam?",
+      "explicacao": "As bactérias dos nódulos realizam a fixação biológica do nitrogênio: convertem o N₂ atmosférico em amônia/compostos nitrogenados assimiláveis pela planta, dispensando parte do adubo nitrogenado.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q94",
+      "numero": 94,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Métodos de Separação de Misturas",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Para obtenção do princípio ativo a partir das folhas de uma planta medicinal, um pesquisador as colocou em um béquer, adicionou água e aqueceu a mistura a 100 °C. Após dez minutos de aquecimento, a mistura foi separada com auxílio de funil e algodão. A parte líquida, por conter ainda pequenas partículas, foi submetida a um processo de separação a intensa rotação, e o sobrenadante, recolhido para avaliação da atividade biológica.",
+      "imagens": [],
+      "pergunta": "A sequência dos procedimentos utilizados pelo pesquisador foi:",
+      "alternativas": [
+        "Filtração, decantação e extração.",
+        "Extração, filtração e centrifugação.",
+        "Destilação, filtração e precipitação.",
+        "Centrifugação, extração e decantação.",
+        "Precipitação, decantação e centrifugação."
+      ],
+      "correta": 1,
+      "dica": "Identifique cada etapa na ordem do texto: água quente sobre as folhas, funil com algodão e, por fim, intensa rotação.",
+      "explicacao": "Água quente sobre as folhas dissolve o princípio ativo (extração). O funil com algodão separa as folhas do líquido (filtração). A rotação intensa que separa as partículas finas é a centrifugação.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q95",
+      "numero": 95,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Circuitos Elétricos — Associação de Lâmpadas",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Em uma maquete de uma sala, foram instaladas duas lâmpadas (A e B) nas paredes e duas lâmpadas (C e D) no teto, conforme a figura. Essas lâmpadas são alimentadas por duas baterias idênticas em série. Todas as lâmpadas são incandescentes e brilham igualmente quando conectadas individualmente a uma das baterias. Considere ideais todos os elementos do circuito.\nOs amperímetros indicam a corrente elétrica que passa no fio no qual estão inseridos.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q95.webp",
+          "svg": "",
+          "legenda": "Maquete da sala e circuito com as lâmpadas A, B, C e D e os amperímetros (ENEM 2026 - Q95)."
+        }
+      ],
+      "pergunta": "As correntes medidas nos amperímetros serão iguais e não nulas quando a(s)",
+      "alternativas": [
+        "lâmpadas A, B, C e D estiverem ligadas.",
+        "lâmpada A estiver queimada.",
+        "lâmpada B estiver queimada.",
+        "lâmpada C estiver queimada.",
+        "lâmpada D estiver queimada."
+      ],
+      "correta": 2,
+      "dica": "Analise o circuito pela figura: queimar uma lâmpada abre apenas o ramo dela e redistribui a corrente nos demais ramos.",
+      "explicacao": "Com a lâmpada B queimada, o ramo dela fica aberto e a corrente se redistribui nos ramos restantes, de modo que os dois amperímetros passam a registrar correntes iguais e diferentes de zero. Nas demais situações, as correntes diferem ou uma delas se anula.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q96",
+      "numero": 96,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Evolução dos Répteis — Adaptação à Vida Terrestre",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Ao longo do tempo evolutivo, surgiram características que permitiram que os répteis se tornassem o primeiro grupo de animais vertebrados tipicamente terrestres. Uma delas é a pele grossa e rica em queratina.",
+      "imagens": [],
+      "pergunta": "Evolutivamente, essa adaptação do grupo contribuiu para a",
+      "alternativas": [
+        "melhoria da eficiência locomotora.",
+        "manutenção da temperatura corporal.",
+        "diminuição do risco de ressecamento.",
+        "ampliação de trocas gasosas pela pele.",
+        "excreção de compostos menos tóxicos."
+      ],
+      "correta": 2,
+      "dica": "Qual é o principal desafio do ambiente terrestre para um animal que perde água pela superfície do corpo?",
+      "explicacao": "A pele espessa e queratinizada é impermeável e reduz a perda de água por evaporação, o que diminui o risco de dessecação e permitiu aos répteis ocupar ambientes terrestres secos.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q97",
+      "numero": 97,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Lei de Coulomb e Modelo Atômico de Rutherford",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "O modelo de Rutherford para o átomo consiste em um núcleo bastante denso, pequeno e carregado positivamente, ao redor do qual orbitam partículas negativas. A interação atrativa entre o núcleo e os elétrons foi explicada posteriormente pela existência de uma força centrípeta de origem elétrica, cujo módulo, segundo a lei de Coulomb, é proporcional à constante eletrostática e ao quadrado da carga elementar, e inversamente proporcional ao quadrado da distância entre o núcleo e os elétrons. No entanto, o modelo planetário proposto por Rutherford não concorda com a teoria eletromagnética clássica, segundo a qual os elétrons descreveriam um movimento em espiral e se chocariam com o núcleo, o que não corresponde à realidade.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q97-alternativas.webp",
+          "svg": "",
+          "legenda": "Gráficos das alternativas A a E (força de atração em função do tempo) — ENEM 2026 - Q97."
+        }
+      ],
+      "pergunta": "Qual gráfico apresenta a força de atração entre o núcleo e o elétron, em função do tempo para o átomo de hidrogênio, levando em consideração a teoria eletromagnética clássica?",
+      "alternativas": [
+        "Gráfico A",
+        "Gráfico B",
+        "Gráfico C",
+        "Gráfico D",
+        "Gráfico E"
+      ],
+      "correta": 3,
+      "dica": "Na espiral, a distância r diminui com o tempo. Como F = k·e²/r², o que acontece com F quando r tende a zero?",
+      "explicacao": "Pela teoria clássica, o elétron espirala em direção ao núcleo e a distância diminui. Como a força é inversamente proporcional a r², ela cresce de forma não linear e cada vez mais rápida, tendendo a valores muito grandes no instante da colisão.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q98",
+      "numero": 98,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Potência, Calor e Conversão de Unidades",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O quadro lista o resultado da simulação feita por uma engenheira para dimensionar as fontes de calor no interior de um escritório onde trabalham 20 pessoas. Todos os equipamentos e as pessoas dissipam calor de acordo com os valores no quadro. Para manter constante a temperatura do escritório, ela precisa de um aparelho de ar-condicionado o mais econômico possível. Considere as paredes isolantes e o fator de conversão 1 Btu/h = 0,3 W.\n\nFonte de calor | Quantidade | Potência individual (W)\nLâmpada | 10 | 100\nComputador | 20 | 150\nGeladeira | 2 | 500\nPessoa adulta | 20 | 200",
+      "imagens": [],
+      "pergunta": "Qual é a capacidade de refrigeração, em British thermal unit por hora, do aparelho selecionado?",
+      "alternativas": [
+        "7 000 Btu/h",
+        "10 000 Btu/h",
+        "12 000 Btu/h",
+        "24 000 Btu/h",
+        "30 000 Btu/h"
+      ],
+      "correta": 4,
+      "dica": "Some as potências de todas as fontes e converta o total de watts para Btu/h dividindo por 0,3.",
+      "explicacao": "Lâmpadas: 10 × 100 = 1 000 W; computadores: 20 × 150 = 3 000 W; geladeiras: 2 × 500 = 1 000 W; pessoas: 20 × 200 = 4 000 W. Total = 9 000 W. Em Btu/h: 9 000 ÷ 0,3 = 30 000 Btu/h.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q99",
+      "numero": 99,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Resíduos Sólidos e Geração de Energia a partir de Biogás",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Resíduos sólidos urbanos\nSegundo a Associação Brasileira de Resíduos e Meio Ambiente, em 2022, foram geradas cerca de 211 mil toneladas de resíduos sólidos urbanos (RSU) por dia no país. Aproximadamente 93% desses resíduos são coletados, o que equivale a 196 mil toneladas de RSU por dia. Desse montante, os resíduos secos recicláveis representam 34%, e os resíduos orgânicos são a maioria e representam 45% do total coletado. A situação parece sob controle, se desconsiderarmos que 40% dos RSU coletados são dispostos irregularmente em lixões ou a céu aberto, enquanto 60% é encaminhado para aterros sanitários.\nNos aterros sanitários, parte dos RSU podem ser utilizados na produção de biogás para alimentar usinas termelétricas. Cerca de 20 kg de resíduos orgânicos produzem 1 metro cúbico de biogás, o qual pode gerar 1,2 kWh de energia elétrica.\nDisponível em: www.abrema.org.br. Acesso em: 9 abr. 2026 (adaptado).",
+      "imagens": [],
+      "pergunta": "Se todos os resíduos orgânicos coletados fossem utilizados para geração de biogás, aproximadamente quanta energia elétrica, em quilowatt-hora, poderia ser gerada por dia?",
+      "alternativas": [
+        "1,2 × 10⁷ kWh",
+        "7,1 × 10⁶ kWh",
+        "5,3 × 10⁶ kWh",
+        "3,2 × 10⁶ kWh",
+        "2,1 × 10⁶ kWh"
+      ],
+      "correta": 2,
+      "dica": "Use o total coletado (196 mil t/dia) e só a fração orgânica (45%). Converta toneladas em kg antes de dividir por 20 kg/m³.",
+      "explicacao": "Orgânicos: 0,45 × 196 000 t = 88 200 t = 8,82 × 10⁷ kg. Biogás: 8,82 × 10⁷ ÷ 20 ≈ 4,41 × 10⁶ m³. Energia: 4,41 × 10⁶ × 1,2 ≈ 5,3 × 10⁶ kWh por dia.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q100",
+      "numero": 100,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Concentração Molar e Propriedades Intensivas",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Durante uma aula de química, o professor discorre sobre propriedades intensivas e cita como exemplo a concentração. Ele afirma que, para a água pura a 20 °C, a concentração, em mol/L, é a mesma em 25,0 mL e em 500,0 mL. Nessa condição, a densidade da água é igual a 1,0 g/mL, e as massas molares, em g/mol, do hidrogênio e do oxigênio são, respectivamente, iguais a 1 e 16.",
+      "imagens": [],
+      "pergunta": "A concentração de água, em mol/L, em qualquer um desses exemplos, é mais próxima de",
+      "alternativas": [
+        "0,055 mol/L.",
+        "1,4 mol/L.",
+        "18 mol/L.",
+        "28 mol/L.",
+        "56 mol/L."
+      ],
+      "correta": 4,
+      "dica": "Como a concentração é intensiva, basta usar 1 L de água: calcule a massa e depois o número de mols.",
+      "explicacao": "Em 1 L de água, a massa é 1 000 g (d = 1,0 g/mL). Com M(H₂O) = 18 g/mol, n = 1 000 ÷ 18 ≈ 55,6 mol. Logo, a concentração é cerca de 56 mol/L.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q101",
+      "numero": 101,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Interações Intermoleculares e Nanotecnologia",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A nanotecnologia vem possibilitando o desenvolvimento de materiais sintéticos que imitam modelos naturais para o crescimento de ossos. Nos sistemas vivos, os ossos crescem por adesão de células especializadas a grupos funcionais ao longo de um material natural fibroso, o colágeno. Tanto nos sistemas vivos quanto nos sistemas sintéticos, o crescimento dos ossos depende da forma como as espécies químicas interagem entre si. A molécula a seguir, preparada em laboratório, apresenta três regiões (I, II e III) com propriedades estruturais diferenciadas. Inicialmente, essas moléculas se autoagrupam por interações apolares, formando um agregado tubular. Em outra região da molécula, existem grupos funcionais que interagem com o cálcio e as células, imitando o que ocorre com as fibras do colágeno nos processos de crescimento dos ossos e de cristalização do cálcio.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q101.webp",
+          "svg": "",
+          "legenda": "Molécula sintética com as regiões I, II e III. SOLOMONS, T.W. Graham; FRYHLE, Craig B. Química orgânica. Rio de Janeiro: LTC, 2009 (adaptado)."
+        }
+      ],
+      "pergunta": "Considerando as regiões I, II e III dessa molécula sintética, o início do processo do crescimento de ossos envolve o estabelecimento de",
+      "alternativas": [
+        "dipolo instantâneo-dipolo induzido entre os grupos funcionais da região II.",
+        "interações íon-dipolo entre grupos funcionais da região III e grupos da região II.",
+        "interações de van der Waals por meio da parte alquílica hidrofóbica da região I.",
+        "ligações covalentes entre as moléculas por meio de grupos funcionais da região III.",
+        "ligações de hidrogênio entre os grupos funcionais da região II e a parte alquílica da região I."
+      ],
+      "correta": 2,
+      "dica": "O texto diz que o início do processo é o autoagrupamento por interações apolares. Qual região da molécula é apolar?",
+      "explicacao": "O autoagrupamento inicial em agregado tubular ocorre por interações apolares entre as cadeias alquílicas hidrofóbicas da região I, ou seja, forças de van der Waals (dipolo instantâneo–dipolo induzido).",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q102",
+      "numero": 102,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Etanol, Ciclo do Carbono e Impacto Ambiental",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Etanol: crise e oportunidades\nNo cenário de crises mundiais, o etanol brasileiro se destaca principalmente por ser uma alternativa aos combustíveis fósseis no processo de descarbonização. Ele pode ser considerado um protagonista e uma resposta nacional e renovável à crescente demanda mundial por diversificação de combustíveis.\nDisponível em: www.etanoleficiente.org.br. Acesso em: 9 abr. 2026 (adaptado).",
+      "imagens": [],
+      "pergunta": "Do ponto de vista ambiental, qual aspecto pode ser considerado vantajoso na produção do referido combustível?",
+      "alternativas": [
+        "A plantação de cana-de-açúcar retira poucos nutrientes do solo, pois essa planta tem curto ciclo de desenvolvimento.",
+        "A cana-de-açúcar, quando queimada, promove o aumento na fertilidade do solo, pois favorece a diversidade microbiana.",
+        "O ciclo de produção do etanol favorece a redução da poluição atmosférica, pois não há geração de gases com potencial efeito estufa.",
+        "A cana-de-açúcar pode ser plantada em grandes extensões de terra sem prejuízo para a fauna e a flora, pois é uma planta endêmica no país.",
+        "As emissões decorrentes da combustão do etanol são utilizadas no desenvolvimento da cana-de-açúcar, pois são incorporadas ao ciclo do carbono."
+      ],
+      "correta": 4,
+      "dica": "Pense no balanço de carbono: o CO₂ liberado na queima do etanol tem qual destino no cultivo da cana?",
+      "explicacao": "O CO₂ emitido na combustão do etanol é reabsorvido pela cana-de-açúcar na fotossíntese, fechando o ciclo do carbono e reduzindo o saldo de emissões em relação aos combustíveis fósseis. As demais alternativas trazem afirmações falsas, como a de que não há emissão de gases de efeito estufa.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q103",
+      "numero": 103,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Transgenia — Milho Bt",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A figura apresenta os efeitos da técnica de transgenia, em uma população de lagartas, para a introdução no milho do gene Bt, transferido do Bacillus thuringiensis.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q103.webp",
+          "svg": "",
+          "legenda": "Disponível em: https://agro.genica.com.br. Acesso em: 3 jun. 2026 (adaptado)."
+        }
+      ],
+      "pergunta": "Para a população humana, a vantagem da aplicação da técnica ilustrada é",
+      "alternativas": [
+        "diminuir o custo do replantio do milho.",
+        "aumentar a produtividade da lavoura de milho.",
+        "diminuir a quantidade de lagartas transgênicas.",
+        "aumentar a necessidade do uso de praguicidas.",
+        "diminuir o uso de fertilizantes na cultura de milho."
+      ],
+      "correta": 1,
+      "dica": "O gene Bt confere ao milho resistência às lagartas. O que isso representa para as perdas da lavoura?",
+      "explicacao": "O milho Bt produz uma proteína tóxica às lagartas-praga, o que reduz as perdas causadas por elas e aumenta a produtividade da lavoura. Isso beneficia a oferta de alimento à população humana.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q104",
+      "numero": 104,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Ondas Estacionárias em Cordas — Frequência e Comprimento",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O comprimento da parte oscilante da corda de um violão determina a nota musical emitida. No braço do violão, são colocadas peças metálicas espaçadas chamadas trastes. Quando as cordas são pressionadas entre os trastes, os comprimentos de suas partes oscilantes são reduzidos, gerando ondas de diferentes frequências. Algumas notas com os valores aproximados de suas frequências são apresentadas no quadro. A figura ilustra um violão com cordas de comprimento total vibrante (L_T) igual a 60 cm. Considere o modo de vibração fundamental (n = 1) e que as frequências de vibração são inversamente proporcionais ao comprimento da parte oscilante da corda. Sabe-se que a primeira corda oscila com frequência de 660 Hz (a nota mi) quando não pressionada (corda livre).\n\nFrequência das notas musicais, em hertz, no sistema temperado\nOitava | Dó | Ré | Mi | Fá | Sol | Lá | Si\n3ª | 130 | 147 | 165 | 175 | 196 | 220 | 248\n4ª | 260 | 294 | 330 | 349 | 392 | 440 | 495\n5ª | 520 | 587 | 660 | 698 | 784 | 880 | 990\n6ª | 1 040 | 1 174 | 1 320 | 1 397 | 1 568 | 1 760 | 1 980\nOLIVEIRA, Leonardo M.; VEIT, Eliane A.; SCHNEIDER, Claúdio. Oitavas e notas. Disponível em: www.if.ufrgs.br. Acesso em: 6 nov. 2023 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q104.webp",
+          "svg": "",
+          "legenda": "Violão com cordas de comprimento total vibrante L_T = 60 cm (ENEM 2026 - Q104)."
+        }
+      ],
+      "pergunta": "Ao pressionar a primeira corda, de forma que a sua parte oscilante tenha 45 centímetros, e fazê-la vibrar, qual é a nota emitida pela corda?",
+      "alternativas": [
+        "Dó.",
+        "Mi.",
+        "Sol.",
+        "Lá.",
+        "Si."
+      ],
+      "correta": 3,
+      "dica": "Se a frequência é inversamente proporcional ao comprimento, então f₁ · L₁ = f₂ · L₂. Depois, localize o valor no quadro.",
+      "explicacao": "f · 45 = 660 · 60, logo f = 39 600 ÷ 45 = 880 Hz. No quadro, 880 Hz corresponde à nota Lá da 5ª oitava.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q105",
+      "numero": 105,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Biodiesel — Purificação e Solubilidade",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A produção do biodiesel, por meio da modificação química de óleos vegetais, leva à formação de uma mistura de compostos químicos que, junto com o reagente excedente, estão presentes no produto bruto. Entre os métodos mais comuns de purificação do biodiesel, destaca-se a lavagem do produto bruto com água. Geralmente esse processo é realizado de três a quatro vezes, por causa da diferença de solubilidade dos vários componentes no solvente. Alguns constituintes dessa mistura estão representados na figura.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q105.webp",
+          "svg": "",
+          "legenda": "Disponível em: www.ccbioenergia.ufv.br. Acesso em: 25 maio 2026 (adaptado)."
+        }
+      ],
+      "pergunta": "O composto remanescente desse processo de lavagem é o",
+      "alternativas": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "correta": 4,
+      "dica": "Lavar com água remove o que é polar ou solúvel em água (glicerina, álcool, catalisador). O que sobra?",
+      "explicacao": "A lavagem com água retira os componentes polares ou iônicos do produto bruto (como glicerol, excesso de álcool e catalisador). Permanece o biodiesel, formado por ésteres de cadeia longa, apolar e pouco solúvel em água. Pelo gabarito, trata-se do composto V.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q106",
+      "numero": 106,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Fontes de Energia — Renováveis e Não Renováveis",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "A busca por fontes alternativas de energia é uma das grandes preocupações da humanidade devido ao possível esgotamento dos combustíveis fósseis e à degradação ambiental causada por eles. Como a demanda de energia cresce significativamente, há um grande investimento em outros tipos de geração de energia, tais como hidrelétrica, nuclear, solar, termelétrica a biomassa e eólica.\nBIZERRA, Ayla M. C.; QUEIROZ, Jorge L. A.; COUTINHO, Demétrios A. M. O impacto ambiental dos combustíveis fósseis e dos biocombustíveis: as concepções de estudantes do ensino médio sobre o tema. Rev bea, n. 3, 2018 (adaptado).",
+      "imagens": [],
+      "pergunta": "Dentre as fontes de energia citadas, o tipo de energia oriunda de uma fonte não renovável, que independe das condições climáticas para ser obtida, é a",
+      "alternativas": [
+        "nuclear, gerada pela fissão nuclear do urânio.",
+        "hidrelétrica, gerada pela movimentação da água.",
+        "solar, gerada pelo uso de células fotovoltaicas.",
+        "termelétrica, produzida pela combustão de biomassa.",
+        "eólica, produzida pelo movimento das pás de aerogeradores."
+      ],
+      "correta": 0,
+      "dica": "Procure a única fonte da lista que é não renovável. Hidrelétrica, solar, biomassa e eólica são renováveis.",
+      "explicacao": "Entre as citadas, a única não renovável é a nuclear, que usa o urânio, um recurso finito. Ela não depende de chuva, sol ou vento, ao contrário das hidrelétricas, solares e eólicas.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q107",
+      "numero": 107,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Bioindicadores e Bioacumulação em Manguezais",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Regiões de manguezal estão sujeitas ao acúmulo de poluentes, como metais pesados, resultantes de atividades industriais. Essas áreas são fonte de recursos pesqueiros, sendo a avaliação da qualidade ambiental importante para a manutenção da saúde dos consumidores e da renda das famílias de pescadores.",
+      "imagens": [],
+      "pergunta": "Para realizar a avaliação citada, um pesquisador deve optar pelo uso do seguinte organismo como indicador ambiental:",
+      "alternativas": [
+        "Robalo, peixe predador de pequenos peixes.",
+        "Viuvinha, ave predadora de pequenos animais.",
+        "Sururu, molusco filtrador de partículas da água.",
+        "Aratu, caranguejo que se alimenta de folhas e insetos.",
+        "Jacaré-do-papo-amarelo, réptil predador de pequenas aves."
+      ],
+      "correta": 2,
+      "dica": "Bons bioindicadores de poluentes na água são organismos sésseis ou pouco móveis que filtram grandes volumes de água.",
+      "explicacao": "O sururu é um molusco filtrador: ao filtrar a água, retém e acumula metais pesados nos tecidos. Isso o torna um bom indicador da contaminação do manguezal e do risco para quem o consome.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q108",
+      "numero": 108,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Diagrama de Fases da Água",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A água é uma substância essencial à vida e pode ser encontrada na natureza em três estados físicos: sólido, líquido e gasoso. As propriedades físico-químicas que definem cada um desses estados estão representadas no diagrama de fases, em que as curvas em vermelho representam o estado de equilíbrio entre duas fases. Por meio dele, é possível determinar qual é o estado físico de uma substância em um dado valor de pressão (p) e de temperatura (T).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q108.webp",
+          "svg": "",
+          "legenda": "Diagrama de fases da água, com o trajeto tracejado de A para B. ATKINS, Peter; JONES, Loretta. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006 (adaptado)."
+        }
+      ],
+      "pergunta": "Qual é a mudança de estado físico que ocorre com a água quando, à pressão constante, a temperatura varia de A para B ao longo do trajeto tracejado?",
+      "alternativas": [
+        "Fusão, a água muda do estado sólido para o líquido.",
+        "Ebulição, a água muda do estado líquido para o gasoso.",
+        "Sublimação, a água muda do estado sólido para o gasoso.",
+        "Solidificação, a água muda do estado líquido para o sólido.",
+        "Condensação, a água muda do estado gasoso para o líquido."
+      ],
+      "correta": 2,
+      "dica": "Observe a pressão do trajeto A→B em relação ao ponto triplo e quais regiões do diagrama ele atravessa ao aumentar a temperatura.",
+      "explicacao": "Pelo gabarito, o trajeto isobárico de A a B ocorre em pressão abaixo do ponto triplo. Ao aquecer, a água passa diretamente da região sólida para a gasosa, sem passar pela fase líquida, o que caracteriza a sublimação.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q109",
+      "numero": 109,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Seleção Natural e Variabilidade",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "“Como um júri, a seleção natural atua nas possibilidades trazidas à sua presença.”\nKARDONG, Kenneth V. Vertebrados: anatomia comparada, função e evolução. São Paulo: Roca, 2010.",
+      "imagens": [],
+      "pergunta": "O trecho “possibilidades trazidas à sua presença”, na citação, refere-se",
+      "alternativas": [
+        "ao fluxo gênico.",
+        "aos caracteres adquiridos.",
+        "às diferenças nos hábitats.",
+        "à variação dos indivíduos.",
+        "à capacidade de agrupamento."
+      ],
+      "correta": 3,
+      "dica": "Para a seleção natural “julgar”, ela precisa de alternativas diferentes entre si. O que fornece essas alternativas na população?",
+      "explicacao": "A seleção natural atua sobre a variabilidade já existente entre os indivíduos de uma população. Essa variação são as “possibilidades” que o “júri” avalia.",
+      "sourceName": "2026-d2-natureza-lote1.json"
+    },
+    {
+      "id": "enem-2026-d2-q110",
+      "numero": 110,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Ciclo do Nitrogênio e Nox",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O elemento nitrogênio é encontrado na atmosfera e na litosfera, participando de importantes ciclos biogeoquímicos da vida no planeta. Na figura são apresentadas as espécies iônicas e moleculares mais comumente encontradas para esse elemento, as quais estão em diferentes estados de oxidação.\n\nMARTINS, Claudia R. et al. Ciclos globais de carbono, nitrogênio e enxofre: a importância na química atmosférica. Química Nova na Escola, n. 5, nov. 2003 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q110.webp",
+          "svg": "",
+          "legenda": "Espécies de nitrogênio em diferentes estados de oxidação (ENEM 2026 - D2 Q110)"
+        }
+      ],
+      "pergunta": "Em quais espécies presentes na atmosfera e na litosfera, respectivamente, o elemento nitrogênio encontra-se no menor estado de oxidação?",
+      "alternativas": [
+        "NH₃ e NH₄⁺",
+        "NO₂ e NO₂⁻",
+        "N₂O e NO₃⁻",
+        "NH₃ e NO₃⁻",
+        "NO₂ e NH₄⁺"
+      ],
+      "correta": 0,
+      "dica": "Calcule o Nox do N em cada espécie: o menor valor ocorre nas formas mais reduzidas, as amoniacais.",
+      "explicacao": "Em NH₃ e em NH₄⁺ o nitrogênio tem Nox −3, o menor entre as espécies do ciclo. Nas demais ele aparece em Nox maior (+1, +3, +4 ou +5).",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q111",
+      "numero": 111,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Fusão Nuclear e Conservação do Momento Linear",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Em um reator de fusão nuclear, é necessário produzir plasma a um milhão de graus centígrados para desencadear reações de fusão nuclear controladas. O plasma é formado por um gás ionizado que contém inicialmente deutério D⁺ e trítio T⁺ (isótopos do hidrogênio, com um e dois nêutrons, respectivamente). Nesse plasma, a energia térmica é suficientemente alta para desencadear uma reação de fusão nuclear na qual o núcleo do deutério, partícula D⁺, e o núcleo de trítio, partícula T⁺, colidem para formar uma partícula α e um nêutron n. A representação dessa reação de fusão é\n\nD⁺ + T⁺ → α + n\n\nA partícula α é formada por dois prótons e dois nêutrons. A energia liberada pela fusão é dividida na forma de energia cinética entre a partícula α e o nêutron n. Considere as massas do próton e do nêutron iguais, que o momento linear total das partículas reagentes é nulo e também que a energia cinética dos produtos é de 20 MeV.\n\nDisponível em: www.scientificamerican.com. Acesso em: 11 nov. 2019 (adaptado).",
+      "imagens": [],
+      "pergunta": "Nessa reação de fusão, a energia cinética do nêutron, em megaelétron-volt, é",
+      "alternativas": [
+        "4,0 MeV.",
+        "10 MeV.",
+        "13 MeV.",
+        "15 MeV.",
+        "16 MeV."
+      ],
+      "correta": 4,
+      "dica": "Momento total nulo: as duas partículas têm momentos de mesmo módulo. Use Ec = p²/2m.",
+      "explicacao": "Com p igual para as duas, Ec é inversamente proporcional à massa. Como m(α) = 4m e m(n) = m, o nêutron fica com 4/5 dos 20 MeV, ou seja, 16 MeV.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q112",
+      "numero": 112,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Circuitos Elétricos e Sensor de Temperatura",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A mudança da resistência elétrica de alguns materiais em função da temperatura é utilizada para construir sensores que podem medir desde a temperatura ambiente até a de fornos. A figura representa um circuito elétrico usado para fazer a correspondência entre temperatura e tensão elétrica, na qual a resistência elétrica Rs varia com a temperatura segundo a expressão Rs = 20[1 + 0,002(T − 300)]. A temperatura é medida em Kelvin.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q112.webp",
+          "svg": "",
+          "legenda": "Circuito com sensor Rs (ENEM 2026 - D2 Q112)"
+        }
+      ],
+      "pergunta": "A tensão elétrica, em volt, entre os pontos A e B da figura, quando o sensor estiver à temperatura de 800 K é de",
+      "alternativas": [
+        "5,0 V.",
+        "4,0 V.",
+        "3,0 V.",
+        "2,0 V.",
+        "1,0 V."
+      ],
+      "correta": 3,
+      "dica": "Calcule primeiro Rs(800 K) e depois aplique a lei de Ohm ao circuito da figura.",
+      "explicacao": "Rs = 20[1 + 0,002·500] = 40 Ω. Aplicando a associação de resistores e a divisão de tensão do circuito, a tensão entre A e B resulta em 2,0 V (conforme gabarito oficial).",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q113",
+      "numero": 113,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Ondas Eletromagnéticas e Radar",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Uma instalação de radar, usada para rastrear aviões, emite ondas eletromagnéticas com velocidade estimada de 300 mil quilômetros por segundo. Um avião que saiu da rota foi localizado em um raio de 75 quilômetros do aeroporto onde fica o radar. O operador usou o tempo dispendido para enviar e receber a resposta com a finalidade de estimar a localização do avião.\n\nDisponível em: www.pasternack.com. Acesso em: 1 abr. 2026 (adaptado).",
+      "imagens": [],
+      "pergunta": "O tempo, em segundo, medido foi de",
+      "alternativas": [
+        "2,0 × 10³ s.",
+        "4,0 × 10⁰ s.",
+        "5,0 × 10⁻¹ s.",
+        "1,5 × 10⁻³ s.",
+        "5,0 × 10⁻⁴ s."
+      ],
+      "correta": 4,
+      "dica": "A onda vai até o avião e volta: a distância percorrida é o dobro de 75 km.",
+      "explicacao": "t = 2d/v = 150 km / 300 000 km/s = 5,0 × 10⁻⁴ s.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q114",
+      "numero": 114,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Química Ambiental e Contaminação do Lençol Freático",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Em documentos do século XVII, já era possível observar a preocupação com a devastação do meio ambiente em regiões do Reino Unido próximas de onde se fazia a extração do carvão. Entre as ações que alteram o ambiente, podemos destacar o processo de extração, refino e utilização de combustíveis fósseis, descarte incorreto de resíduos industriais e residenciais, emprego de compostos contendo enxofre, uso de pesticidas e técnicas rudimentares na agricultura, entre outros.\n\nJARDIM, Wilson F. Introdução à Química Ambiental. Cadernos Temáticos de Química Nova na Escola, edição especial, maio 2001 (adaptado).",
+      "imagens": [],
+      "pergunta": "Dentre as atividades citadas no texto, a que resulta na contaminação do lençol freático é o(a)",
+      "alternativas": [
+        "utilização de combustíveis fósseis.",
+        "liberação de derivados de enxofre na atmosfera.",
+        "descarte inadequado de pilhas e baterias usadas.",
+        "extração e derramamento do petróleo em alto-mar.",
+        "utilização de práticas agrícolas com base em queimadas."
+      ],
+      "correta": 2,
+      "dica": "Procure a atividade em que contaminantes chegam ao solo e infiltram até a água subterrânea.",
+      "explicacao": "Pilhas e baterias descartadas no solo liberam metais pesados que infiltram e contaminam o lençol freático. As demais atividades afetam sobretudo a atmosfera ou o mar.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q115",
+      "numero": 115,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Estequiometria com Rendimento",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Para recuperar o cromo nos resíduos de um laboratório, realizou-se a reação de 5,2 g de Cr³⁺ do efluente com hidróxido de sódio, obtendo hidróxido de cromo(III) como precipitado, o qual foi separado e calcinado até óxido de cromo(III). O processo teve rendimento de 90%. As equações químicas relativas ao processo são apresentadas a seguir:\n\nCr³⁺ (aq) + 3 NaOH (aq) → Cr(OH)₃ (s) + 3 Na⁺ (aq)\n2 Cr(OH)₃ (s) → Cr₂O₃ (s) + 3 H₂O (g)\n\nDados: massas molares (g·mol⁻¹): Cr = 52; O = 16.",
+      "imagens": [],
+      "pergunta": "A massa, em grama, do composto Cr₂O₃ obtida nessa reação é mais próxima de",
+      "alternativas": [
+        "3,2 g.",
+        "6,8 g.",
+        "7,6 g.",
+        "8,4 g.",
+        "13,7 g."
+      ],
+      "correta": 1,
+      "dica": "Converta 5,2 g de Cr em mols, relacione com Cr₂O₃ (2 Cr : 1 Cr₂O₃) e aplique o rendimento no final.",
+      "explicacao": "5,2/52 = 0,1 mol de Cr³⁺, que dá 0,05 mol de Cr₂O₃ (152 g/mol), ou 7,6 g teóricos. Com 90% de rendimento: 7,6 × 0,9 ≈ 6,8 g.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q116",
+      "numero": 116,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Hidrostática e Vasos Comunicantes",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A figura ilustra uma forma de medir a densidade relativa de dois líquidos, A e B, imiscíveis, colocando-os em um tubo em forma de U. Atingido o equilíbrio hidrostático, medem-se as alturas, hA1 e hB1, das colunas dos líquidos, a partir de sua superfície até o nível da linha de separação entre eles. Considere que um volume adicional de líquido A é colocado na coluna esquerda do tubo, conforme a figura. Após o equilíbrio ser restabelecido, medem-se as novas alturas, hA2 e hB2, da mesma maneira, comparando-as com as alturas anteriores.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q116.webp",
+          "svg": "",
+          "legenda": "Tubo em U com líquidos imiscíveis A e B (ENEM 2026 - D2 Q116)"
+        }
+      ],
+      "pergunta": "A comparação entre as novas alturas e as anteriores revela que",
+      "alternativas": [
+        "hA2 = hA1 e hB2 = hB1.",
+        "hA2 > hA1 e hB2 = hB1.",
+        "hA2 > hA1 e hB2 > hB1.",
+        "hA2 < hA1 e hB2 > hB1.",
+        "hA2 = hA1 e hB2 > hB1."
+      ],
+      "correta": 0,
+      "dica": "No equilíbrio, ρA·hA = ρB·hB. As densidades são propriedades dos líquidos e não mudam ao se adicionar mais volume.",
+      "explicacao": "A relação ρA·hA = ρB·hB depende só das densidades, que não mudam. O novo equilíbrio mantém as mesmas alturas (hA2 = hA1 e hB2 = hB1), como indica o gabarito oficial.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q117",
+      "numero": 117,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Biotecnologia e Metabolismo Bacteriano",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O algodão é uma fibra celulósica de origem vegetal tradicionalmente utilizado na indústria têxtil. Alternativamente, por processo biotecnológico, pode-se utilizar a bactéria Gluconacetobacter xylinus para produzir celulose, ligando unidades de glicose em cadeia. Esse processo de obtenção de celulose de origem bacteriana apresenta algumas desvantagens relacionadas às condições laboratoriais, tais como temperatura, nutrientes e energia, além do custo ainda elevado para produção em escala industrial.\n\nTORTORA, Gerard J.; FUNKE, Berdell R.; CASE, Christine L. Microbiologia. Rio de Janeiro: Artmed, 2016 (adaptado).",
+      "imagens": [],
+      "pergunta": "Esse processo biotecnológico difere da produção de algodão tradicional porque",
+      "alternativas": [
+        "envolve o sequestro de carbono da atmosfera.",
+        "acelera a liberação de O₂ pela fotólise da água.",
+        "forma polissacarídeos por reação de hidratação.",
+        "utiliza carboidratos como fonte primária de carbono.",
+        "realiza reações catabólicas de síntese de macromoléculas."
+      ],
+      "correta": 3,
+      "dica": "A bactéria é heterotrófica e a planta é autotrófica. Compare de onde vem o carbono em cada caso.",
+      "explicacao": "O algodão fixa CO₂ pela fotossíntese. A bactéria é heterotrófica e usa carboidratos do meio de cultura como fonte de carbono para montar a celulose.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q118",
+      "numero": 118,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Gemelaridade e Fertilização In Vitro",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um casal tentou ter filhos naturalmente por muito tempo. Sem sucesso, resolveram procurar uma clínica de reprodução e fazer uso de técnicas de fertilização in vitro. Em um primeiro procedimento, conseguiram produzir um único embrião. O médico sugeriu o congelamento desse embrião e a repetição do processo, que originou um segundo embrião. Esses dois embriões foram então implantados no útero em um único procedimento e, para felicidade do casal, seguiu-se uma gestação gemelar com sucesso.",
+      "imagens": [],
+      "pergunta": "Nessa situação, os gêmeos são",
+      "alternativas": [
+        "dizigóticos, obrigatoriamente do mesmo sexo.",
+        "monozigóticos, obrigatoriamente do mesmo sexo.",
+        "dizigóticos, obrigatoriamente de sexos diferentes.",
+        "dizigóticos, do mesmo sexo ou de sexos diferentes.",
+        "monozigóticos, do mesmo sexo ou de sexos diferentes."
+      ],
+      "correta": 3,
+      "dica": "Os embriões vieram de dois procedimentos distintos, ou seja, de zigotos diferentes.",
+      "explicacao": "Foram dois zigotos formados em ocasiões diferentes, então os gêmeos são dizigóticos. Cada zigoto tem seu próprio genótipo, e o sexo pode ser igual ou diferente.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q119",
+      "numero": 119,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Energia Elétrica e Consumo em Espera",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "O quadro foi retirado de um manual que apresenta as especificações e a potência de um aparelho de TV.\n\nAlimentação: 110-220 V e 50-60 Hz\nPotência Média em uso: 158 W\nEm espera: 1 W",
+      "imagens": [],
+      "pergunta": "Se uma pessoa assistiu à TV durante 4 horas e no restante do dia o aparelho permaneceu em espera, qual é a porcentagem da energia utilizada em espera quando comparada com o total de energia utilizado?",
+      "alternativas": [
+        "0,2%",
+        "0,6%",
+        "1,0%",
+        "3,0%",
+        "20%"
+      ],
+      "correta": 3,
+      "dica": "Calcule a energia nas duas situações (potência × tempo) e divida a energia em espera pelo total.",
+      "explicacao": "Em uso: 158 × 4 = 632 Wh. Em espera: 1 × 20 = 20 Wh. Total = 652 Wh, e 20/652 ≈ 3,0%.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q120",
+      "numero": 120,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Respiração Celular e Fisiologia do Exercício",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Para sintetizar ATP, as células musculares podem utilizar a glicose, proveniente do sangue, ou o glicogênio. Em ambos os processos, é produzido piruvato, que, na respiração anaeróbica, é convertido em lactato e, na respiração aeróbica, é transportado para as mitocôndrias. Essas diferentes vias de obtenção de energia pelas células podem afetar o rendimento de atletas profissionais. Frequentemente, corredores de maratona realizam seus treinamentos em locais de maior altitude, onde o ar rarefeito condiciona o organismo a uma menor disponibilidade de oxigênio para sua atividade física. Esse condicionamento auxilia as células musculares a obterem a maior parte de sua energia durante o esforço físico pelo processo de respiração aeróbica, cujo rendimento energético é maior em relação à respiração anaeróbica.\n\nFURLAN, Julia P. et al. Saúde e Pesquisa, n. 1, jan.-abr. 2017 (adaptado).",
+      "imagens": [],
+      "pergunta": "O sucesso desse condicionamento pode ser avaliado com o monitoramento de parâmetros sanguíneos em um teste de esforço físico. Nesse caso, a análise das amostras de sangue devem indicar",
+      "alternativas": [
+        "aumento da taxa de glicemia.",
+        "redução no teor de proteínas.",
+        "redução nos níveis de lactato.",
+        "redução no número de hemácias.",
+        "aumento da concentração de piruvato."
+      ],
+      "correta": 2,
+      "dica": "Mais respiração aeróbica significa menos fermentação lática durante o esforço.",
+      "explicacao": "Se o condicionamento funcionou, o piruvato segue para as mitocôndrias e menos lactato é produzido. Por isso o lactato sanguíneo deve estar reduzido.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q121",
+      "numero": 121,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Termoquímica — Entalpia de Combustão",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um dos problemas ambientais relacionados à queima de combustíveis para obtenção de energia reside na produção de gases tóxicos, como CO, NOx e SOx, e materiais particulados, como fuligem. O quadro apresenta valores de entalpia de reação da combustão de cinco fontes energéticas.\n\nCombustível | Equação | Entalpia (kJ·mol⁻¹)\nEtanol | C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O | −1 368\nMetano | CH₄ + 2 O₂ → CO₂ + 2 H₂O | −890\nMetanol | CH₄O + 3/2 O₂ → CO₂ + 2 H₂O | −726\nAcetileno (etino) | C₂H₂ + 5/2 O₂ → 2 CO₂ + H₂O | −1 301\nCarvão (antracito) | C + O₂ → CO₂ | −355\n\nATKINS, Peter; JONES, Loretta. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006 (adaptado).",
+      "imagens": [],
+      "pergunta": "Qual é o combustível mais eficiente em relação à quantidade de energia gerada por quantidade de matéria, em mol, de carbono?",
+      "alternativas": [
+        "Etanol.",
+        "Metano.",
+        "Metanol.",
+        "Acetileno (etino).",
+        "Carvão (antracito)."
+      ],
+      "correta": 1,
+      "dica": "Divida a entalpia de cada reação pelo número de mols de carbono do combustível.",
+      "explicacao": "Energia por mol de C: etanol 684; metano 890; metanol 726; acetileno 650,5; carvão 355 (kJ). O maior valor é o do metano.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q122",
+      "numero": 122,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Eficiência Energética dos Transportes",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma fabricante de automóveis anunciou o plano de eletrificar toda a sua frota até o ano 2030. Determinado protótipo é parte fundamental dessa estratégia por ter autonomia de 1 000 km e um gasto energético de 1 kWh para cada 10 km, quando ocupado por quatro pessoas. O gráfico apresenta, para vários meios de transporte, o gasto energético por passageiro, considerado como um dos fatores determinantes para o desenvolvimento de políticas públicas de regulação dos meios de transporte.\n\nDisponível em: https://quatrorodas.abril.com.br. Acesso em: 2 dez. 2021 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q122.webp",
+          "svg": "",
+          "legenda": "Gasto energético dos transportes (ENEM 2026 - D2 Q122)"
+        }
+      ],
+      "pergunta": "De acordo com o gráfico, quantos meios de transporte apresentam maior eficiência energética que esse protótipo?",
+      "alternativas": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7"
+      ],
+      "correta": 1,
+      "dica": "Calcule o gasto do protótipo por passageiro e por km, depois compare com as barras do gráfico (menor gasto significa maior eficiência).",
+      "explicacao": "O protótipo gasta 1 kWh/10 km com 4 pessoas, ou seja, 0,1 kWh por km e 0,025 kWh por passageiro·km. Comparando com o gráfico, apenas 2 meios têm gasto menor, conforme o gabarito oficial.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q123",
+      "numero": 123,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Genética — Epistasia",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "As cores das flores podem variar em função de características genéticas que determinam os pigmentos de suas pétalas. Na via metabólica hipotética, representada no esquema, o gene A é epistático sobre o gene B e, quando em homozigose recessiva, impede a produção de pigmentos. O gene B, em homozigose recessiva, impossibilita a formação do pigmento vermelho.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q123.webp",
+          "svg": "",
+          "legenda": "Via metabólica hipotética de pigmentação (ENEM 2026 - D2 Q123)"
+        }
+      ],
+      "pergunta": "Um dos possíveis genótipos de uma planta rosa é",
+      "alternativas": [
+        "AaBb.",
+        "aabb.",
+        "AABB.",
+        "Aabb.",
+        "aaBb."
+      ],
+      "correta": 3,
+      "dica": "Rosa exige pigmento produzido (precisa de A_) mas sem a etapa que forma o vermelho (bb).",
+      "explicacao": "aa impede qualquer pigmento (flor branca). Com A_ há pigmento, e bb bloqueia o vermelho, resultando em rosa. Entre as alternativas, só Aabb satisfaz A_ e bb.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q124",
+      "numero": 124,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Fisiologia Vegetal — Dominância Apical",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um agricultor, interessado em iniciar um cultivo orgânico, decidiu avaliar o efeito da ação das lagartas sobre plantas jovens de feijão. O experimento consistiu em plantio de sementes de feijão em canteiro com solo fértil e úmido. As sementes germinaram após alguns dias e originaram plantas saudáveis. Quando essas plantas estavam com quatro pares de folhas definitivas, o agricultor adicionou lagartas que predaram apenas a gema apical dessas plantas.",
+      "imagens": [],
+      "pergunta": "Após sete dias, as plantas estavam",
+      "alternativas": [
+        "mortas.",
+        "murchas.",
+        "com brotações laterais.",
+        "com nova gema apical.",
+        "sem crescimento aparente."
+      ],
+      "correta": 2,
+      "dica": "Lembre qual hormônio vem da gema apical e o que ele inibe.",
+      "explicacao": "A gema apical produz auxina, que inibe as gemas laterais (dominância apical). Sem a gema apical, a inibição cessa e as gemas laterais brotam.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q125",
+      "numero": 125,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Intensidade Luminosa e Absorção de Luz",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Um estudante acende uma lâmpada de 6 W de luz vermelha (comprimento de onda igual a 650 nm) em um quarto escuro. A 1,0 m de distância dessa lâmpada, encontra-se uma planta cujas folhas têm área de 4,0 cm². Em uma rápida pesquisa na internet, o estudante verifica que plantas dessa mesma espécie possuem espectro de absorção conforme ilustrado no gráfico, que apresenta a porcentagem de luz incidente absorvida em função do comprimento de onda.\n\nConsidere a lâmpada como uma fonte puntiforme cuja intensidade luminosa é dada pela razão entre a sua potência e a área da superfície esférica formada a uma distância r da fonte. Utilize 3 como valor aproximado para π.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q125.webp",
+          "svg": "",
+          "legenda": "Espectro de absorção de luz pela planta (ENEM 2026 - D2 Q125)"
+        }
+      ],
+      "pergunta": "Com base nessas informações e no gráfico, qual é o valor mais próximo da energia, em joule, que cada folha absorverá a cada segundo?",
+      "alternativas": [
+        "3,8 × 10⁻⁴ J",
+        "4,8 × 10⁻⁴ J",
+        "2,0 × 10⁻⁴ J",
+        "1,8 × 10⁻⁴ J",
+        "1,2 × 10⁻⁴ J"
+      ],
+      "correta": 4,
+      "dica": "Calcule a intensidade I = P/(4πr²), multiplique pela área da folha e pela fração absorvida em 650 nm lida no gráfico.",
+      "explicacao": "I = 6/(4·3·1²) = 0,5 W/m². Na folha de 4,0 cm² (4×10⁻⁴ m²) incidem 2,0×10⁻⁴ W. Com a fração absorvida em 650 nm lida no gráfico, a energia absorvida por segundo é ≈ 1,2×10⁻⁴ J.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q126",
+      "numero": 126,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Clonagem Reprodutiva e Herança Nuclear",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A produção de um clone, por clonagem reprodutiva animal, envolveu três ovelhas e seguiu três etapas:\n1. retirada do núcleo do gameta da ovelha A;\n2. transferência do núcleo diploide de uma célula somática da ovelha B para o gameta anucleado da ovelha A;\n3. implantação do “zigoto” formado no útero da ovelha C.",
+      "imagens": [],
+      "pergunta": "Caso esse clone apresentasse uma característica indesejada, resultante da homozigose de alelos recessivos, esses alelos seriam oriundos do(s) organismo(s)",
+      "alternativas": [
+        "A.",
+        "B.",
+        "C.",
+        "A e C.",
+        "A ou B."
+      ],
+      "correta": 1,
+      "dica": "Pergunte-se quem forneceu o núcleo, onde estão os alelos de uma característica nuclear.",
+      "explicacao": "O clone é geneticamente idêntico à doadora do núcleo diploide, a ovelha B. A ovelha A só cedeu o citoplasma do gameta e a ovelha C apenas gestou o embrião.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q127",
+      "numero": 127,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Controle de Qualidade do Leite e Adulteração",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "A qualidade do leite, controlada pelos institutos de saúde pública, é realizada por meio de testes específicos, para determinar densidade, teor de gordura, rancidez, acidez, presença de aditivos usados para conservação e materiais estranhos ao leite, por exemplo, adulterantes. Para mascarar a adição indevida de água ao leite, o adulterante mais utilizado é o amido.\n\nBOSSOLANI, Monique; LISBÔA, Julio C. F. Tipos de leite, substâncias estranhas e obtenção de plástico. Química Nova na Escola, n. 6, nov. 1997 (adaptado).",
+      "imagens": [],
+      "pergunta": "A adição desse adulterante tem como objetivo mascarar qual teste de controle?",
+      "alternativas": [
+        "Densidade, uma vez que o amido atua como soluto.",
+        "Teor de gordura, uma vez que o amido é um lipídeo.",
+        "Acidez, uma vez que o amido tem propriedade básica.",
+        "Rancidez, uma vez que o amido tem ação antimicrobiana.",
+        "Presença de conservantes, uma vez que o amido é antioxidante."
+      ],
+      "correta": 0,
+      "dica": "Pense no que a adição de água faz com a densidade do leite e como um soluto pode compensar isso.",
+      "explicacao": "A água reduz a densidade do leite. O amido dissolvido ou disperso atua como soluto e aumenta a densidade de volta, mascarando a fraude no teste de densidade.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q128",
+      "numero": 128,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Conservação Ambiental e Manejo Sustentável",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Estratégia de conservação recupera estoque natural de peixes na região do Médio Solimões\n\nO pirarucu (Arapaima gigas) é um dos maiores peixes de água doce do mundo e um importante recurso pesqueiro para comunidades ribeirinhas. Ele está na lista da convenção internacional de espécies com risco de extinção. Mas, na região do Médio Solimões, desde que o Instituto Mamirauá presta assistência à pesca, a população de pirarucu aumentou 620%. A captura do pirarucu é realizada da segunda quinzena de outubro até 30 de novembro, data limite para a autorização da pesca. Isso porque o período de dezembro a maio compreende o defeso para a reprodução dos peixes. Na região, o tamanho médio desses animais inclusive aumentou, com a média passando de 1,27 m em 1998 para 1,80 m em 2022.\n\nDisponível em: www.gov.br/mcti. Acesso em: 23 abr. 2024 (adaptado).",
+      "imagens": [],
+      "pergunta": "Qual estratégia de conservação está sendo utilizada nessa região?",
+      "alternativas": [
+        "Extrativismo sustentável.",
+        "Criação de novos ambientes.",
+        "Seleção artificial de indivíduos.",
+        "Eliminação de predadores naturais.",
+        "Programa de reprodução em cativeiro."
+      ],
+      "correta": 0,
+      "dica": "A pesca continua, mas com período autorizado e defeso para reprodução.",
+      "explicacao": "A pesca é manejada, com cota, período de captura e defeso. Isso permite explorar o recurso e manter a população, que é a definição de extrativismo sustentável.",
+      "sourceName": "2026-d2-natureza-lote2.json"
+    },
+    {
+      "id": "enem-2026-d2-q129",
+      "numero": 129,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Impactos Ambientais de Hidrelétricas e Biodiversidade",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Atualmente, muito se discute a respeito da necessidade crescente de produção de energia elétrica. As usinas hidrelétricas são consideradas fontes de energia limpa, sustentável e renovável. Entretanto, toda intervenção humana no ambiente gera impactos. O alagamento de grandes áreas devido à construção de usinas, entre outras consequências, pode interferir no equilíbrio da flora e da fauna locais. No caso de espécies endêmicas, o impacto pode ser ainda maior, levando até mesmo à sua extinção.",
+      "imagens": [],
+      "pergunta": "Nesse contexto, para o manejo após o impacto, é importante que estudos prévios sejam feitos com o objetivo de",
+      "alternativas": [
+        "avaliar a potabilidade da água.",
+        "monitorar a biodiversidade local.",
+        "estimular a introdução de espécies exóticas.",
+        "promover a variedade de espécies lacustres.",
+        "favorecer a emigração das espécies silvestres."
+      ],
+      "correta": 1,
+      "dica": "O texto fala de equilíbrio da flora e da fauna e do risco de extinção de espécies endêmicas. Qual estudo prévio permite saber o que existia antes do impacto?",
+      "explicacao": "Para manejar os danos depois da obra, é preciso conhecer as espécies presentes antes dela, em especial as endêmicas. Isso exige monitorar a biodiversidade local. Introduzir exóticas ou favorecer a emigração agravaria o problema.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q130",
+      "numero": 130,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Dengue e Ciclo de Vida do Aedes aegypti",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Em 2012, durante várias campanhas de combate à dengue, uma das ações de prevenção foi a eliminação de espécimes de plantas epífitas conhecidas como bromélias, por facilitarem o acúmulo de água parada em suas folhas sobrepostas.\n\nDisponível em: www.ensp.fiocruz.br. Acesso em: 28 fev. 2012 (adaptado).",
+      "imagens": [],
+      "pergunta": "A eliminação dessas plantas foi justificada para o combate à dengue porque",
+      "alternativas": [
+        "os mosquitos adultos das espécies vetoras se abrigam entre as suas folhas sobrepostas.",
+        "a disposição de suas folhas propicia o ambiente ideal para o acasalamento do Aedes aegypti.",
+        "o tipo de ambiente que se forma com a água acumulada é favorável ao desenvolvimento das larvas do Aedes aegypti.",
+        "os mosquitos transmissores da doença se alimentam dos nutrientes solubilizados na água acumulada em suas folhas.",
+        "a água acumulada é o ambiente propício para que o vírus da dengue se espalhe entre os mosquitos transmissores da doença."
+      ],
+      "correta": 2,
+      "dica": "Lembre qual fase do ciclo de vida do Aedes aegypti depende de água parada.",
+      "explicacao": "As fases de ovo, larva e pupa do Aedes aegypti são aquáticas. A água acumulada nas folhas das bromélias é um criadouro, onde as larvas se desenvolvem.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q131",
+      "numero": 131,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Biologia",
+      "topico": "Imunologia — Resposta Imune Secundária",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A figura representa uma resposta imune secundária à presença de determinadas bactérias.\n\nDisponível em: https://cienciaviva.org.br. Acesso em: 6 jul. 2026 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q131.webp",
+          "svg": "",
+          "legenda": "Esquema de resposta imune secundária (ENEM 2026 - D2 Q131)"
+        }
+      ],
+      "pergunta": "A célula 2 do sistema imunológico representada na figura é um",
+      "alternativas": [
+        "basófilo, porque libera heparina e histamina.",
+        "linfócito T auxiliar, porque reconhece o invasor.",
+        "macrófago, porque fagocita as bactérias invasoras.",
+        "linfócito T citotóxico, porque destrói a célula infectada.",
+        "plasmócito, porque produz anticorpos contra as bactérias."
+      ],
+      "correta": 4,
+      "dica": "Na resposta secundária, as células de memória se diferenciam rapidamente. Identifique pela figura a célula que libera anticorpos.",
+      "explicacao": "Na resposta secundária, os linfócitos B de memória se diferenciam em plasmócitos, que produzem e secretam grande quantidade de anticorpos contra as bactérias. O gabarito oficial indica a célula 2 como plasmócito.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q132",
+      "numero": 132,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Óptica — Dispersão da Luz na Neblina",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Ao trafegar à noite, é necessário manter os faróis dos veículos acesos. Quando a umidade relativa do ar é baixa, o motorista consegue ter boa visibilidade da pista. No entanto, em noites em que há neblina, essa visibilidade é reduzida.",
+      "imagens": [],
+      "pergunta": "Nessa situação, a visibilidade reduzida deve-se à",
+      "alternativas": [
+        "dispersão da luz pelas gotículas de água suspensas no ar.",
+        "polarização da luz pelas gotículas de água dispersas no ar.",
+        "condensação das gotículas de água na superfície do farol.",
+        "solubilização das gotículas de água presentes no ar.",
+        "redução da potência da luz emitida pelo farol."
+      ],
+      "correta": 0,
+      "dica": "Pense no que acontece com a luz do farol ao encontrar milhares de pequenas gotas em suspensão.",
+      "explicacao": "As gotículas da neblina espalham (dispersam) a luz do farol em várias direções. Com isso, menos luz chega à pista e retorna aos olhos do motorista, e a visibilidade diminui. A potência do farol não muda.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q133",
+      "numero": 133,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Química Orgânica — Funções Orgânicas (Vanilina)",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A vanilina, C₈H₈O₃, é um composto orgânico responsável pelo odor característico do extrato da semente de baunilha, aromatizante largamente utilizado em alimentos, bebidas, perfumes e fármacos. Sua estrutura química está representada por esferas com cores distintas para destacar os diferentes átomos.\n\nPACHECO, Sabrina M. V.; DAMASIO, Felipe. Vanilina: origem, propriedades e produção. Química Nova na Escola, n. 4, nov. 2010 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q133.webp",
+          "svg": "",
+          "legenda": "Estrutura da vanilina com grupos funcionais 1, 2 e 3 (ENEM 2026 - D2 Q133)"
+        }
+      ],
+      "pergunta": "Os grupos funcionais 1, 2 e 3 são, respectivamente,",
+      "alternativas": [
+        "aldeído, éter e fenol.",
+        "cetona, éster e enol.",
+        "cetona, éster e fenol.",
+        "aldeído, éter e álcool.",
+        "cetona, amina e álcool."
+      ],
+      "correta": 0,
+      "dica": "A vanilina tem só C, H e O. Procure a carbonila terminal, o oxigênio entre dois carbonos e a hidroxila ligada ao anel aromático.",
+      "explicacao": "A vanilina tem um grupo aldeído (–CHO), um éter (–OCH₃) e uma hidroxila ligada diretamente ao anel aromático (fenol). Não há nitrogênio (amina) nem carbonila de éster.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q134",
+      "numero": 134,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Física",
+      "topico": "Hidrodinâmica — Equação da Continuidade",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um jardineiro está irrigando as plantas de um jardim com uma mangueira. Ele estica completamente a mangueira para se aproximar de algumas flores mais afastadas, sem, no entanto, alcançá-las. Daí, ocorre-lhe que obstruir a extremidade da mangueira com o polegar faz com que o jato de água atinja uma distância maior, comparativamente com a situação sem essa ação, permitindo-lhe molhar aquelas flores mais afastadas.",
+      "imagens": [],
+      "pergunta": "Essa alteração no alcance do jato de água deve-se ao aumento do(a)",
+      "alternativas": [
+        "velocidade da água lançada.",
+        "densidade da água lançada.",
+        "volume da água lançada.",
+        "massa da água lançada.",
+        "vazão da água lançada."
+      ],
+      "correta": 0,
+      "dica": "Pela equação da continuidade, Q = A·v. O que acontece com v quando a área de saída diminui?",
+      "explicacao": "Ao tapar parte da saída, a área A diminui. Com vazão aproximadamente constante, a velocidade v da água aumenta, e o alcance do jato cresce com a velocidade de lançamento. A densidade da água não varia.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q135",
+      "numero": 135,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Ciências da Natureza",
+      "disciplina": "Química",
+      "topico": "Eletroquímica — Célula a Combustível",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma célula a combustível fornece energia elétrica por meio de uma reação química, conforme representação a seguir.\n\nGONICK, Lawrence; CRIDDLE, Craig. The Cartoon Guide to Chemistry. New York: Collins Reference, 2005 (adaptado).",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q135.webp",
+          "svg": "",
+          "legenda": "Esquema de célula a combustível (ENEM 2026 - D2 Q135)"
+        }
+      ],
+      "pergunta": "A equação química global desse processo é:",
+      "alternativas": [
+        "H₂O → H⁺ + OH⁻",
+        "H₂ + 2 O₂ → 2 H⁺ + 4 O²⁻",
+        "2 H₂O → O₂ + 2 H⁺ + H₂ + 2 e⁻",
+        "6 H⁺ + O₂ → 2 H₂O + H₂",
+        "2 H₂ + O₂ → 2 H₂O"
+      ],
+      "correta": 4,
+      "dica": "Some as semirreações: H₂ é oxidado no ânodo e O₂ é reduzido no cátodo. Os elétrons e os íons H⁺ se cancelam.",
+      "explicacao": "Ânodo: 2 H₂ → 4 H⁺ + 4 e⁻. Cátodo: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O. Somando, fica 2 H₂ + O₂ → 2 H₂O, que é a equação global da célula a combustível de hidrogênio.",
+      "sourceName": "2026-d2-natureza-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q136",
+      "numero": 136,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Probabilidade Geométrica e Áreas",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Em um jogo, o participante deve arremessar um disco sobre um tabuleiro. Esse tabuleiro é formado por 4 círculos de raio 10 cm, que se tangenciam, e a região de cor verde delimitada por eles, conforme figura. Os círculos estão dispostos de maneira que seus centros possam ser vértices de um quadrado.\n\nUma jogada é considerada válida somente se o centro do disco cair sobre o tabuleiro. O participante vence apenas se o disco cair inteiramente sobre um dos círculos.\n\nO criador desse jogo escolherá um valor inteiro para a medida r do raio do disco, de maneira que a probabilidade de vitória em uma jogada válida seja inferior a 60%.\n\nUtilize 3 como aproximação para π.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q136.webp",
+          "svg": "",
+          "legenda": "Tabuleiro com 4 círculos tangentes e região verde (ENEM 2026 - D2 Q136)"
+        }
+      ],
+      "pergunta": "A medida mínima de r, em centímetro, a ser escolhida é",
+      "alternativas": [
+        "2.",
+        "4.",
+        "5.",
+        "6.",
+        "8."
+      ],
+      "correta": 0,
+      "dica": "O tabuleiro é o quadrado de lado 20 cm (vértices nos centros) mais 3/4 de cada círculo. O disco cai inteiro num círculo quando seu centro está a menos de 10 − r do centro do círculo.",
+      "explicacao": "Área do tabuleiro = 20² + 4·(3/4)·π·10² = 400 + 900 = 1 300 cm². Área de vitória = 4·π·(10 − r)² = 12(10 − r)². A condição 12(10 − r)²/1300 < 0,6 dá (10 − r)² < 65, ou seja, 10 − r < 8,06 e r > 1,94. O menor inteiro é r = 2.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q137",
+      "numero": 137,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Razão, Proporção e Consumo de Energia",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Para diminuir custos com transporte, uma pessoa venderá seu carro à combustão para comprar um carro elétrico, entre dois modelos disponíveis. As especificações de consumo de energia de cada um desses modelos são:\n• carro I: consumo de 20 MJ (megajoules) para percorrer 48 km na cidade ou 32 km na estrada;\n• carro II: consumo de 25 MJ (megajoules) para percorrer 50 km na cidade ou 45 km na estrada.\n\nEla comprará o carro que apresentar menor consumo de energia para percorrer 3 000 km, sendo 1 200 km percorridos em trechos de cidade e 1 800 km em trechos de estrada.",
+      "imagens": [],
+      "pergunta": "Ela comprará o carro",
+      "alternativas": [
+        "I, pois o consumo de energia será de 81,25 MJ.",
+        "I, pois o consumo de energia será de 600 MJ.",
+        "I, pois o consumo de energia será de 1 625 MJ.",
+        "II, pois o consumo de energia será de 64 MJ.",
+        "II, pois o consumo de energia será de 1 600 MJ."
+      ],
+      "correta": 4,
+      "dica": "Calcule quantos blocos de 20 MJ (ou 25 MJ) cabem em cada trecho e some cidade + estrada para cada carro.",
+      "explicacao": "Carro I: 1 200/48 × 20 = 500 MJ (cidade) e 1 800/32 × 20 = 1 125 MJ (estrada), total 1 625 MJ. Carro II: 1 200/50 × 25 = 600 MJ e 1 800/45 × 25 = 1 000 MJ, total 1 600 MJ. O carro II consome menos.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q138",
+      "numero": 138,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Velocidade Média e Tempo de Percurso",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "O deslocamento de carro entre duas cidades pode ser feito por dois trajetos, cujos comprimentos e velocidades médias nesses trajetos são:\n• I: 100 km e 50 km/h;\n• II: 120 km e 80 km/h.\n\nUma pessoa se deslocará de carro entre essas cidades e escolherá o trajeto que pode ser percorrido no menor tempo ao adotar a respectiva velocidade média.",
+      "imagens": [],
+      "pergunta": "Essa pessoa escolherá o trajeto",
+      "alternativas": [
+        "I, pois é o trajeto que apresenta o menor comprimento.",
+        "I, pois precisará de 30 minutos para realizar esse deslocamento.",
+        "I, pois é o trajeto que apresenta a menor soma entre comprimento e velocidade.",
+        "II, pois é o trajeto que apresenta a menor diferença entre comprimento e velocidade.",
+        "II, pois precisará de 90 minutos para realizar esse deslocamento."
+      ],
+      "correta": 4,
+      "dica": "Use t = distância / velocidade para cada trajeto e compare.",
+      "explicacao": "Trajeto I: 100/50 = 2 h. Trajeto II: 120/80 = 1,5 h = 90 min. O trajeto II é mais rápido, apesar de ser mais longo.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q139",
+      "numero": 139,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Divisão Proporcional Composta",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma empresa foi fundada por 3 sócios, que combinaram que iriam distribuir o lucro obtido ao final de 18 meses. Essa distribuição será feita em partes diretamente proporcionais ao investimento feito por sócio e ao tempo em que cada um deles permanecer como sócio. Passados 6 meses da criação dessa empresa, o sócio que havia investido R$ 5 000,00 saiu da sociedade. Os outros dois sócios, um que investiu R$ 4 000,00 e o outro que investiu R$ 6 000,00, permaneceram os 18 meses. Ao final desse período, o lucro total de R$ 21 000,00 foi distribuído.",
+      "imagens": [],
+      "pergunta": "A parte do lucro, em real, destinada ao sócio que saiu da sociedade foi",
+      "alternativas": [
+        "1 000,00.",
+        "2 333,33.",
+        "3 000,00.",
+        "3 620,70.",
+        "7 000,00."
+      ],
+      "correta": 2,
+      "dica": "Multiplique investimento × meses de cada sócio e divida o lucro na proporção desses produtos.",
+      "explicacao": "Pesos: 5 000 × 6 = 30 000; 4 000 × 18 = 72 000; 6 000 × 18 = 108 000. A soma é 210 000. A parte do primeiro sócio é 30 000/210 000 × 21 000 = R$ 3 000,00.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q140",
+      "numero": 140,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Estatística — Mediana",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "O dono de uma loja de importados realizou o balanço das vendas realizadas no primeiro semestre deste ano. A tabela apresenta a quantidade de tablets de um modelo vendido em cada mês desse período.\n\nMês | Quantidade de tablets vendidos\nJaneiro | 44\nFevereiro | 56\nMarço | 44\nAbril | 48\nMaio | 62\nJunho | 52",
+      "imagens": [],
+      "pergunta": "A mediana das quantidades mensais de tablets desse modelo vendidos no primeiro semestre é",
+      "alternativas": [
+        "44.",
+        "46.",
+        "50.",
+        "51.",
+        "52."
+      ],
+      "correta": 2,
+      "dica": "Ordene os seis valores. Com quantidade par de dados, a mediana é a média dos dois centrais.",
+      "explicacao": "Ordenando: 44, 44, 48, 52, 56, 62. Os valores centrais são 48 e 52, e a mediana é (48 + 52)/2 = 50.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q141",
+      "numero": 141,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Áreas e Porcentagem",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A bancada na cozinha de um imóvel tem um fogão cooktop e uma pia com torneira, conforme a figura.\n\nO proprietário do imóvel decidiu aumentar a distância, que é de 5 cm, entre o bojo da pia e o fogão para ampliar a área do retângulo sombreado, de modo que esta passe a ocupar 35% da área total da bancada. Para isso, colocará um bojo menor na pia.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q141.webp",
+          "svg": "",
+          "legenda": "Bancada com fogão cooktop e pia (ENEM 2026 - D2 Q141)"
+        }
+      ],
+      "pergunta": "A distância entre o fogão e o bojo da pia deverá ser aumentada em quantos centímetros?",
+      "alternativas": [
+        "21",
+        "44",
+        "49",
+        "65",
+        "70"
+      ],
+      "correta": 3,
+      "dica": "A largura do retângulo sombreado é fixa. Sua área é proporcional à distância entre o fogão e o bojo, então compare os 5 cm iniciais com a distância que dá 35% da bancada.",
+      "explicacao": "Com a largura fixa, a distância final deve ser 70 cm para a área sombreada ocupar 35% da bancada. O aumento é 70 − 5 = 65 cm, que confere com o gabarito oficial.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q142",
+      "numero": 142,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Leitura de Gráfico de Linhas",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "O gráfico apresenta a evolução das temperaturas máxima (Tmáx) e mínima (Tmín) em uma cidade ao longo dos primeiros 15 dias de um mês.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q142.webp",
+          "svg": "",
+          "legenda": "Temperaturas máxima e mínima nos 15 primeiros dias do mês (ENEM 2026 - D2 Q142)"
+        }
+      ],
+      "pergunta": "Os dias em que ocorreram a maior temperatura máxima e a menor temperatura mínima foram, respectivamente,",
+      "alternativas": [
+        "10 e 5.",
+        "10 e 2.",
+        "5 e 15.",
+        "4 e 5.",
+        "4 e 2."
+      ],
+      "correta": 4,
+      "dica": "Use a curva de Tmáx para achar o pico e a curva de Tmín para achar o vale. Anote o dia de cada um.",
+      "explicacao": "Pelo gráfico, o pico da curva de Tmáx ocorre no dia 4 e o ponto mais baixo da curva de Tmín ocorre no dia 2. Isso confere com o gabarito oficial.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q143",
+      "numero": 143,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Unidades de Capacidade e Custo",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um adolescente, tendo em vista uma alimentação saudável, consome diariamente 7,5 dL de leite durante 1 mês (30 dias). Sabe-se que o preço de um litro de leite é R$ 1,98.\n\nDisponível em: www.infopedia.pt. Acesso em: 13 jun. 2012 (adaptado).",
+      "imagens": [],
+      "pergunta": "Nessas condições, o custo mensal com o consumo de leite desse adolescente é de",
+      "alternativas": [
+        "R$ 14,85.",
+        "R$ 22,50.",
+        "R$ 44,55.",
+        "R$ 148,50.",
+        "R$ 445,50."
+      ],
+      "correta": 2,
+      "dica": "1 dL = 0,1 L. Converta o consumo diário para litros e multiplique por 30 dias e pelo preço.",
+      "explicacao": "7,5 dL = 0,75 L por dia. Em 30 dias são 22,5 L. O custo é 22,5 × 1,98 = R$ 44,55.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q144",
+      "numero": 144,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Frações e Representação Decimal",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "O comprimento de escala de um violão é dado pela distância, em polegada, entre o rastilho e a pestana, conforme figura.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q144.webp",
+          "svg": "",
+          "legenda": "Comprimento de escala de um violão: distância entre rastilho e pestana (ENEM 2026 - D2 Q144)"
+        }
+      ],
+      "pergunta": "A representação decimal desse número é",
+      "alternativas": [
+        "25,40.",
+        "22,75.",
+        "21,25.",
+        "16,50.",
+        "6,25."
+      ],
+      "correta": 1,
+      "dica": "Converta a medida mista indicada na figura (parte inteira mais fração de polegada) para decimal.",
+      "explicacao": "Convertendo a medida da figura para decimal, obtém-se 22,75 polegadas, que confere com o gabarito oficial.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q145",
+      "numero": 145,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Porcentagem — Variações Percentuais",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O preço de venda V de um produto, em real, é dado pela expressão V = (M + F) × (1 + L), em que M e F são, respectivamente, os custos dos insumos utilizados e os custos de fabricação, cuja soma representa o custo total do produto, em real, e L é o percentual de lucro sobre o custo total com a venda desse produto.\n\nDurante o último ano, M foi 50% superior a F. Para o ano atual, M teve uma redução de 30% e F, um acréscimo de 45%, ambos em relação ao último ano.",
+      "imagens": [],
+      "pergunta": "Para que o preço de venda V permaneça inalterado, o percentual de lucro no ano atual, em relação ao do último ano, deverá",
+      "alternativas": [
+        "aumentar 15%.",
+        "aumentar 7,5%.",
+        "diminuir 7,5%.",
+        "diminuir 15%.",
+        "manter-se inalterado."
+      ],
+      "correta": 4,
+      "dica": "Escreva M em função de F e compare o custo total (M + F) do ano passado com o do ano atual.",
+      "explicacao": "No último ano, M = 1,5F, então M + F = 2,5F. No ano atual, M = 0,7 × 1,5F = 1,05F e F = 1,45F, então M + F = 2,5F. O custo total não mudou, logo L deve se manter inalterado para V permanecer o mesmo.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q146",
+      "numero": 146,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Porcentagem — Impostos em Cupom Fiscal",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "A imagem representa o cupom fiscal fornecido por um supermercado a um cliente após a realização de sua compra.\n\nSupermercado Exposto & Cia. Ltda.\nAv. dos Impostos, 520 – Cidade Rica\nCNPJ: 10.000.000/0000-00\nCupom fiscal\nLeite 1 L: 2 × 3,00 = 6,00 (5% imposto)\nMargarina 250 g: 1 × 5,00 = 5,00 (20% imposto)\nRefrigerante 2 L: 2 × 8,00 = 16,00 (25% imposto)\nTotal R$ 27,00\n\nPara cada produto, o valor relativo ao imposto é calculado aplicando-se o percentual indicado no cupom sobre o preço por ele cobrado.",
+      "imagens": [],
+      "pergunta": "Qual é o valor total, em real, correspondente aos impostos pagos nessa compra?",
+      "alternativas": [
+        "2,70",
+        "3,15",
+        "4,50",
+        "5,30",
+        "5,40"
+      ],
+      "correta": 3,
+      "dica": "Aplique cada percentual sobre o valor total do respectivo produto (já multiplicado pela quantidade) e some.",
+      "explicacao": "Leite: 5% de 6,00 = 0,30. Margarina: 20% de 5,00 = 1,00. Refrigerante: 25% de 16,00 = 4,00. Total de impostos = 0,30 + 1,00 + 4,00 = R$ 5,30.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q147",
+      "numero": 147,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Análise Combinatória — Soluções Inteiras",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Uma cafeteria vende cápsulas de café nas intensidades tradicional, suave, forte e extraforte. Ela comercializa essas cápsulas em kits com 12 unidades, contendo:\n• pelo menos duas cápsulas de café na intensidade tradicional e pelo menos uma cápsula de cada uma das demais intensidades;\n• quantidades iguais de cápsulas de café nas intensidades suave e forte.",
+      "imagens": [],
+      "pergunta": "Quantos kits diferentes podem ser formados?",
+      "alternativas": [
+        "20",
+        "25",
+        "36",
+        "286",
+        "455"
+      ],
+      "correta": 0,
+      "dica": "Seja t, s, f, e o número de cápsulas de cada intensidade, com s = f. Então t + 2s + e = 12, com t ≥ 2, s ≥ 1 e e ≥ 1. Conte as soluções para cada valor de s.",
+      "explicacao": "Retirando os mínimos (t' = t − 2, s' = s − 1, e' = e − 1), sobra t' + 2s' + e' = 7. Para cada s' de 0 a 3, t' + e' = 7 − 2s' tem (8 − 2s') soluções, ou seja, 8, 6, 4 e 2. O total é 8 + 6 + 4 + 2 = 20 kits.",
+      "sourceName": "2026-d2-matematica-lote3.json"
+    },
+    {
+      "id": "enem-2026-d2-q148",
+      "numero": 148,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Probabilidade",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O conceito de grupo sanguíneo se baseia na presença ou ausência de um ou dois antígenos (A e B) na membrana dos glóbulos vermelhos. Com relação a esses dois antígenos, há quatro grupos sanguíneos.\n• A: apenas o antígeno A está presente;\n• B: apenas o antígeno B está presente;\n• AB: ambos os antígenos estão presentes;\n• O: nenhum dos antígenos está presente.\nAlém dos antígenos A e B, há outro antígeno envolvido, chamado fator Rh, indicado com o sinal “+” quando está presente, ou com o sinal “−” quando está ausente. Dessa forma, o grupo sanguíneo de uma pessoa é descrito usando-se letras e o sinal indicador do fator Rh, por exemplo: O+, A+, AB−. Há dois grupos sanguíneos que se destacam: AB+, denominado “receptor universal”, que em uma transfusão de sangue a pessoa pode receber sangue de qualquer tipo; e O−, denominado “doador universal”, cujo sangue pode ser recebido por qualquer pessoa.\n\nDisponível em: http://saude.hsw.uol.com.br. Acesso em: 2 mar. 2012 (adaptado).\n\nEm uma cidade, foi realizado um levantamento dos grupos sanguíneos de todos os moradores, constatando-se que 25% da população apresenta apenas o antígeno tipo A; 25%, apenas o tipo B e 30%, o tipo AB. Além disso, em cada grupo sanguíneo, a ocorrência do fator Rh+ é de 60%.",
+      "imagens": [],
+      "pergunta": "A probabilidade de uma pessoa dessa cidade, escolhida ao acaso, ser receptora universal ou doadora universal é",
+      "alternativas": [
+        "0,3.",
+        "0,26.",
+        "0,06.",
+        "0,036.",
+        "0,0144."
+      ],
+      "correta": 1,
+      "dica": "O grupo O corresponde ao que sobra após somar A, B e AB. Lembre que o fator Rh− é 40% em cada grupo.",
+      "explicacao": "AB+ = 0,30 · 0,60 = 0,18. O = 100% − 25% − 25% − 30% = 20%, logo O− = 0,20 · 0,40 = 0,08. Os eventos são excludentes: 0,18 + 0,08 = 0,26.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q149",
+      "numero": 149,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Grandezas e Unidades de Medida",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um usuário de telefonia móvel quer contratar um serviço de dados 5G e foi informado de que a taxa média de transferência de dados ofertada nesse serviço é 436 Mb/s. Como ele não conhecia essa unidade de medida, pesquisou e verificou que ela relaciona duas grandezas.",
+      "imagens": [],
+      "pergunta": "Qual razão entre as grandezas fornece a taxa média de transferência de dados?",
+      "alternativas": [
+        "volume de dados / tempo",
+        "distância / volume de dados",
+        "tempo / volume de dados",
+        "velocidade / distância",
+        "distância / tempo"
+      ],
+      "correta": 0,
+      "dica": "Mb é megabit (quantidade de dados) e s é segundo (tempo). A barra indica divisão.",
+      "explicacao": "Mb/s é megabits por segundo, isto é, quantidade (volume) de dados dividida pelo tempo.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q150",
+      "numero": 150,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Espacial — Poliedros",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um artesão confeccionará um pingente conectando uma pirâmide a um prisma, formando um novo poliedro. Para isso, utiliza uma pirâmide com 10 arestas, cuja base é congruente às bases do prisma. Esses dois poliedros serão colados um ao outro, de forma a coincidirem as arestas da base da pirâmide com as arestas de uma das bases do prisma.",
+      "imagens": [],
+      "pergunta": "Quantas faces terá esse pingente?",
+      "alternativas": [
+        "11",
+        "13",
+        "19",
+        "21",
+        "23"
+      ],
+      "correta": 0,
+      "dica": "Descubra o polígono da base pela quantidade de arestas da pirâmide e lembre que as bases coladas deixam de ser faces.",
+      "explicacao": "Pirâmide com 10 arestas: 2n = 10, logo a base é um pentágono. A pirâmide tem 5 faces laterais. O prisma pentagonal tem 5 faces laterais e 2 bases. Ao colar uma base do prisma na base da pirâmide, as duas somem. Restam 5 + 5 + 1 (base livre do prisma) = 11 faces.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q151",
+      "numero": 151,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Analítica — Equação da Circunferência",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um jardim, cuja vista superior é o quadrado ABCD, será reformado para dar lugar a um novo jardim cuja vista superior seja a de um círculo. O jardim circular deverá conter a região do jardim original e ter a menor área possível.\nPara viabilizar o projeto, foi feita a representação no plano cartesiano do jardim original, em que os eixos foram orientados nas direções sul-norte e oeste-leste e graduados em metro. Os pontos que correspondem aos vértices C e D do jardim original estão com suas coordenadas explicitadas, conforme figura.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q151.webp",
+          "svg": "",
+          "legenda": "Representação do jardim ABCD no plano cartesiano (ENEM 2026 - Q151)"
+        }
+      ],
+      "pergunta": "Qual é a equação da circunferência que delimitará a região do novo jardim?",
+      "alternativas": [
+        "x² + y² − 10 = 0",
+        "x² + y² − 8x − 8y + 22 = 0",
+        "x² + y² − 16x − 12y + 90 = 0",
+        "x² + y² − 12x − 10y + 56 = 0",
+        "x² + y² + 8x + 8y + 32 − √10 = 0"
+      ],
+      "correta": 1,
+      "dica": "A menor circunferência que contém um quadrado é a circunscrita: centro no centro do quadrado e raio igual à metade da diagonal.",
+      "explicacao": "A circunferência de menor área tem centro no ponto médio da diagonal do quadrado e raio igual à metade dela. A alternativa B tem centro (4, 4) e r² = 16 + 16 − 22 = 10. Gabarito oficial: B. Conferir com a figura.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q152",
+      "numero": 152,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Sistemas de Equações Lineares",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma padaria vende pizzas de calabresa e de frango. Há 3 funcionários nessa padaria: Ana, Carla e José. No sábado, Ana vendeu 6 pizzas de calabresa e 15 de frango, tendo recebido 780 reais por essas vendas; Carla vendeu 5 pizzas de calabresa e 8 de frango, pelas quais recebeu 470 reais; e José vendeu 4 pizzas de calabresa, porém não anotou a quantidade de pizzas de frango que vendeu, mas sabe que recebeu um total de 520 reais pela venda de pizzas.",
+      "imagens": [],
+      "pergunta": "Qual a quantidade total de pizzas que José vendeu nesse sábado?",
+      "alternativas": [
+        "4",
+        "5",
+        "13",
+        "14",
+        "18"
+      ],
+      "correta": 3,
+      "dica": "Monte um sistema com os dados de Ana e Carla para achar o preço de cada pizza.",
+      "explicacao": "Seja c o preço da pizza de calabresa e f o da de frango. 6c + 15f = 780 e 5c + 8f = 470. Resolvendo, f = 40 e c = 30. José recebeu 4 · 30 = 120 com calabresa, restando 520 − 120 = 400 com frango, ou seja, 10 pizzas de frango. Total: 4 + 10 = 14.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q153",
+      "numero": 153,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Plana — Semelhança e Reflexão",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Em um tipo de mesa de bilhar, sem caçapas, cujo tampo tem o formato de um quadrado com 206 cm de lado e as bolas têm 3 cm de raio, um jogador precisa dar uma tacada na bola branca e fazê-la acertar a bola amarela, sem tocar em outra bola. Para isso, ele considerou uma trajetória poligonal que a bola branca poderia percorrer, rebatendo em três lados distintos da mesa, antes de acertar a bola amarela, conforme indicado na figura, apresentada fora de escala.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q153.webp",
+          "svg": "",
+          "legenda": "Trajetória da bola branca na mesa de bilhar (ENEM 2026 - Q153)"
+        }
+      ],
+      "pergunta": "Qual deve ser a distância d, em centímetro, indicada na figura, para que a bola branca consiga acertar a bola amarela ao percorrer a trajetória considerada pelo jogador?",
+      "alternativas": [
+        "40",
+        "55",
+        "58",
+        "61",
+        "70"
+      ],
+      "correta": 2,
+      "dica": "Em cada rebatida o ângulo de incidência é igual ao de reflexão. Use triângulos semelhantes e desconte o raio das bolas (centros a 3 cm das bordas).",
+      "explicacao": "Resolve-se por semelhança de triângulos nas reflexões, considerando os centros das bolas, que ficam a 3 cm das bordas (tampo útil de 200 cm). Gabarito oficial: 58 cm. Conferir com a figura.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q154",
+      "numero": 154,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Espacial — Volume de Cilindros",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Uma equipe de estudantes de engenharia decidiu construir um modelo experimental de um foguete. Esse modelo tem internamente um compartimento na forma de cilindro circular reto, que deve ser protegido externamente com uma manta, formando um novo cilindro circular reto com mesma altura, como indicado na figura.\nEssa equipe tem duas opções de material para a manta, cujas espessuras e preços estão apresentados no quadro.\n\nMaterial | Espessura da manta (cm) | Preço (a cada 1 000 cm³)\nI | 1,0 | R$ 26,00\nII | 2,0 | R$ 12,00\n\nUtilize 3 como aproximação para π.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q154.webp",
+          "svg": "",
+          "legenda": "Compartimento cilíndrico protegido por manta (ENEM 2026 - Q154)"
+        }
+      ],
+      "pergunta": "A equipe terá menor custo na compra da manta cilíndrica se optar pelo material",
+      "alternativas": [
+        "I, apenas por apresentar a menor espessura.",
+        "I, pois apresenta um custo inferior ao do material II em R$ 6,60.",
+        "II, apenas por apresentar o menor preço por centímetro cúbico.",
+        "II, pois apresenta um custo inferior ao do material I em R$ 2,00.",
+        "II, pois apresenta um custo inferior ao do material I em R$ 5,40."
+      ],
+      "correta": 4,
+      "dica": "O volume da manta é a diferença entre o cilindro externo e o interno: π[(R + e)² − R²]·h. Depois multiplique pelo preço por 1 000 cm³.",
+      "explicacao": "Calcule o volume da manta para cada espessura (diferença entre os cilindros de raios R + e e R, mesma altura h) e multiplique pelo preço por 1 000 cm³. O material II sai mais barato por R$ 5,40. Gabarito oficial: E. Os valores de R e h estão na figura; conferir.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q155",
+      "numero": 155,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Semelhança de Figuras e Razão entre Áreas",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um agricultor possui um terreno plano formado por 4 canteiros, 3 em formato retangular, semelhantes entre si, e 1 em formato triangular, delimitado pelos 3 primeiros, conforme figura.\nOs maiores lados dos canteiros I e II medem 10 m e 8 m, respectivamente, e a área do canteiro I mede 80 m².",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q155.webp",
+          "svg": "",
+          "legenda": "Terreno com canteiros I, II, III e triangular (ENEM 2026 - Q155)"
+        }
+      ],
+      "pergunta": "Qual é a diferença entre as medidas das áreas, em metro quadrado, dos canteiros II e III?",
+      "alternativas": [
+        "16,00",
+        "17,92",
+        "20,00",
+        "22,40",
+        "28,00"
+      ],
+      "correta": 3,
+      "dica": "Em figuras semelhantes, a razão entre as áreas é o quadrado da razão entre os lados correspondentes.",
+      "explicacao": "Canteiro II: razão 8/10 = 0,8, logo área = 80 · 0,64 = 51,2 m². O canteiro III, pela figura, tem maior lado 6 m (triângulo central de lados 6, 8 e 10), com razão 0,6 e área 80 · 0,36 = 28,8 m². A diferença é 51,2 − 28,8 = 22,4 m². Conferir o lado de III na figura.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q156",
+      "numero": 156,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Estatística — Média Aritmética",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "A diretora de uma creche coletou, das cadernetas de vacinação de cinco crianças, a informação sobre o número de doses de vacinas aplicadas nos primeiros quatro semestres de vida. A seguir são apresentadas as sequências das quantidades de doses que cada criança recebeu no 1º, 2º, 3º e 4º semestres, respectivamente:\n• criança I: 10, 5, 5, 5;\n• criança II: 12, 3, 5, 5;\n• criança III: 13, 4, 5, 4;\n• criança IV: 11, 5, 5, 3;\n• criança V: 13, 3, 7, 3.\nA diretora fará uma reunião com os pais das crianças dessa creche com o objetivo de conscientizá-los da importância de completarem as doses de vacinas que faltam. Para ilustrar a importância desse assunto, ela escolherá os dados de uma dessas cinco cadernetas para apresentar na reunião. Serão escolhidos os dados da caderneta de vacinação que apresentar a menor média semestral das quantidades de doses de vacinas aplicadas nos primeiros quatro semestres de vida dessas crianças.",
+      "imagens": [],
+      "pergunta": "A caderneta que contém os dados a serem escolhidos pela diretora para a reunião é a da criança",
+      "alternativas": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "correta": 3,
+      "dica": "Basta somar as doses de cada criança; todas têm 4 semestres, então a menor soma dá a menor média.",
+      "explicacao": "Somas: I = 25; II = 25; III = 26; IV = 24; V = 26. A menor soma (24) é a da criança IV, com média 6 doses por semestre.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q157",
+      "numero": 157,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Função Quadrática — Leitura de Gráfico",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A Carga Tributária Bruta (CTB) é um índice utilizado por agências de pesquisas econômicas para orientar possíveis investidores. O gráfico ilustra os valores percentuais da CTB de um país em função do tempo t, em ano, sendo que t = 0 corresponde a 2021, t = 1 a 2022, t = 2 a 2023, e assim sucessivamente.\nCom base nesses dados, uma agência fez uma extrapolação para estimar o valor percentual da CTB para 2026, considerando que esse índice varia segundo uma função quadrática.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q157.webp",
+          "svg": "",
+          "legenda": "Gráfico da CTB em função do tempo t (ENEM 2026 - Q157)"
+        }
+      ],
+      "pergunta": "O valor percentual da CTB estimado para 2026, obtido por essa agência, foi",
+      "alternativas": [
+        "25,5.",
+        "27,5.",
+        "30,0.",
+        "33,5.",
+        "35,0."
+      ],
+      "correta": 1,
+      "dica": "2026 corresponde a t = 5. Use três pontos do gráfico para determinar a função f(t) = at² + bt + c.",
+      "explicacao": "Com três pontos do gráfico, determina-se a função quadrática e calcula-se f(5), pois 2026 corresponde a t = 5. O resultado é 27,5. Gabarito oficial: B. Os pontos estão na figura; conferir.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q158",
+      "numero": 158,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Função Quadrática — Vértice e Distância entre Pontos",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Uma empresa que produz sinalizadores realiza um teste de segurança de seus produtos. Esse teste consiste em registrar em um plano cartesiano, com os eixos graduados em metro, a trajetória parabólica do projétil lançado pelo sinalizador, e calcular os valores de dois parâmetros, D1 (distância entre o ponto de lançamento e o ponto de altura máxima, em metro) e D2 (distância entre o ponto de lançamento e o ponto de explosão, em metro), conforme representado na figura.\nO nível de segurança do sinalizador é classificado de 1 (nível mínimo) a 5 (nível máximo), segundo os valores apurados para D1 e D2, conforme os critérios apresentados na tabela.\n\nNível | D1 | D2\n1 | D1 < 23 | D2 < 23\n2 | 23 ≤ D1 < 25 | D2 < 23\n3 | 23 ≤ D1 < 25 | 23 ≤ D2 < 25\n4 | D1 ≥ 25 | 23 ≤ D2 < 25\n5 | D1 ≥ 25 | D2 ≥ 25\n\nEm um teste de segurança, a trajetória do projétil lançado por um sinalizador foi modelada pela função y = −0,24x² + 4,8x e apurou-se que k = 15.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q158.webp",
+          "svg": "",
+          "legenda": "Trajetória parabólica do projétil, com D1, D2 e k (ENEM 2026 - Q158)"
+        }
+      ],
+      "pergunta": "De acordo com essa classificação, o nível de segurança desse sinalizador foi",
+      "alternativas": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5."
+      ],
+      "correta": 3,
+      "dica": "Ache o vértice da parábola para D1. Para D2, calcule y em x = k = 15. Em ambos, a distância é medida a partir da origem (0, 0).",
+      "explicacao": "Vértice: x = −4,8 / (2 · −0,24) = 10 e y = −24 + 48 = 24, logo D1 = √(10² + 24²) = 26 ≥ 25. Explosão em x = 15: y = −0,24 · 225 + 72 = 18, logo D2 = √(15² + 18²) = √549 ≈ 23,4, que está entre 23 e 25. D1 ≥ 25 e 23 ≤ D2 < 25 correspondem ao nível 4. Supõe-se que k é a abscissa do ponto de explosão; conferir com a figura.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q159",
+      "numero": 159,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Estatística — Média e Mediana",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": true,
+      "enunciadoAntes": "O quadro apresenta a classificação final dos 6 times que disputaram um campeonato de futebol, com as informações parciais das quantidades de gols marcados e sofridos por esses times.\n\nPosição | Time | Gols marcados | Gols sofridos\n1ª | I | 31 | 23\n2ª | II | 27 | 21\n3ª | III | 34 | y\n4ª | IV | 22 | 26\n5ª | V | 26 | 22\n6ª | VI | x | 28\n\nA média de gols marcados por time nesse campeonato foi 25 e a mediana de gols sofridos foi 24.",
+      "imagens": [],
+      "pergunta": "A soma x + y é igual a",
+      "alternativas": [
+        "32.",
+        "34.",
+        "35.",
+        "42.",
+        "47."
+      ],
+      "correta": -1,
+      "dica": "Questão anulada pelo INEP. Em um campeonato, o total de gols marcados é igual ao total de gols sofridos.",
+      "explicacao": "Questão anulada no gabarito oficial. Pela média, 150 = 140 + x, logo x = 10. Pela mediana (média do 3º e 4º valores ordenados: (23 + y)/2 = 24), y = 25 e x + y = 35. Porém o total de gols marcados (150) deve igualar o de sofridos (120 + y), o que exigiria y = 30. Isso contradiz a mediana, e os dados são inconsistentes.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q160",
+      "numero": 160,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Matemática Financeira — Juros Compostos",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Marcos possui recursos em uma aplicação que rende 1% ao mês a juros compostos. Quando o saldo dessa aplicação alcançar R$ 90 000,00, ele comprará um carro, cujas duas opções de pagamento são:\n• R$ 89 000,00, à vista, no ato da compra;\n• 3 parcelas mensais iguais, no valor de R$ 30 000,00 cada, sendo a primeira paga no ato da compra.\nO pagamento por esse carro será feito utilizando somente recursos provenientes dessa aplicação, que serão resgatados nos momentos apropriados e nas quantias necessárias. Ele escolherá a opção de pagamento na qual, 2 meses após a compra do carro, o saldo de sua aplicação seja o maior.",
+      "imagens": [],
+      "pergunta": "Ao final desses 2 meses, o saldo, em real, da aplicação de Marcos será",
+      "alternativas": [
+        "1 000,00.",
+        "1 010,00.",
+        "1 020,10.",
+        "1 509,00.",
+        "1 824,09."
+      ],
+      "correta": 2,
+      "dica": "Simule o saldo mês a mês nas duas opções, aplicando 1% sobre o saldo antes de cada saque.",
+      "explicacao": "À vista: 90 000 − 89 000 = 1 000, que rendem 2 meses: 1 000 · 1,01² = 1 020,10. Parcelado: 90 000 − 30 000 = 60 000. No mês 1, 60 000 · 1,01 − 30 000 = 30 600. No mês 2, 30 600 · 1,01 − 30 000 = 906. O maior saldo é o do pagamento à vista: R$ 1 020,10.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q161",
+      "numero": 161,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Função Exponencial — Depreciação",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Depreciação é o processo de desvalorização de um bem patrimonial decorrente do uso ou desgaste natural ao longo do tempo. Um carro zero quilômetro é vendido por R$ 80 000,00 e, imediatamente após a venda, ao sair da concessionária, já desvaloriza 10%. A partir daí, há uma depreciação anual de 12%.",
+      "imagens": [],
+      "pergunta": "Qual expressão algébrica relaciona o valor V desse carro, em real, com o tempo de uso t, em ano?",
+      "alternativas": [
+        "V = 72 000 · 0,88ᵗ",
+        "V = 72 000 · 0,12ᵗ",
+        "V = 80 000 · 0,78ᵗ",
+        "V = 80 000 · 0,22ᵗ",
+        "V = 80 000 · 0,12ᵗ"
+      ],
+      "correta": 0,
+      "dica": "A queda de 10% acontece uma única vez, no instante t = 0. Só depois começa a queda anual de 12%.",
+      "explicacao": "Valor inicial após sair da concessionária: 80 000 · 0,90 = 72 000. Cada ano multiplica por 1 − 0,12 = 0,88. Logo V = 72 000 · 0,88ᵗ.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q162",
+      "numero": 162,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Notação Científica e Conversão de Unidades",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um estudante de biologia aprendeu que o diâmetro médio da mitocôndria, organela responsável pela respiração celular, mede 0,75 micrômetro (1 micrômetro equivale à milionésima parte de um metro).\n\nDisponível em: https://brasilescola.uol.com.br. Acesso em: 9 nov. 2022 (adaptado).\n\nPara ter uma ideia do quão pequena é a mitocôndria, o estudante converteu a medida desse diâmetro para a unidade milímetro.",
+      "imagens": [],
+      "pergunta": "A medida do diâmetro médio da mitocôndria, em milímetro, é",
+      "alternativas": [
+        "7,5 × 10⁻¹",
+        "7,5 × 10⁻²",
+        "7,5 × 10⁻⁴",
+        "7,5 × 10⁻⁵",
+        "7,5 × 10⁻⁷"
+      ],
+      "correta": 2,
+      "dica": "1 µm = 10⁻⁶ m e 1 m = 10³ mm.",
+      "explicacao": "1 µm = 10⁻⁶ m = 10⁻³ mm. Então 0,75 µm = 7,5 × 10⁻¹ × 10⁻³ mm = 7,5 × 10⁻⁴ mm.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q163",
+      "numero": 163,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Potências de 10 e Frações",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "No momento do Big Bang, o Universo passou por um crescimento enorme que durou menos de um trilionésimo de segundo. Para se ter uma ideia desse tempo, um trilionésimo é um número que pode ser representado por uma fração em que o numerador é 1 e o denominador é um número inteiro iniciado por 1 seguido apenas de zeros.\n\nDisponível em: http://super.abril.com.br. Acesso em: 16 out. 2015.",
+      "imagens": [],
+      "pergunta": "Representando um trilionésimo por uma fração, quantos zeros após o 1 do denominador existem nessa fração?",
+      "alternativas": [
+        "9",
+        "11",
+        "12",
+        "14",
+        "15"
+      ],
+      "correta": 2,
+      "dica": "Na escala longa usada no Brasil, um trilhão é 10¹².",
+      "explicacao": "Um trilhão é 1 000 000 000 000 = 10¹². Um trilionésimo é 1/10¹², com 12 zeros após o 1 no denominador.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q164",
+      "numero": 164,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Matrizes — Leitura e Interpretação",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Cinco candidatos, C1, C2, C3, C4 e C5, foram selecionados para ocupar vagas para estagiários em uma empresa. Cada um deles foi entrevistado pelos diretores D1, D2, D3, D4 e D5, dos cinco departamentos em que serão alocados. Nas entrevistas, os diretores atribuíram notas de 0 a 5 a cada entrevistado. As notas nessas entrevistas estão dispostas em linhas e colunas, conforme a imagem, na qual a nota posicionada na linha i e na coluna j representa a nota recebida pelo candidato Ci, atribuída pelo diretor Dj. Por exemplo, a nota 4 circulada, que está na segunda linha e na quarta coluna, corresponde à nota atribuída ao candidato C2 pelo diretor D4.\nAo final das entrevistas, o diretor D1 escolherá como estagiário o candidato a quem atribuiu a maior nota; em seguida, o diretor D2 escolherá como estagiário, dentre os restantes, aquele a quem atribuiu a maior nota; e assim sucessivamente.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q164.webp",
+          "svg": "",
+          "legenda": "Matriz de notas dos candidatos C1–C5 atribuídas pelos diretores D1–D5 (ENEM 2026 - Q164)"
+        }
+      ],
+      "pergunta": "O candidato a ser escolhido pelo diretor D5 é o",
+      "alternativas": [
+        "C1.",
+        "C2.",
+        "C3.",
+        "C4.",
+        "C5."
+      ],
+      "correta": 3,
+      "dica": "Cada diretor corresponde a uma coluna. Escolha em ordem, de D1 a D4, e elimine o candidato já escolhido de cada vez. Sobra um candidato para D5.",
+      "explicacao": "Percorra as colunas D1 a D4, escolhendo em cada uma a maior nota entre os candidatos restantes. O candidato que sobra para D5 é o C4. Gabarito oficial: D. As notas estão na imagem; conferir.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q165",
+      "numero": 165,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Funções — Modelagem de Lucro",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma loja de roupas femininas vende apenas blusas e vestidos. O lucro é de R$ 10,00 em cada blusa e de R$ 30,00 em cada vestido, se estes forem comprados com dinheiro em espécie. Contudo, o lucro é 10% menor em cada peça que for comprada utilizando-se um cartão de crédito para o pagamento. Neste mês a loja conseguiu vender um total de 1 800 peças, sendo que todas as blusas e apenas um terço dos vestidos vendidos foram pagos com dinheiro.",
+      "imagens": [],
+      "pergunta": "Se x é a quantidade de blusas vendidas, a expressão que representa o lucro total obtido com as vendas do referido mês é",
+      "alternativas": [
+        "21 600 − 2x",
+        "48 600 − 18x",
+        "50 400 − 18x",
+        "52 200 − 19x",
+        "54 000 − 20x"
+      ],
+      "correta": 2,
+      "dica": "Se há x blusas, há 1 800 − x vestidos. Separe os vestidos pagos em dinheiro (1/3) dos pagos no cartão (2/3, com lucro de R$ 27,00).",
+      "explicacao": "Blusas (todas em dinheiro): 10x. Vestidos: 1 800 − x. Em dinheiro, 1/3 deles a R$ 30: 10(1 800 − x). No cartão, 2/3 deles a R$ 27 (30 − 10%): 18(1 800 − x). Lucro = 10x + 28(1 800 − x) = 50 400 − 18x.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q166",
+      "numero": 166,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Plana — Áreas e Leitura de Planta",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "A Figura 1 mostra a vista superior de um mobiliário de cozinha, que não pode ser desmembrado, montado na casa de um engenheiro.\nFigura 1: Vista superior do mobiliário\nEle mudará para um apartamento, cujo esboço de planta baixa está dado na Figura 2, onde pretende instalar o mobiliário na nova cozinha.\nFigura 2: Planta baixa para reforma\nComo a cozinha do apartamento é muito pequena, decidiu ampliá-la, avançando-a sobre as áreas da sala e do quarto, de modo a manter os formatos retangulares tanto da cozinha quanto do quarto, apenas o necessário para caber o mobiliário da Figura 1 na nova cozinha.\nApós essa reforma, as medidas das áreas, em metro quadrado, da sala e do quarto, serão",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q166-fig1.webp",
+          "svg": "",
+          "legenda": "Figura 1: Vista superior do mobiliário (ENEM 2026 - Q166)"
+        },
+        {
+          "src": "assets/enem/2026/d2-q166-fig2.webp",
+          "svg": "",
+          "legenda": "Figura 2: Planta baixa para reforma (ENEM 2026 - Q166)"
+        }
+      ],
+      "pergunta": "Após essa reforma, as medidas das áreas, em metro quadrado, da sala e do quarto, serão",
+      "alternativas": [
+        "9,75 e 37,50.",
+        "9,75 e 16,00.",
+        "19,00 e 10,75.",
+        "19,75 e 10,00.",
+        "2,00 e 3,75."
+      ],
+      "correta": 3,
+      "dica": "Compare as dimensões do mobiliário (Figura 1) com as da cozinha atual (Figura 2) para ver quanto ela deve avançar em cada direção. Depois recalcule as áreas da sala e do quarto, que continuam retangulares.",
+      "explicacao": "Calcula-se quanto a cozinha precisa avançar em largura e comprimento para comportar o mobiliário. Subtraindo esse avanço das dimensões da sala e do quarto, as áreas ficam 19,75 m² e 10,00 m². Gabarito oficial: D. As medidas estão nas figuras; conferir.",
+      "sourceName": "2026-d2-matematica-lote4.json"
+    },
+    {
+      "id": "enem-2026-d2-q167",
+      "numero": 167,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Escala e Semelhança de Figuras",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Na história da arte brasileira, não há obra tão valiosa quanto o Abaporu, criada em 1928 por Tarsila do Amaral. A figura apresenta essa obra e suas dimensões originais.\n\nAMARAL, Tarsila do. Abaporu. Óleo sobre tela, 85 cm × 73 cm. Museu de Arte Latino-Americana de Buenos Aires, Buenos Aires, 1928.\n\nUma editora pretende lançar um álbum de figurinhas com as obras de arte brasileira mais famosas e, entre elas, está essa obra de Tarsila do Amaral. O álbum tem um espaço destinado para colar a figurinha da obra Abaporu, em formato retangular, cuja área mede 62,05 cm² e com dimensões proporcionais às da obra de arte original. Após a colagem, essa figurinha deve preencher totalmente o espaço a ela destinado.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q167.webp",
+          "svg": "",
+          "legenda": "Abaporu, de Tarsila do Amaral, com dimensões originais 85 cm × 73 cm (ENEM 2026 - Q167)"
+        }
+      ],
+      "pergunta": "Essa obra será representada pela figurinha na escala",
+      "alternativas": [
+        "1 : 2,5",
+        "1 : 3,9",
+        "1 : 5",
+        "1 : 10",
+        "1 : 100"
+      ],
+      "correta": 3,
+      "dica": "Calcule a área da obra original e compare com a área da figurinha: a razão entre áreas é o quadrado da escala linear.",
+      "explicacao": "Área original: 85 × 73 = 6 205 cm². Razão entre as áreas: 62,05 / 6 205 = 1/100. Como a razão entre áreas é o quadrado da escala linear, a escala é √(1/100) = 1/10, ou seja, 1 : 10.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q168",
+      "numero": 168,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Comprimento da Circunferência",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Uma motocicleta tem duas rodas de tamanhos diferentes: a dianteira, com diâmetro externo medindo 0,8 m e, a traseira, cujo diâmetro externo mede 0,6 m. Essa motocicleta foi conduzida por um percurso retilíneo de 3 600 m.\n\nUtilize 3 como aproximação para π.",
+      "imagens": [],
+      "pergunta": "Quantos giros completos a roda traseira deu a mais que a dianteira quando a motocicleta concluiu esse percurso?",
+      "alternativas": [
+        "500",
+        "1 000",
+        "1 500",
+        "2 917",
+        "5 833"
+      ],
+      "correta": 0,
+      "dica": "Cada giro completo percorre um comprimento igual ao da circunferência da roda: C = π · d.",
+      "explicacao": "Roda dianteira: C = 3 × 0,8 = 2,4 m, logo 3 600 / 2,4 = 1 500 giros. Roda traseira: C = 3 × 0,6 = 1,8 m, logo 3 600 / 1,8 = 2 000 giros. Diferença: 2 000 − 1 500 = 500 giros.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q169",
+      "numero": 169,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Estatística: Dispersão e Desvio Padrão",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "A matemática britânica Hannah Fry explica o falso paradoxo de pessoas com a mesma nota média de atratividade em sites de relacionamento terem diferentes graus de popularidade. Segundo Fry, a popularidade de um usuário desse tipo de site não está relacionada apenas à sua nota média de atratividade, mas também à dispersão das notas. Quanto maior o desvio padrão de suas notas, maior é a sua popularidade. Essas notas podem ser:\n\nDisponível em: www.ted.com. Acesso em: 16 maio 2015 (adaptado).\n\nOs gráficos a seguir apresentam as frequências relativas (variando de 0 a 1) de notas de atratividade dadas a 5 usuários de um site de relacionamento.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q169.webp",
+          "svg": "",
+          "legenda": "Gráficos das frequências relativas das notas de atratividade dos usuários 1 a 5 (ENEM 2026 - Q169)"
+        }
+      ],
+      "pergunta": "Segundo o critério apresentado por Hannah Fry, o usuário com maior popularidade é o",
+      "alternativas": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5."
+      ],
+      "correta": 1,
+      "dica": "Maior desvio padrão significa notas mais afastadas da média, isto é, frequências concentradas nos extremos da escala.",
+      "explicacao": "Pelo critério do texto, a popularidade cresce com o desvio padrão. Entre os cinco gráficos, o do usuário 2 é o que tem as notas mais dispersas em torno da média (maior concentração de frequência nos extremos), logo ele tem o maior desvio padrão e a maior popularidade (gabarito B).",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q170",
+      "numero": 170,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Área de Figuras Planas e Porcentagem",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Uma arquiteta elaborou um projeto para a construção de uma escola, cuja planta baixa está apresentada sobre uma malha quadriculada, conforme figura.\n\nPor questões orçamentárias, a direção dessa escola solicitou que o projeto fosse modificado, reduzindo em 25% a área real do refeitório, que se encontra em destaque, de cor amarela, na figura.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q170.webp",
+          "svg": "",
+          "legenda": "Planta baixa da escola sobre malha quadriculada, com o refeitório em destaque (ENEM 2026 - Q170)"
+        }
+      ],
+      "pergunta": "Após a reelaboração do projeto, a medida da área real do refeitório, em metro quadrado, será",
+      "alternativas": [
+        "160",
+        "150",
+        "120",
+        "96",
+        "72"
+      ],
+      "correta": 3,
+      "dica": "Determine a área do refeitório na malha, converta para a escala real e depois aplique a redução de 25%.",
+      "explicacao": "Reduzir 25% equivale a multiplicar a área original por 0,75. A área real original do refeitório, obtida da malha e da escala da planta, é 128 m²; logo, a nova área é 0,75 × 128 = 96 m² (gabarito D).",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q171",
+      "numero": 171,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Probabilidade",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "No Brasil, datas são registradas no formato DD/MM, em que os primeiros dois dígitos codificam o dia do mês, e os dois seguintes, o mês do ano. Em alguns países, esses registros se dão no formato MM/DD, no qual se indica primeiro o mês do ano e depois o dia do mês. Por exemplo, a data 9 de maio é registrada, no Brasil, no formato 09/05, enquanto em alguns países, essa mesma data é registrada no formato 05/09.\n\nUm aplicativo gerará aleatoriamente uma data (dia e mês) de um ano não bissexto.",
+      "imagens": [],
+      "pergunta": "Qual é a probabilidade de que a data gerada tenha o mesmo registro nos dois formatos considerados?",
+      "alternativas": [
+        "12/365",
+        "30/365",
+        "144/365",
+        "1/12",
+        "12/30"
+      ],
+      "correta": 0,
+      "dica": "O registro é igual nos dois formatos apenas quando o número do dia é igual ao número do mês.",
+      "explicacao": "As datas com DD = MM são 01/01, 02/02, ..., 12/12, ou seja, 12 datas. O ano não bissexto tem 365 dias, então a probabilidade é 12/365.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q172",
+      "numero": 172,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Espacial: Projeção Ortogonal",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um jogo envolve blocos retangulares congruentes empilhados. A figura representa a configuração do empilhamento em uma etapa do jogo, de forma que uma das faces de cada bloco está paralela ao plano α, que é perpendicular ao plano β da base. Faces verticais de mesma cor estão em um mesmo plano.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q172.webp",
+          "svg": "",
+          "legenda": "Empilhamento de blocos retangulares e planos α e β, com as figuras das alternativas A a E (ENEM 2026 - Q172)"
+        }
+      ],
+      "pergunta": "A figura que representa a projeção ortogonal desse empilhamento sobre o plano α é",
+      "alternativas": [
+        "Figura A",
+        "Figura B",
+        "Figura C",
+        "Figura D",
+        "Figura E"
+      ],
+      "correta": 4,
+      "dica": "Projetar sobre α é enxergar o empilhamento de frente, perpendicularmente a esse plano. Conte as colunas e a altura de cada uma, sem separar blocos que ficam atrás de outros.",
+      "explicacao": "A projeção ortogonal sobre α sobrepõe, em cada posição horizontal, todos os blocos que ficam em linha na direção perpendicular a α, e só vale a maior altura de cada coluna. Aplicando isso ao empilhamento da figura, a projeção correta é a da alternativa E (gabarito).",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q173",
+      "numero": 173,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Estatística: Leitura de Gráficos e Porcentagem",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Um teste, composto por 5 questões de múltipla escolha, com 5 alternativas de resposta por questão, valendo 1 ponto cada questão, foi aplicado a candidatos de um concurso. Esses candidatos foram classificados em 6 grupos, de acordo com suas notas nesse teste.\n• N0: candidatos com nota 0.\n• N1: candidatos com nota 1.\n• N2: candidatos com nota 2.\n• N3: candidatos com nota 3.\n• N4: candidatos com nota 4.\n• N5: candidatos com nota 5.\n\nTodos os candidatos marcaram uma única alternativa de resposta em cada questão.\n\nNo Gráfico 1, estão descritas as porcentagens com que cada grupo marcou cada alternativa de resposta na questão 1, ficando ausentes as informações dos percentuais dos grupos N4 e N5, que marcaram a alternativa D.\n\nNo Gráfico 2, está apresentada a distribuição dos candidatos por grupo.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q173-g1.webp",
+          "svg": "",
+          "legenda": "Gráfico 1 – Porcentagens de escolhas de alternativas na questão 1, por grupo (ENEM 2026 - Q173)"
+        },
+        {
+          "src": "assets/enem/2026/d2-q173-g2.webp",
+          "svg": "",
+          "legenda": "Gráfico 2 – Distribuição dos candidatos por grupo (ENEM 2026 - Q173)"
+        }
+      ],
+      "pergunta": "Qual é o percentual de candidatos que acertou a questão 1?",
+      "alternativas": [
+        "10%",
+        "12%",
+        "16%",
+        "25%",
+        "28%"
+      ],
+      "correta": 4,
+      "dica": "O percentual total de acertos é a soma, grupo a grupo, da fração do grupo na população multiplicada pela porcentagem do grupo que marcou a alternativa correta (D).",
+      "explicacao": "O percentual de acerto da questão 1 é uma média ponderada: para cada grupo Nk, multiplica-se a participação do grupo (Gráfico 2) pela porcentagem de seus candidatos que marcaram a alternativa D (Gráfico 1), e somam-se os resultados. Com os valores lidos nos dois gráficos, o total é 28% (gabarito E).",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q174",
+      "numero": 174,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Análise Combinatória: Princípio Multiplicativo",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "No esquema estão representadas cinco cidades, P, Q, R, S e T, e todas as estradas que conectam as cidades P a Q e S a T. As estradas que conectam as cidades Q a R e R a S foram omitidas no esquema, porém sabe-se que há mais estradas conectando Q a R do que R a S.\n\nSerá realizada uma viagem saindo da cidade P até a cidade T, passando pelas cidades Q, R e S, nessa ordem. Há um total de 30 possíveis rotas para fazer essa viagem.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q174.webp",
+          "svg": "",
+          "legenda": "Esquema com as cidades P, Q, R, S e T e as estradas P–Q e S–T (ENEM 2026 - Q174)"
+        }
+      ],
+      "pergunta": "A quantidade de estradas que conectam a cidade Q à cidade R é",
+      "alternativas": [
+        "30/(3 × 2)",
+        "30/(3 + 2)",
+        "30/2",
+        "30 − (3 × 2)",
+        "30 − (3 + 2)"
+      ],
+      "correta": 0,
+      "dica": "Pelo princípio multiplicativo, o total de rotas é o produto das quantidades de estradas de cada trecho.",
+      "explicacao": "Sendo 3 as estradas de P a Q e 2 as de S a T, e x e y as de Q a R e de R a S: 3 · x · y · 2 = 30, logo x · y = 30/(3 × 2) = 5. Como x > y e ambos são inteiros positivos, x = 5 e y = 1. A quantidade de estradas Q–R é 5, expressa por 30/(3 × 2).",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q175",
+      "numero": 175,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Leitura e Interpretação de Tabelas",
+      "habilidade": "",
+      "dificuldade": "facil",
+      "anulada": false,
+      "enunciadoAntes": "Um colchão deve ser adequado ao biotipo de cada pessoa, sendo confortável e ao mesmo tempo capaz de suportar o peso do corpo. O quadro apresenta as opções recomendadas da densidade (D) do colchão para diversos biotipos, consideradas a massa e a altura da pessoa. Caso existam duas opções de densidade recomendadas para um mesmo biotipo, a apresentada em negrito indica a que é mais adequada.\n\nMassa (kg) | Até 1,50 m | 1,51 a 1,60 m | 1,61 a 1,70 m | 1,71 a 1,80 m | 1,81 a 1,90 m | Acima de 1,90 m\nAté 50 | D-20 | D-23 | D-23 | - | - | -\n51 a 60 | D-23 | D-23 ou D-26 | D-26 ou D-28 | D-28 | - | -\n61 a 70 | D-26 | D-26 ou D-28 | D-26 ou D-28 | D-28 ou D-30 | D-30 | -\n71 a 80 | - | D-28 | D-28 ou D-30 | D-30 ou D-33 | D-30 ou D-33 | D-33\n81 a 90 | - | - | D-30 | D-30 ou D-33 | D-30 ou D-33 | D-33 ou D-36\n91 a 100 | - | - | D-33 | D-33 | D-33 | D-36\n\nDisponível em: www.inmetro.gov.br. Acesso em: 28 fev. 2012 (adaptado).\n\nUma pessoa com 71 kg de massa e 1,71 m de altura precisa adquirir um novo colchão.",
+      "imagens": [],
+      "pergunta": "A densidade mais adequada de um colchão para essa pessoa é",
+      "alternativas": [
+        "D-26.",
+        "D-28.",
+        "D-30.",
+        "D-33.",
+        "D-36."
+      ],
+      "correta": 2,
+      "dica": "Localize a linha da massa (71 a 80 kg) e a coluna da altura (1,71 a 1,80 m); na célula, a opção em negrito é a mais adequada.",
+      "explicacao": "71 kg está na faixa de 71 a 80 kg e 1,71 m na faixa de 1,71 a 1,80 m. A célula correspondente traz D-30 ou D-33, e a opção em negrito, a mais adequada, é D-30.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q176",
+      "numero": 176,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Plana: Círculos, Triângulo Equilátero e Área",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "O tampo de uma mesa tem o formato da região de cor amarela na figura. Essa região é obtida pela intersecção de três círculos com centros nos pontos A, B e C, respectivamente, e raios de medidas iguais a 1,20 m.\n\nPara cobrir essa mesa, pretende-se comprar uma toalha, com a menor área possível, que cubra o tampo e o exceda em pelo menos 20 cm ao longo de todo o seu contorno.\n\nEm uma loja há cinco modelos de toalhas:\nI. círculo com diâmetro de medida 1,60 m;\nII. círculo com diâmetro de medida 1,76 m;\nIII. quadrado com lados de medida 1,60 m;\nIV. quadrado com lados de medida 1,76 m;\nV. triângulo equilátero com lados de medida 1,60 m.\n\nUtilize 1,7 como aproximação para √3.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q176.webp",
+          "svg": "",
+          "legenda": "Tampo da mesa (região amarela), obtido pela intersecção de três círculos de centros A, B e C (ENEM 2026 - Q176)"
+        }
+      ],
+      "pergunta": "O modelo a ser comprado é o",
+      "alternativas": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "correta": 1,
+      "dica": "Os vértices do tampo são os pontos mais distantes do centro. Calcule essa distância e acrescente os 20 cm de folga para achar o menor círculo que cobre a mesa.",
+      "explicacao": "Com os centros nos vértices de um triângulo equilátero de lado 1,2 m, a distância do centro do tampo a cada vértice é 1,2/√3 = 0,4 · √3 ≈ 0,68 m. Somando os 20 cm de folga, o círculo tem raio 0,88 m, isto é, diâmetro 1,76 m. O círculo de 1,60 m (modelo I) deixa folga de só 12 cm nos vértices, e o triângulo de lado 1,60 m (modelo V) não cobre o tampo com folga. Entre os que servem, o círculo de 1,76 m (modelo II) tem a menor área, então é o modelo II.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q177",
+      "numero": 177,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Porcentagem e Razão: Consumo Médio",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "O volume de água armazenado em um reservatório é dado pela soma do volume útil com o volume de reserva técnica. O volume de reserva técnica só pode ser utilizado após a água do volume útil acabar.\n\nDisponível em: www2.sabesp.com.br. Acesso em: 2 dez. 2017 (adaptado).\n\nEm determinado momento, o reservatório de uma cidade conta com um volume útil de 480 milhões de metros cúbicos e um volume de reserva técnica de 30 milhões de metros cúbicos. Ao se calcular o consumo médio diário de água, concluiu-se que, em um cenário em que o reservatório não seja reabastecido, todo o volume de água armazenado no reservatório seria utilizado em um período de 30 dias. Considerando-se esse cenário, estabeleceu-se a necessidade de redução do volume médio diário de água fornecida atualmente de modo que, ao final desse período de 30 dias, ainda restasse 25% do volume útil no reservatório, além do volume de reserva técnica.",
+      "imagens": [],
+      "pergunta": "Qual deve ser a redução do volume médio diário de água fornecida, em milhão de metros cúbicos, para atender ao que foi estabelecido?",
+      "alternativas": [
+        "5,25",
+        "5,00",
+        "4,25",
+        "4,00",
+        "3,00"
+      ],
+      "correta": 1,
+      "dica": "Compare o consumo diário atual com o consumo diário permitido, lembrando que 25% do volume útil e toda a reserva técnica devem sobrar.",
+      "explicacao": "Consumo atual: (480 + 30)/30 = 17 milhões de m³ por dia. Deve sobrar 25% de 480 = 120, mais 30 de reserva, ou seja, 150. Logo, o consumo permitido em 30 dias é 510 − 150 = 360, que dá 360/30 = 12 milhões por dia. A redução é 17 − 12 = 5 milhões de m³ por dia.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q178",
+      "numero": 178,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Geometria Espacial: Área de Superfícies",
+      "habilidade": "",
+      "dificuldade": "media",
+      "anulada": false,
+      "enunciadoAntes": "Um pai pretende pintar as quatro paredes e o teto do quarto de sua filha, o qual tem a forma de paralelepípedo reto retângulo, com uma porta e duas janelas de formato retangular. A porta tem dimensões de 1 m por 2,20 m; e as janelas, de 1,5 m por 1 m cada. Ele contrata um pintor e informa que a área a ser pintada mede 41,7 m². O pintor pede detalhes do quarto, e o pai informa as medidas da porta e das janelas, que não serão pintadas. Quanto às dimensões do quarto, a medida da altura é 2,8 m e a da largura é 3 m, mas o pai não se recorda da medida do comprimento do quarto.",
+      "imagens": [],
+      "pergunta": "A medida do comprimento do quarto, em metro, é",
+      "alternativas": [
+        "2,8.",
+        "3,5.",
+        "4,4.",
+        "5,1.",
+        "5,3."
+      ],
+      "correta": 1,
+      "dica": "Monte a área total (quatro paredes + teto), desconte a porta e as duas janelas e iguale a 41,7 m².",
+      "explicacao": "Sendo c o comprimento: paredes = 2 · (3 + c) · 2,8 = 16,8 + 5,6c; teto = 3c. Aberturas: 1 · 2,2 + 2 · (1,5 · 1) = 5,2 m². Então 16,8 + 5,6c + 3c − 5,2 = 41,7, ou seja, 8,6c = 30,1 e c = 3,5 m.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q179",
+      "numero": 179,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Função Logarítmica e Média Aritmética",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "O gráfico registra, sobre uma malha quadriculada, as quantidades de unidades habitacionais vendidas em um município, nos dois primeiros meses do ano, e a curva que fornece a estimativa E da quantidade de unidades vendidas nesse município, para o segundo semestre do mesmo ano, descrita pela função\n\nE(n) = 1 500 + 2 000 × log10 (1 + n), com 6 ≤ n ≤ 12,\n\nsendo n o número que identifica o mês. Por exemplo, a estimativa da quantidade de unidades vendidas ao longo do mês de agosto é E(8) = 1 500 + 2 000 × log10 (1 + 8).\n\nAo final do primeiro bimestre, calculou-se a média mensal de unidades vendidas nesse período e, para projetar o crescimento das vendas nesse ano, estimou-se a média mensal de unidades habitacionais que serão vendidas no último bimestre desse ano comparando-se essas duas médias.\n\nUtilize log10 12 = 1,079 e log10 13 = 1,114.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q179.webp",
+          "svg": "",
+          "legenda": "Unidades vendidas nos dois primeiros meses e curva estimada E(n) para o segundo semestre (ENEM 2026 - Q179)"
+        }
+      ],
+      "pergunta": "Em quantas unidades a média de vendas estimada para o último bimestre superou a média calculada do primeiro bimestre?",
+      "alternativas": [
+        "1 079",
+        "1 193",
+        "3 688",
+        "10 000",
+        "20 000"
+      ],
+      "correta": 1,
+      "dica": "O último bimestre corresponde aos meses 11 e 12. Use E(11) e E(12) com os logaritmos fornecidos e compare com a média lida no gráfico para janeiro e fevereiro.",
+      "explicacao": "E(11) = 1 500 + 2 000 · log10 12 = 1 500 + 2 158 = 3 658 e E(12) = 1 500 + 2 000 · log10 13 = 1 500 + 2 228 = 3 728. A média do último bimestre é (3 658 + 3 728)/2 = 3 693. Pelo gabarito, a média do primeiro bimestre lida no gráfico é 2 500, e a diferença é 3 693 − 2 500 = 1 193.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    },
+    {
+      "id": "enem-2026-d2-q180",
+      "numero": 180,
+      "ano": 2026,
+      "dia": 2,
+      "area": "Matemática",
+      "disciplina": "Matemática",
+      "topico": "Trigonometria e Interpretação de Gráficos de Funções",
+      "habilidade": "",
+      "dificuldade": "dificil",
+      "anulada": false,
+      "enunciadoAntes": "Uma câmera P, com ângulo de visão de 90°, leva 30 segundos para se deslocar do ponto M ao ponto N, no sentido horário e em velocidade angular constante, sobre um trilho em formato de um quarto de circunferência, com 2 m de raio e centro no ponto O. Ao iniciar o movimento, ela é ligada e inicia a captura da imagem do segmento OT, que é parte da semirreta s, que tem origem no ponto O e é perpendicular ao segmento OM, conforme os esquemas.\n\nA câmera é desligada no instante em que chega ao ponto N.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q180.webp",
+          "svg": "",
+          "legenda": "Esquemas da câmera P sobre o trilho MN, com centro O, semirreta s e segmento OT, e gráficos das alternativas A a E (ENEM 2026 - Q180)"
+        }
+      ],
+      "pergunta": "O gráfico que descreve a relação entre o comprimento c, em metro, do segmento OT, e o tempo t, em segundo, durante o período em que a câmera fica ligada é",
+      "alternativas": [
+        "Gráfico A",
+        "Gráfico B",
+        "Gráfico C",
+        "Gráfico D",
+        "Gráfico E"
+      ],
+      "correta": 4,
+      "dica": "Como a velocidade angular é constante, o ângulo percorrido é proporcional ao tempo (90° em 30 s). O comprimento c depende desse ângulo por uma razão trigonométrica, então o gráfico não é uma reta.",
+      "explicacao": "O ângulo de P cresce linearmente com o tempo (3° por segundo), e o comprimento c de OT é função trigonométrica desse ângulo, portanto o gráfico c × t é uma curva, não uma reta. Pelo gabarito oficial, a curva que representa essa relação é a da alternativa E.",
+      "sourceName": "2026-d2-matematica-lote5.json"
+    }
+  ]
+}
