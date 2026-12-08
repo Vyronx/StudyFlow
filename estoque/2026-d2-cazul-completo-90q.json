@@ -136,7 +136,7 @@
         {
           "src": "assets/enem/2026/d2-q95.webp",
           "svg": "",
-          "legenda": "Maquete da sala e circuito com as lâmpadas A, B, C e D e os amperímetros (ENEM 2026 - Q95)."
+          "legenda": ""
         }
       ],
       "pergunta": "As correntes medidas nos amperímetros serão iguais e não nulas quando a(s)",
@@ -192,18 +192,18 @@
       "enunciadoAntes": "O modelo de Rutherford para o átomo consiste em um núcleo bastante denso, pequeno e carregado positivamente, ao redor do qual orbitam partículas negativas. A interação atrativa entre o núcleo e os elétrons foi explicada posteriormente pela existência de uma força centrípeta de origem elétrica, cujo módulo, segundo a lei de Coulomb, é proporcional à constante eletrostática e ao quadrado da carga elementar, e inversamente proporcional ao quadrado da distância entre o núcleo e os elétrons. No entanto, o modelo planetário proposto por Rutherford não concorda com a teoria eletromagnética clássica, segundo a qual os elétrons descreveriam um movimento em espiral e se chocariam com o núcleo, o que não corresponde à realidade.",
       "imagens": [
         {
-          "src": "assets/enem/2026/d2-q97-alternativas.webp",
+          "src": "assets/enem/2026/d2-q97.webp",
           "svg": "",
-          "legenda": "Gráficos das alternativas A a E (força de atração em função do tempo) — ENEM 2026 - Q97."
+          "legenda": ""
         }
       ],
       "pergunta": "Qual gráfico apresenta a força de atração entre o núcleo e o elétron, em função do tempo para o átomo de hidrogênio, levando em consideração a teoria eletromagnética clássica?",
       "alternativas": [
-        "Gráfico A",
-        "Gráfico B",
-        "Gráfico C",
-        "Gráfico D",
-        "Gráfico E"
+       { "texto": "Gráfico A", "imagem": "assets/enem/2026/d2-q97-altA.webp" },
+       { "texto": "Gráfico B", "imagem": "assets/enem/2026/d2-q97-altB.webp" },
+       { "texto": "Gráfico C", "imagem": "assets/enem/2026/d2-q97-altC.webp" },
+       { "texto": "Gráfico D", "imagem": "assets/enem/2026/d2-q97-altD.webp" },
+       { "texto": "Gráfico E", "imagem": "assets/enem/2026/d2-q97-altE.webp" }
       ],
       "correta": 3,
       "dica": "Na espiral, a distância r diminui com o tempo. Como F = k·e²/r², o que acontece com F quando r tende a zero?",
@@ -221,8 +221,14 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "O quadro lista o resultado da simulação feita por uma engenheira para dimensionar as fontes de calor no interior de um escritório onde trabalham 20 pessoas. Todos os equipamentos e as pessoas dissipam calor de acordo com os valores no quadro. Para manter constante a temperatura do escritório, ela precisa de um aparelho de ar-condicionado o mais econômico possível. Considere as paredes isolantes e o fator de conversão 1 Btu/h = 0,3 W.\n\nFonte de calor | Quantidade | Potência individual (W)\nLâmpada | 10 | 100\nComputador | 20 | 150\nGeladeira | 2 | 500\nPessoa adulta | 20 | 200",
-      "imagens": [],
+      "enunciadoAntes": "O quadro lista o resultado da simulação feita por uma engenheira para dimensionar as fontes de calor no interior de um escritório onde trabalham 20 pessoas. Todos os equipamentos e as pessoas dissipam calor de acordo com os valores no quadro. Para manter constante a temperatura do escritório, ela precisa de um aparelho de ar-condicionado o mais econômico possível. Considere as paredes isolantes e o fator de conversão 1 Btu/h = 0,3 W.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q98.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "Qual é a capacidade de refrigeração, em British thermal unit por hora, do aparelho selecionado?",
       "alternativas": [
         "7 000 Btu/h",
@@ -389,12 +395,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "O comprimento da parte oscilante da corda de um violão determina a nota musical emitida. No braço do violão, são colocadas peças metálicas espaçadas chamadas trastes. Quando as cordas são pressionadas entre os trastes, os comprimentos de suas partes oscilantes são reduzidos, gerando ondas de diferentes frequências. Algumas notas com os valores aproximados de suas frequências são apresentadas no quadro. A figura ilustra um violão com cordas de comprimento total vibrante (L_T) igual a 60 cm. Considere o modo de vibração fundamental (n = 1) e que as frequências de vibração são inversamente proporcionais ao comprimento da parte oscilante da corda. Sabe-se que a primeira corda oscila com frequência de 660 Hz (a nota mi) quando não pressionada (corda livre).\n\nFrequência das notas musicais, em hertz, no sistema temperado\nOitava | Dó | Ré | Mi | Fá | Sol | Lá | Si\n3ª | 130 | 147 | 165 | 175 | 196 | 220 | 248\n4ª | 260 | 294 | 330 | 349 | 392 | 440 | 495\n5ª | 520 | 587 | 660 | 698 | 784 | 880 | 990\n6ª | 1 040 | 1 174 | 1 320 | 1 397 | 1 568 | 1 760 | 1 980\nOLIVEIRA, Leonardo M.; VEIT, Eliane A.; SCHNEIDER, Claúdio. Oitavas e notas. Disponível em: www.if.ufrgs.br. Acesso em: 6 nov. 2023 (adaptado).",
+      "enunciadoAntes": "O comprimento da parte oscilante da corda de um violão determina a nota musical emitida. No braço do violão, são colocadas peças metálicas espaçadas chamadas trastes. Quando as cordas são pressionadas entre os trastes, os comprimentos de suas partes oscilantes são reduzidos, gerando ondas de diferentes frequências. Algumas notas com os valores aproximados de suas frequências são apresentadas no quadro. A figura ilustra um violão com cordas de comprimento total vibrante (L_T) igual a 60 cm. Considere o modo de vibração fundamental (n = 1) e que as frequências de vibração são inversamente proporcionais ao comprimento da parte oscilante da corda. Sabe-se que a primeira corda oscila com frequência de 660 Hz (a nota mi) quando não pressionada (corda livre).",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q104.webp",
           "svg": "",
-          "legenda": "Violão com cordas de comprimento total vibrante L_T = 60 cm (ENEM 2026 - Q104)."
+          "legenda": "OLIVEIRA, Leonardo M.; VEIT, Eliane A.; SCHNEIDER, Claúdio. Oitavas e notas. Disponível em: www.if.ufrgs.br. Acesso em: 6 nov. 2023 (adaptado)."
         }
       ],
       "pergunta": "Ao pressionar a primeira corda, de forma que a sua parte oscilante tenha 45 centímetros, e fazê-la vibrar, qual é a nota emitida pela corda?",
@@ -454,7 +460,13 @@
       "dificuldade": "facil",
       "anulada": false,
       "enunciadoAntes": "A busca por fontes alternativas de energia é uma das grandes preocupações da humanidade devido ao possível esgotamento dos combustíveis fósseis e à degradação ambiental causada por eles. Como a demanda de energia cresce significativamente, há um grande investimento em outros tipos de geração de energia, tais como hidrelétrica, nuclear, solar, termelétrica a biomassa e eólica.\nBIZERRA, Ayla M. C.; QUEIROZ, Jorge L. A.; COUTINHO, Demétrios A. M. O impacto ambiental dos combustíveis fósseis e dos biocombustíveis: as concepções de estudantes do ensino médio sobre o tema. Rev bea, n. 3, 2018 (adaptado).",
-      "imagens": [],
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q106.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "Dentre as fontes de energia citadas, o tipo de energia oriunda de uma fonte não renovável, que independe das condições climáticas para ser obtida, é a",
       "alternativas": [
         "nuclear, gerada pela fissão nuclear do urânio.",
@@ -563,12 +575,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "O elemento nitrogênio é encontrado na atmosfera e na litosfera, participando de importantes ciclos biogeoquímicos da vida no planeta. Na figura são apresentadas as espécies iônicas e moleculares mais comumente encontradas para esse elemento, as quais estão em diferentes estados de oxidação.\n\nMARTINS, Claudia R. et al. Ciclos globais de carbono, nitrogênio e enxofre: a importância na química atmosférica. Química Nova na Escola, n. 5, nov. 2003 (adaptado).",
+      "enunciadoAntes": "O elemento nitrogênio é encontrado na atmosfera e na litosfera, participando de importantes ciclos biogeoquímicos da vida no planeta. Na figura são apresentadas as espécies iônicas e moleculares mais comumente encontradas para esse elemento, as quais estão em diferentes estados de oxidação.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q110.webp",
           "svg": "",
-          "legenda": "Espécies de nitrogênio em diferentes estados de oxidação (ENEM 2026 - D2 Q110)"
+          "legenda": "MARTINS, Claudia R. et al. Ciclos globais de carbono, nitrogênio e enxofre: a importância na química atmosférica. Química Nova na Escola, n. 5, nov. 2003 (adaptado)."
         }
       ],
       "pergunta": "Em quais espécies presentes na atmosfera e na litosfera, respectivamente, o elemento nitrogênio encontra-se no menor estado de oxidação?",
@@ -626,7 +638,7 @@
         {
           "src": "assets/enem/2026/d2-q112.webp",
           "svg": "",
-          "legenda": "Circuito com sensor Rs (ENEM 2026 - D2 Q112)"
+          "legenda": ""
         }
       ],
       "pergunta": "A tensão elétrica, em volt, entre os pontos A e B da figura, quando o sensor estiver à temperatura de 800 K é de",
@@ -653,8 +665,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "Uma instalação de radar, usada para rastrear aviões, emite ondas eletromagnéticas com velocidade estimada de 300 mil quilômetros por segundo. Um avião que saiu da rota foi localizado em um raio de 75 quilômetros do aeroporto onde fica o radar. O operador usou o tempo dispendido para enviar e receber a resposta com a finalidade de estimar a localização do avião.\n\nDisponível em: www.pasternack.com. Acesso em: 1 abr. 2026 (adaptado).",
-      "imagens": [],
+      "enunciadoAntes": "Uma instalação de radar, usada para rastrear aviões, emite ondas eletromagnéticas com velocidade estimada de 300 mil quilômetros por segundo. Um avião que saiu da rota foi localizado em um raio de 75 quilômetros do aeroporto onde fica o radar. O operador usou o tempo dispendido para enviar e receber a resposta com a finalidade de estimar a localização do avião.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q113.webp",
+          "svg": "",
+          "legenda": "Disponível em: www.pasternack.com. Acesso em: 1 abr. 2026 (adaptado)."
+        }
+      ],
       "pergunta": "O tempo, em segundo, medido foi de",
       "alternativas": [
         "2,0 × 10³ s.",
@@ -736,7 +754,7 @@
         {
           "src": "assets/enem/2026/d2-q116.webp",
           "svg": "",
-          "legenda": "Tubo em U com líquidos imiscíveis A e B (ENEM 2026 - D2 Q116)"
+          "legenda": ""
         }
       ],
       "pergunta": "A comparação entre as novas alturas e as anteriores revela que",
@@ -815,8 +833,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "O quadro foi retirado de um manual que apresenta as especificações e a potência de um aparelho de TV.\n\nAlimentação: 110-220 V e 50-60 Hz\nPotência Média em uso: 158 W\nEm espera: 1 W",
-      "imagens": [],
+      "enunciadoAntes": "O quadro foi retirado de um manual que apresenta as especificações e a potência de um aparelho de TV.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q119.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "Se uma pessoa assistiu à TV durante 4 horas e no restante do dia o aparelho permaneceu em espera, qual é a porcentagem da energia utilizada em espera quando comparada com o total de energia utilizado?",
       "alternativas": [
         "0,2%",
@@ -867,8 +891,14 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "Um dos problemas ambientais relacionados à queima de combustíveis para obtenção de energia reside na produção de gases tóxicos, como CO, NOx e SOx, e materiais particulados, como fuligem. O quadro apresenta valores de entalpia de reação da combustão de cinco fontes energéticas.\n\nCombustível | Equação | Entalpia (kJ·mol⁻¹)\nEtanol | C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O | −1 368\nMetano | CH₄ + 2 O₂ → CO₂ + 2 H₂O | −890\nMetanol | CH₄O + 3/2 O₂ → CO₂ + 2 H₂O | −726\nAcetileno (etino) | C₂H₂ + 5/2 O₂ → 2 CO₂ + H₂O | −1 301\nCarvão (antracito) | C + O₂ → CO₂ | −355\n\nATKINS, Peter; JONES, Loretta. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006 (adaptado).",
-      "imagens": [],
+      "enunciadoAntes": "Um dos problemas ambientais relacionados à queima de combustíveis para obtenção de energia reside na produção de gases tóxicos, como CO, NOx e SOx, e materiais particulados, como fuligem. O quadro apresenta valores de entalpia de reação da combustão de cinco fontes energéticas.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q121.webp",
+          "svg": "",
+          "legenda": "ATKINS, Peter; JONES, Loretta. Princípios de química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman, 2006 (adaptado)."
+        }
+      ],
       "pergunta": "Qual é o combustível mais eficiente em relação à quantidade de energia gerada por quantidade de matéria, em mol, de carbono?",
       "alternativas": [
         "Etanol.",
@@ -893,12 +923,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "Uma fabricante de automóveis anunciou o plano de eletrificar toda a sua frota até o ano 2030. Determinado protótipo é parte fundamental dessa estratégia por ter autonomia de 1 000 km e um gasto energético de 1 kWh para cada 10 km, quando ocupado por quatro pessoas. O gráfico apresenta, para vários meios de transporte, o gasto energético por passageiro, considerado como um dos fatores determinantes para o desenvolvimento de políticas públicas de regulação dos meios de transporte.\n\nDisponível em: https://quatrorodas.abril.com.br. Acesso em: 2 dez. 2021 (adaptado).",
+      "enunciadoAntes": "Uma fabricante de automóveis anunciou o plano de eletrificar toda a sua frota até o ano 2030. Determinado protótipo é parte fundamental dessa estratégia por ter autonomia de 1 000 km e um gasto energético de 1 kWh para cada 10 km, quando ocupado por quatro pessoas. O gráfico apresenta, para vários meios de transporte, o gasto energético por passageiro, considerado como um dos fatores determinantes para o desenvolvimento de políticas públicas de regulação dos meios de transporte.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q122.webp",
           "svg": "",
-          "legenda": "Gasto energético dos transportes (ENEM 2026 - D2 Q122)"
+          "legenda": "Disponível em: https://quatrorodas.abril.com.br. Acesso em: 2 dez. 2021 (adaptado)."
         }
       ],
       "pergunta": "De acordo com o gráfico, quantos meios de transporte apresentam maior eficiência energética que esse protótipo?",
@@ -930,7 +960,7 @@
         {
           "src": "assets/enem/2026/d2-q123.webp",
           "svg": "",
-          "legenda": "Via metabólica hipotética de pigmentação (ENEM 2026 - D2 Q123)"
+          "legenda": ""
         }
       ],
       "pergunta": "Um dos possíveis genótipos de uma planta rosa é",
@@ -988,7 +1018,7 @@
         {
           "src": "assets/enem/2026/d2-q125.webp",
           "svg": "",
-          "legenda": "Espectro de absorção de luz pela planta (ENEM 2026 - D2 Q125)"
+          "legenda": ""
         }
       ],
       "pergunta": "Com base nessas informações e no gráfico, qual é o valor mais próximo da energia, em joule, que cada folha absorverá a cada segundo?",
@@ -1067,8 +1097,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "Estratégia de conservação recupera estoque natural de peixes na região do Médio Solimões\n\nO pirarucu (Arapaima gigas) é um dos maiores peixes de água doce do mundo e um importante recurso pesqueiro para comunidades ribeirinhas. Ele está na lista da convenção internacional de espécies com risco de extinção. Mas, na região do Médio Solimões, desde que o Instituto Mamirauá presta assistência à pesca, a população de pirarucu aumentou 620%. A captura do pirarucu é realizada da segunda quinzena de outubro até 30 de novembro, data limite para a autorização da pesca. Isso porque o período de dezembro a maio compreende o defeso para a reprodução dos peixes. Na região, o tamanho médio desses animais inclusive aumentou, com a média passando de 1,27 m em 1998 para 1,80 m em 2022.\n\nDisponível em: www.gov.br/mcti. Acesso em: 23 abr. 2024 (adaptado).",
-      "imagens": [],
+      "enunciadoAntes": "Estratégia de conservação recupera estoque natural de peixes na região do Médio Solimões\n\nO pirarucu (Arapaima gigas) é um dos maiores peixes de água doce do mundo e um importante recurso pesqueiro para comunidades ribeirinhas. Ele está na lista da convenção internacional de espécies com risco de extinção. Mas, na região do Médio Solimões, desde que o Instituto Mamirauá presta assistência à pesca, a população de pirarucu aumentou 620%. A captura do pirarucu é realizada da segunda quinzena de outubro até 30 de novembro, data limite para a autorização da pesca. Isso porque o período de dezembro a maio compreende o defeso para a reprodução dos peixes. Na região, o tamanho médio desses animais inclusive aumentou, com a média passando de 1,27 m em 1998 para 1,80 m em 2022.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q128.webp",
+          "svg": "",
+          "legenda": "Disponível em: www.gov.br/mcti. Acesso em: 23 abr. 2024 (adaptado)."
+        }
+      ],
       "pergunta": "Qual estratégia de conservação está sendo utilizada nessa região?",
       "alternativas": [
         "Extrativismo sustentável.",
@@ -1145,12 +1181,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "A figura representa uma resposta imune secundária à presença de determinadas bactérias.\n\nDisponível em: https://cienciaviva.org.br. Acesso em: 6 jul. 2026 (adaptado).",
+      "enunciadoAntes": "A figura representa uma resposta imune secundária à presença de determinadas bactérias.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q131.webp",
           "svg": "",
-          "legenda": "Esquema de resposta imune secundária (ENEM 2026 - D2 Q131)"
+          "legenda": "Disponível em: https://cienciaviva.org.br. Acesso em: 6 jul. 2026 (adaptado)."
         }
       ],
       "pergunta": "A célula 2 do sistema imunológico representada na figura é um",
@@ -1203,12 +1239,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "A vanilina, C₈H₈O₃, é um composto orgânico responsável pelo odor característico do extrato da semente de baunilha, aromatizante largamente utilizado em alimentos, bebidas, perfumes e fármacos. Sua estrutura química está representada por esferas com cores distintas para destacar os diferentes átomos.\n\nPACHECO, Sabrina M. V.; DAMASIO, Felipe. Vanilina: origem, propriedades e produção. Química Nova na Escola, n. 4, nov. 2010 (adaptado).",
+      "enunciadoAntes": "A vanilina, C₈H₈O₃, é um composto orgânico responsável pelo odor característico do extrato da semente de baunilha, aromatizante largamente utilizado em alimentos, bebidas, perfumes e fármacos. Sua estrutura química está representada por esferas com cores distintas para destacar os diferentes átomos.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q133.webp",
           "svg": "",
-          "legenda": "Estrutura da vanilina com grupos funcionais 1, 2 e 3 (ENEM 2026 - D2 Q133)"
+          "legenda": "PACHECO, Sabrina M. V.; DAMASIO, Felipe. Vanilina: origem, propriedades e produção. Química Nova na Escola, n. 4, nov. 2010 (adaptado)."
         }
       ],
       "pergunta": "Os grupos funcionais 1, 2 e 3 são, respectivamente,",
@@ -1261,12 +1297,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "Uma célula a combustível fornece energia elétrica por meio de uma reação química, conforme representação a seguir.\n\nGONICK, Lawrence; CRIDDLE, Craig. The Cartoon Guide to Chemistry. New York: Collins Reference, 2005 (adaptado).",
+      "enunciadoAntes": "Uma célula a combustível fornece energia elétrica por meio de uma reação química, conforme representação a seguir.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q135.webp",
           "svg": "",
-          "legenda": "Esquema de célula a combustível (ENEM 2026 - D2 Q135)"
+          "legenda": "GONICK, Lawrence; CRIDDLE, Craig. The Cartoon Guide to Chemistry. New York: Collins Reference, 2005 (adaptado)."
         }
       ],
       "pergunta": "A equação química global desse processo é:",
@@ -1298,7 +1334,7 @@
         {
           "src": "assets/enem/2026/d2-q136.webp",
           "svg": "",
-          "legenda": "Tabuleiro com 4 círculos tangentes e região verde (ENEM 2026 - D2 Q136)"
+          "legenda": ""
         }
       ],
       "pergunta": "A medida mínima de r, em centímetro, a ser escolhida é",
@@ -1403,8 +1439,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "O dono de uma loja de importados realizou o balanço das vendas realizadas no primeiro semestre deste ano. A tabela apresenta a quantidade de tablets de um modelo vendido em cada mês desse período.\n\nMês | Quantidade de tablets vendidos\nJaneiro | 44\nFevereiro | 56\nMarço | 44\nAbril | 48\nMaio | 62\nJunho | 52",
-      "imagens": [],
+      "enunciadoAntes": "O dono de uma loja de importados realizou o balanço das vendas realizadas no primeiro semestre deste ano. A tabela apresenta a quantidade de tablets de um modelo vendido em cada mês desse período.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q140.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "A mediana das quantidades mensais de tablets desse modelo vendidos no primeiro semestre é",
       "alternativas": [
         "44.",
@@ -1434,7 +1476,7 @@
         {
           "src": "assets/enem/2026/d2-q141.webp",
           "svg": "",
-          "legenda": "Bancada com fogão cooktop e pia (ENEM 2026 - D2 Q141)"
+          "legenda": ""
         }
       ],
       "pergunta": "A distância entre o fogão e o bojo da pia deverá ser aumentada em quantos centímetros?",
@@ -1466,7 +1508,7 @@
         {
           "src": "assets/enem/2026/d2-q142.webp",
           "svg": "",
-          "legenda": "Temperaturas máxima e mínima nos 15 primeiros dias do mês (ENEM 2026 - D2 Q142)"
+          "legenda": ""
         }
       ],
       "pergunta": "Os dias em que ocorreram a maior temperatura máxima e a menor temperatura mínima foram, respectivamente,",
@@ -1524,7 +1566,7 @@
         {
           "src": "assets/enem/2026/d2-q144.webp",
           "svg": "",
-          "legenda": "Comprimento de escala de um violão: distância entre rastilho e pestana (ENEM 2026 - D2 Q144)"
+          "legenda": ""
         }
       ],
       "pergunta": "A representação decimal desse número é",
@@ -1577,8 +1619,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "A imagem representa o cupom fiscal fornecido por um supermercado a um cliente após a realização de sua compra.\n\nSupermercado Exposto & Cia. Ltda.\nAv. dos Impostos, 520 – Cidade Rica\nCNPJ: 10.000.000/0000-00\nCupom fiscal\nLeite 1 L: 2 × 3,00 = 6,00 (5% imposto)\nMargarina 250 g: 1 × 5,00 = 5,00 (20% imposto)\nRefrigerante 2 L: 2 × 8,00 = 16,00 (25% imposto)\nTotal R$ 27,00\n\nPara cada produto, o valor relativo ao imposto é calculado aplicando-se o percentual indicado no cupom sobre o preço por ele cobrado.",
-      "imagens": [],
+      "enunciadoAntes": "A imagem representa o cupom fiscal fornecido por um supermercado a um cliente após a realização de sua compra.\n\nPara cada produto, o valor relativo ao imposto é calculado aplicando-se o percentual indicado no cupom sobre o preço por ele cobrado.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q146.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "Qual é o valor total, em real, correspondente aos impostos pagos nessa compra?",
       "alternativas": [
         "2,70",
@@ -1712,7 +1760,7 @@
         {
           "src": "assets/enem/2026/d2-q151.webp",
           "svg": "",
-          "legenda": "Representação do jardim ABCD no plano cartesiano (ENEM 2026 - Q151)"
+          "legenda": ""
         }
       ],
       "pergunta": "Qual é a equação da circunferência que delimitará a região do novo jardim?",
@@ -1770,7 +1818,7 @@
         {
           "src": "assets/enem/2026/d2-q153.webp",
           "svg": "",
-          "legenda": "Trajetória da bola branca na mesa de bilhar (ENEM 2026 - Q153)"
+          "legenda": ""
         }
       ],
       "pergunta": "Qual deve ser a distância d, em centímetro, indicada na figura, para que a bola branca consiga acertar a bola amarela ao percorrer a trajetória considerada pelo jogador?",
@@ -1797,12 +1845,12 @@
       "habilidade": "",
       "dificuldade": "dificil",
       "anulada": false,
-      "enunciadoAntes": "Uma equipe de estudantes de engenharia decidiu construir um modelo experimental de um foguete. Esse modelo tem internamente um compartimento na forma de cilindro circular reto, que deve ser protegido externamente com uma manta, formando um novo cilindro circular reto com mesma altura, como indicado na figura.\nEssa equipe tem duas opções de material para a manta, cujas espessuras e preços estão apresentados no quadro.\n\nMaterial | Espessura da manta (cm) | Preço (a cada 1 000 cm³)\nI | 1,0 | R$ 26,00\nII | 2,0 | R$ 12,00\n\nUtilize 3 como aproximação para π.",
+      "enunciadoAntes": "Uma equipe de estudantes de engenharia decidiu construir um modelo experimental de um foguete. Esse modelo tem internamente um compartimento na forma de cilindro circular reto, que deve ser protegido externamente com uma manta, formando um novo cilindro circular reto com mesma altura, como indicado na figura.\n\nEssa equipe tem duas opções de material para a manta, cujas espessuras e preços estão apresentados no quadro.\n\nUtilize 3 como aproximação para π.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q154.webp",
           "svg": "",
-          "legenda": "Compartimento cilíndrico protegido por manta (ENEM 2026 - Q154)"
+          "legenda": ""
         }
       ],
       "pergunta": "A equipe terá menor custo na compra da manta cilíndrica se optar pelo material",
@@ -1834,7 +1882,7 @@
         {
           "src": "assets/enem/2026/d2-q155.webp",
           "svg": "",
-          "legenda": "Terreno com canteiros I, II, III e triangular (ENEM 2026 - Q155)"
+          "legenda": ""
         }
       ],
       "pergunta": "Qual é a diferença entre as medidas das áreas, em metro quadrado, dos canteiros II e III?",
@@ -1892,7 +1940,7 @@
         {
           "src": "assets/enem/2026/d2-q157.webp",
           "svg": "",
-          "legenda": "Gráfico da CTB em função do tempo t (ENEM 2026 - Q157)"
+          "legenda": ""
         }
       ],
       "pergunta": "O valor percentual da CTB estimado para 2026, obtido por essa agência, foi",
@@ -1924,7 +1972,7 @@
         {
           "src": "assets/enem/2026/d2-q158.webp",
           "svg": "",
-          "legenda": "Trajetória parabólica do projétil, com D1, D2 e k (ENEM 2026 - Q158)"
+          "legenda": ""
         }
       ],
       "pergunta": "De acordo com essa classificação, o nível de segurança desse sinalizador foi",
@@ -1951,8 +1999,14 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": true,
-      "enunciadoAntes": "O quadro apresenta a classificação final dos 6 times que disputaram um campeonato de futebol, com as informações parciais das quantidades de gols marcados e sofridos por esses times.\n\nPosição | Time | Gols marcados | Gols sofridos\n1ª | I | 31 | 23\n2ª | II | 27 | 21\n3ª | III | 34 | y\n4ª | IV | 22 | 26\n5ª | V | 26 | 22\n6ª | VI | x | 28\n\nA média de gols marcados por time nesse campeonato foi 25 e a mediana de gols sofridos foi 24.",
-      "imagens": [],
+      "enunciadoAntes": "O quadro apresenta a classificação final dos 6 times que disputaram um campeonato de futebol, com as informações parciais das quantidades de gols marcados e sofridos por esses times.\n\nA média de gols marcados por time nesse campeonato foi 25 e a mediana de gols sofridos foi 24.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q159.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "A soma x + y é igual a",
       "alternativas": [
         "32.",
@@ -2086,7 +2140,7 @@
         {
           "src": "assets/enem/2026/d2-q164.webp",
           "svg": "",
-          "legenda": "Matriz de notas dos candidatos C1–C5 atribuídas pelos diretores D1–D5 (ENEM 2026 - Q164)"
+          "legenda": ""
         }
       ],
       "pergunta": "O candidato a ser escolhido pelo diretor D5 é o",
@@ -2144,12 +2198,12 @@
         {
           "src": "assets/enem/2026/d2-q166-fig1.webp",
           "svg": "",
-          "legenda": "Figura 1: Vista superior do mobiliário (ENEM 2026 - Q166)"
+          "legenda": ""
         },
         {
           "src": "assets/enem/2026/d2-q166-fig2.webp",
           "svg": "",
-          "legenda": "Figura 2: Planta baixa para reforma (ENEM 2026 - Q166)"
+          "legenda": ""
         }
       ],
       "pergunta": "Após essa reforma, as medidas das áreas, em metro quadrado, da sala e do quarto, serão",
@@ -2176,12 +2230,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "Na história da arte brasileira, não há obra tão valiosa quanto o Abaporu, criada em 1928 por Tarsila do Amaral. A figura apresenta essa obra e suas dimensões originais.\n\nAMARAL, Tarsila do. Abaporu. Óleo sobre tela, 85 cm × 73 cm. Museu de Arte Latino-Americana de Buenos Aires, Buenos Aires, 1928.\n\nUma editora pretende lançar um álbum de figurinhas com as obras de arte brasileira mais famosas e, entre elas, está essa obra de Tarsila do Amaral. O álbum tem um espaço destinado para colar a figurinha da obra Abaporu, em formato retangular, cuja área mede 62,05 cm² e com dimensões proporcionais às da obra de arte original. Após a colagem, essa figurinha deve preencher totalmente o espaço a ela destinado.",
+      "enunciadoAntes": "Na história da arte brasileira, não há obra tão valiosa quanto o Abaporu, criada em 1928 por Tarsila do Amaral. A figura apresenta essa obra e suas dimensões originais.\n\nUma editora pretende lançar um álbum de figurinhas com as obras de arte brasileira mais famosas e, entre elas, está essa obra de Tarsila do Amaral. O álbum tem um espaço destinado para colar a figurinha da obra Abaporu, em formato retangular, cuja área mede 62,05 cm² e com dimensões proporcionais às da obra de arte original. Após a colagem, essa figurinha deve preencher totalmente o espaço a ela destinado.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q167.webp",
           "svg": "",
-          "legenda": "Abaporu, de Tarsila do Amaral, com dimensões originais 85 cm × 73 cm (ENEM 2026 - Q167)"
+          "legenda": "AMARAL, Tarsila do. Abaporu. Óleo sobre tela, 85 cm × 73 cm. Museu de Arte Latino-Americana de Buenos Aires, Buenos Aires, 1928."
         }
       ],
       "pergunta": "Essa obra será representada pela figurinha na escala",
@@ -2234,12 +2288,12 @@
       "habilidade": "",
       "dificuldade": "media",
       "anulada": false,
-      "enunciadoAntes": "A matemática britânica Hannah Fry explica o falso paradoxo de pessoas com a mesma nota média de atratividade em sites de relacionamento terem diferentes graus de popularidade. Segundo Fry, a popularidade de um usuário desse tipo de site não está relacionada apenas à sua nota média de atratividade, mas também à dispersão das notas. Quanto maior o desvio padrão de suas notas, maior é a sua popularidade. Essas notas podem ser:\n\nDisponível em: www.ted.com. Acesso em: 16 maio 2015 (adaptado).\n\nOs gráficos a seguir apresentam as frequências relativas (variando de 0 a 1) de notas de atratividade dadas a 5 usuários de um site de relacionamento.",
+      "enunciadoAntes": "A matemática britânica Hannah Fry explica o falso paradoxo de pessoas com a mesma nota média de atratividade em sites de relacionamento terem diferentes graus de popularidade. Segundo Fry, a popularidade de um usuário desse tipo de site não está relacionada apenas à sua nota média de atratividade, mas também à dispersão das notas. Quanto maior o desvio padrão de suas notas, maior é a sua popularidade. Essas notas podem ser:\n\nOs gráficos a seguir apresentam as frequências relativas (variando de 0 a 1) de notas de atratividade dadas a 5 usuários de um site de relacionamento.",
       "imagens": [
         {
           "src": "assets/enem/2026/d2-q169.webp",
           "svg": "",
-          "legenda": "Gráficos das frequências relativas das notas de atratividade dos usuários 1 a 5 (ENEM 2026 - Q169)"
+          "legenda": "Disponível em: www.ted.com. Acesso em: 16 maio 2015 (adaptado)."
         }
       ],
       "pergunta": "Segundo o critério apresentado por Hannah Fry, o usuário com maior popularidade é o",
@@ -2271,7 +2325,7 @@
         {
           "src": "assets/enem/2026/d2-q170.webp",
           "svg": "",
-          "legenda": "Planta baixa da escola sobre malha quadriculada, com o refeitório em destaque (ENEM 2026 - Q170)"
+          "legenda": ""
         }
       ],
       "pergunta": "Após a reelaboração do projeto, a medida da área real do refeitório, em metro quadrado, será",
@@ -2329,16 +2383,16 @@
         {
           "src": "assets/enem/2026/d2-q172.webp",
           "svg": "",
-          "legenda": "Empilhamento de blocos retangulares e planos α e β, com as figuras das alternativas A a E (ENEM 2026 - Q172)"
+          "legenda": ""
         }
       ],
       "pergunta": "A figura que representa a projeção ortogonal desse empilhamento sobre o plano α é",
       "alternativas": [
-        "Figura A",
-        "Figura B",
-        "Figura C",
-        "Figura D",
-        "Figura E"
+        { "texto": "Figura A", "imagem": "assets/enem/2026/d2-q172-altA.webp" },
+        { "texto": "Figura B", "imagem": "assets/enem/2026/d2-q172-altB.webp" },
+        { "texto": "Figura C", "imagem": "assets/enem/2026/d2-q172-altC.webp" },
+        { "texto": "Figura D", "imagem": "assets/enem/2026/d2-q172-altD.webp" },
+        { "texto": "Figura E", "imagem": "assets/enem/2026/d2-q172-altE.webp" }
       ],
       "correta": 4,
       "dica": "Projetar sobre α é enxergar o empilhamento de frente, perpendicularmente a esse plano. Conte as colunas e a altura de cada uma, sem separar blocos que ficam atrás de outros.",
@@ -2359,14 +2413,9 @@
       "enunciadoAntes": "Um teste, composto por 5 questões de múltipla escolha, com 5 alternativas de resposta por questão, valendo 1 ponto cada questão, foi aplicado a candidatos de um concurso. Esses candidatos foram classificados em 6 grupos, de acordo com suas notas nesse teste.\n• N0: candidatos com nota 0.\n• N1: candidatos com nota 1.\n• N2: candidatos com nota 2.\n• N3: candidatos com nota 3.\n• N4: candidatos com nota 4.\n• N5: candidatos com nota 5.\n\nTodos os candidatos marcaram uma única alternativa de resposta em cada questão.\n\nNo Gráfico 1, estão descritas as porcentagens com que cada grupo marcou cada alternativa de resposta na questão 1, ficando ausentes as informações dos percentuais dos grupos N4 e N5, que marcaram a alternativa D.\n\nNo Gráfico 2, está apresentada a distribuição dos candidatos por grupo.",
       "imagens": [
         {
-          "src": "assets/enem/2026/d2-q173-g1.webp",
+          "src": "assets/enem/2026/d2-q173.webp",
           "svg": "",
-          "legenda": "Gráfico 1 – Porcentagens de escolhas de alternativas na questão 1, por grupo (ENEM 2026 - Q173)"
-        },
-        {
-          "src": "assets/enem/2026/d2-q173-g2.webp",
-          "svg": "",
-          "legenda": "Gráfico 2 – Distribuição dos candidatos por grupo (ENEM 2026 - Q173)"
+          "legenda": ""
         }
       ],
       "pergunta": "Qual é o percentual de candidatos que acertou a questão 1?",
@@ -2398,7 +2447,7 @@
         {
           "src": "assets/enem/2026/d2-q174.webp",
           "svg": "",
-          "legenda": "Esquema com as cidades P, Q, R, S e T e as estradas P–Q e S–T (ENEM 2026 - Q174)"
+          "legenda": ""
         }
       ],
       "pergunta": "A quantidade de estradas que conectam a cidade Q à cidade R é",
@@ -2425,8 +2474,14 @@
       "habilidade": "",
       "dificuldade": "facil",
       "anulada": false,
-      "enunciadoAntes": "Um colchão deve ser adequado ao biotipo de cada pessoa, sendo confortável e ao mesmo tempo capaz de suportar o peso do corpo. O quadro apresenta as opções recomendadas da densidade (D) do colchão para diversos biotipos, consideradas a massa e a altura da pessoa. Caso existam duas opções de densidade recomendadas para um mesmo biotipo, a apresentada em negrito indica a que é mais adequada.\n\nMassa (kg) | Até 1,50 m | 1,51 a 1,60 m | 1,61 a 1,70 m | 1,71 a 1,80 m | 1,81 a 1,90 m | Acima de 1,90 m\nAté 50 | D-20 | D-23 | D-23 | - | - | -\n51 a 60 | D-23 | D-23 ou D-26 | D-26 ou D-28 | D-28 | - | -\n61 a 70 | D-26 | D-26 ou D-28 | D-26 ou D-28 | D-28 ou D-30 | D-30 | -\n71 a 80 | - | D-28 | D-28 ou D-30 | D-30 ou D-33 | D-30 ou D-33 | D-33\n81 a 90 | - | - | D-30 | D-30 ou D-33 | D-30 ou D-33 | D-33 ou D-36\n91 a 100 | - | - | D-33 | D-33 | D-33 | D-36\n\nDisponível em: www.inmetro.gov.br. Acesso em: 28 fev. 2012 (adaptado).\n\nUma pessoa com 71 kg de massa e 1,71 m de altura precisa adquirir um novo colchão.",
-      "imagens": [],
+      "enunciadoAntes": "Um colchão deve ser adequado ao biotipo de cada pessoa, sendo confortável e ao mesmo tempo capaz de suportar o peso do corpo. O quadro apresenta as opções recomendadas da densidade (D) do colchão para diversos biotipos, consideradas a massa e a altura da pessoa. Caso existam duas opções de densidade recomendadas para um mesmo biotipo, a apresentada em negrito indica a que é mais adequada.\n\nUma pessoa com 71 kg de massa e 1,71 m de altura precisa adquirir um novo colchão.",
+      "imagens": [
+        {
+          "src": "assets/enem/2026/d2-q175.webp",
+          "svg": "",
+          "legenda": ""
+        }
+      ],
       "pergunta": "A densidade mais adequada de um colchão para essa pessoa é",
       "alternativas": [
         "D-26.",
@@ -2456,7 +2511,7 @@
         {
           "src": "assets/enem/2026/d2-q176.webp",
           "svg": "",
-          "legenda": "Tampo da mesa (região amarela), obtido pela intersecção de três círculos de centros A, B e C (ENEM 2026 - Q176)"
+          "legenda": ""
         }
       ],
       "pergunta": "O modelo a ser comprado é o",
@@ -2540,7 +2595,7 @@
         {
           "src": "assets/enem/2026/d2-q179.webp",
           "svg": "",
-          "legenda": "Unidades vendidas nos dois primeiros meses e curva estimada E(n) para o segundo semestre (ENEM 2026 - Q179)"
+          "legenda": ""
         }
       ],
       "pergunta": "Em quantas unidades a média de vendas estimada para o último bimestre superou a média calculada do primeiro bimestre?",
@@ -2572,16 +2627,16 @@
         {
           "src": "assets/enem/2026/d2-q180.webp",
           "svg": "",
-          "legenda": "Esquemas da câmera P sobre o trilho MN, com centro O, semirreta s e segmento OT, e gráficos das alternativas A a E (ENEM 2026 - Q180)"
+          "legenda": ""
         }
       ],
       "pergunta": "O gráfico que descreve a relação entre o comprimento c, em metro, do segmento OT, e o tempo t, em segundo, durante o período em que a câmera fica ligada é",
       "alternativas": [
-        "Gráfico A",
-        "Gráfico B",
-        "Gráfico C",
-        "Gráfico D",
-        "Gráfico E"
+      { "texto": "Gráfico A", "imagem": "assets/enem/2026/d2-q180-altA.webp" },
+      { "texto": "Gráfico B", "imagem": "assets/enem/2026/d2-q180-altB.webp" },
+      { "texto": "Gráfico C", "imagem": "assets/enem/2026/d2-q180-altC.webp" },
+      { "texto": "Gráfico D", "imagem": "assets/enem/2026/d2-q180-altD.webp" },
+      { "texto": "Gráfico E", "imagem": "assets/enem/2026/d2-q180-altE.webp" }
       ],
       "correta": 4,
       "dica": "Como a velocidade angular é constante, o ângulo percorrido é proporcional ao tempo (90° em 30 s). O comprimento c depende desse ângulo por uma razão trigonométrica, então o gráfico não é uma reta.",
