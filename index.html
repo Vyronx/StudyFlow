@@ -1847,6 +1847,14 @@
         mediaBox.classList.add('hidden');
       }
 
+      if (/\{\{img:\d+\}\}/.test(q.enunciadoAntes || '')) {
+        const cp = buildContextParts(q, false);
+        ctxBeforeEl.innerHTML = cp.html;
+        ctxBeforeEl.classList.remove('hidden');
+        const rest = (q.imagens || []).map((img, i) => cp.used.has(i) ? '' : renderMediaItemHtml(img, i)).join('');
+        mediaBox.innerHTML = rest;
+        mediaBox.classList.toggle('hidden', !rest);
+      }
       document.getElementById('q-text').textContent = q.pergunta;
       document.getElementById('feedback-box').classList.add('hidden');
 
@@ -2183,8 +2191,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-rose-700 break-words">Erro #${idx + 1} • ${escapeHtml(q.topico)}${q.ano ? ` • ${q.ano}` : ''}</span>
                 <span class="text-xs text-slate-500 shrink-0">${item.timeSec}s</span>
               </div>
-              ${q.enunciadoAntes ? `<p class="text-xs text-slate-600 whitespace-pre-line break-words">${escapeHtml(q.enunciadoAntes)}</p>` : ''}
-              ${Array.isArray(q.imagens) && q.imagens.length > 0 ? `<div class="space-y-2">${q.imagens.map((img, i) => renderMediaItemHtml(img, i, true)).join('')}</div>` : ''}
+              ${renderReviewContextHtml(q)}
               <p class="font-semibold text-slate-900 text-sm sm:text-base break-words">${escapeHtml(q.pergunta)}</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div class="p-2.5 rounded-lg bg-rose-100/80 text-rose-900 break-words">
@@ -2457,7 +2464,7 @@
     function getAltLabel(alt) {
       if (typeof alt === 'string') return alt;
       if (!alt || typeof alt !== 'object') return '';
-      return String(alt.texto || alt.legenda || alt.imagem || (alt.svg ? '[Figura SVG]' : ''));
+      return String(alt.texto || alt.legenda || (alt.imagem ? '[Figura da alternativa]' : '') || (alt.svg ? '[Figura SVG]' : ''));
     }
 
     const STABLE_ID_RE = /^[a-z0-9]+(?:[-_][a-z0-9]+){2,}$/i; // ex.: enem-2026-d1-q01, enem-demo-2023-142
@@ -2620,7 +2627,41 @@ function getLegacyQuestionKey(q) {
       return '';
     }
 
-    function renderAlternativeContentHtml(altItem) {
+    function buildContextParts(q, compact) {
+  const txt = String(q.enunciadoAntes || '');
+  const imgs = Array.isArray(q.imagens) ? q.imagens : [];
+  const used = new Set();
+  let html = '', last = 0, m;
+  const re = /\{\{img:(\d+)\}\}/g;
+  const addText = s => {
+    s = s.replace(/^\n+|\n+$/g, '');
+    if (s.trim()) html += `<span class="block whitespace-pre-line">${escapeHtml(s)}</span>`;
+  };
+  while ((m = re.exec(txt))) {
+    addText(txt.slice(last, m.index));
+    const i = parseInt(m[1], 10) - 1;
+    if (imgs[i]) {
+      used.add(i);
+      html += `<div class="whitespace-normal my-3">${renderMediaItemHtml(imgs[i], i, compact)}</div>`;
+    }
+    last = m.index + m[0].length;
+  }
+  addText(txt.slice(last));
+  return { html, used };
+}
+
+function renderReviewContextHtml(q) {
+  const imgs = Array.isArray(q.imagens) ? q.imagens : [];
+  const hasMarks = /\{\{img:\d+\}\}/.test(q.enunciadoAntes || '');
+  const ctx = hasMarks
+    ? buildContextParts(q, true)
+    : { html: q.enunciadoAntes ? `<span class="block whitespace-pre-line">${escapeHtml(q.enunciadoAntes)}</span>` : '', used: new Set() };
+  const rest = imgs.map((img, i) => ctx.used.has(i) ? '' : renderMediaItemHtml(img, i, true)).join('');
+  return (ctx.html ? `<div class="text-xs text-slate-600 break-words">${ctx.html}</div>` : '')
+    + (rest ? `<div class="space-y-2">${rest}</div>` : '');
+}
+
+function renderAlternativeContentHtml(altItem) {
       if (typeof altItem === 'string') {
         return `<span class="text-sm sm:text-base text-slate-800 leading-snug block break-words">${escapeHtml(altItem)}</span>`;
       }
@@ -2644,7 +2685,7 @@ function getLegacyQuestionKey(q) {
               loading="lazy"
               onclick="event.stopPropagation(); openImageZoom(decodeURIComponent('${srcEncoded}'), 'Alternativa (imagem)', '')"
               onerror="handleQuestionImgError(this)"
-              class="max-h-36 w-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain cursor-zoom-in" />
+              class="max-h-48 sm:max-h-60 w-auto max-w-full rounded-lg border border-slate-200 bg-white object-contain cursor-zoom-in" />
           </div>
         `;
       }
