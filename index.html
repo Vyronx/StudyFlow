@@ -1231,6 +1231,7 @@
         document.getElementById('view-' + v).classList.add('hidden');
       });
       document.getElementById('view-' + viewName).classList.remove('hidden');
+      appState.lastView = viewName;
 
       if (viewName === 'home') {
         renderHomeProfileBanner();
@@ -3539,7 +3540,7 @@ function handleQuestionImgError(imgEl) {
       el.classList.remove('hidden');
     }
 
-    function restoreProfileFromText(rawText) {
+    function restoreProfileFromText(rawText, opts = {}) {
       try {
         const cleaned = rawText
           .replace(/^```json\s*/i, '')
@@ -3547,17 +3548,15 @@ function handleQuestionImgError(imgEl) {
           .replace(/```\s*$/i, '')
           .trim();
         const data = JSON.parse(cleaned);
-        if (data && data.profile) Object.assign(data, unpackImportedData(data));
-        if (!data || !data.profile || !data.profile.profileId) {
+        if (data && (data.profile || data.session)) Object.assign(data, unpackImportedData(data));
+        if (!data || (!opts.fromAutosave && (!data.profile || !data.profile.profileId))) {
           throw new Error('Arquivo inválido: não contém um perfil válido do StudyFlow.');
         }
 
         pauseTimer();
-        appState.profile = {
-          role: 'standard',
-          customFocus: '',
-          ...data.profile
-        };
+        appState.profile = data.profile
+          ? { role: 'standard', customFocus: '', ...data.profile }
+          : null;
         appState.questionStats = data.questionStats && typeof data.questionStats === 'object' ? data.questionStats : {};
         appState.loadedModules = Array.isArray(data.loadedModules) ? data.loadedModules : [];
         appState.history = Array.isArray(data.history) ? data.history : [];
@@ -3566,7 +3565,7 @@ function handleQuestionImgError(imgEl) {
         appState.hits = 0; appState.misses = 0; appState.streak = 0; appState.bestStreak = 0;
         appState.hintsUsed = 0; appState.currentHistoryId = null;
         // higieniza campos usados em onclick/innerHTML
-        appState.profile.internalNumber = Number(appState.profile.internalNumber) || 0;
+        if (appState.profile) appState.profile.internalNumber = Number(appState.profile.internalNumber) || 0;
         appState.loadedModules.forEach(r => { r.uid = String(r.uid || '').replace(/[^\w-]/g, ''); });
         appState.history.forEach(h => {
           h.uid = String(h.uid || '').replace(/[^\w-]/g, '');
@@ -3589,12 +3588,19 @@ function handleQuestionImgError(imgEl) {
         renderLoadedModules();
         updateNavIndicators();
 
+        if (opts.fromAutosave) { restoreSession(data.session); return true; }
         const summary = getQuestionStatsSummary();
         showProfileImportMsg(
           `✓ Perfil "${appState.profile.name}" (${appState.profile.profileId}) restaurado com ${summary.uniqueCount} questões inéditas, ${summary.repeatedCount} repetidas e ${appState.loadedModules.length} módulo(s)!`,
           false
         );
       } catch (err) {
+        if (opts.fromAutosave) {
+          autosaveBlocked = true; // protege o que está salvo de ser sobrescrito por um estado vazio
+          console.error('Autosave não restaurado:', err);
+          setAutosaveStatus(false);
+          return false;
+        }
         showProfileImportMsg('Erro ao restaurar perfil: ' + err.message, true);
       }
     }
@@ -4291,37 +4297,71 @@ function setAutosaveStatus(ok) {
   el.className = 'text-[11px] ml-2 ' + (ok ? 'text-slate-500' : 'text-rose-700 font-semibold');
 }
 
+let autosaveBlocked = false; // true se o restore falhou: não sobrescreve o que está salvo
+
+function saveAutosaveNow() {
+  clearTimeout(autosaveTimer);
+  if (autosaveBlocked) return;
+  try {
+    const hasData = appState.profile || appState.loadedModules.length ||
+                    appState.history.length || Object.keys(appState.questionStats || {}).length;
+    if (!hasData) return;
+    const payload = packExportPayload({
+      app: 'StudyFlow Quiz',
+      exportedAt: new Date().toISOString(),
+      profile: appState.profile,            // pode ser null
+      questionStats: appState.questionStats,
+      loadedModules: appState.loadedModules,
+      history: appState.history,
+      session: { activeModuleUid: appState.activeModuleUid, view: appState.lastView || 'home' }
+    });
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
+    LEGACY_AUTOSAVE_KEYS.forEach(k => localStorage.removeItem(k));
+    setAutosaveStatus(true);
+  } catch (e) { setAutosaveStatus(false); }
+}
+
 function scheduleAutosave() {
   clearTimeout(autosaveTimer);
-  autosaveTimer = setTimeout(() => {
-    try {
-      if (!appState.profile) return; // só salva depois de criar o perfil
-      const payload = packExportPayload({
-        app: 'StudyFlow Quiz',
-        exportedAt: new Date().toISOString(),
-        profile: appState.profile,
-        questionStats: appState.questionStats,
-        loadedModules: appState.loadedModules,
-        history: appState.history
-      });
-      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));
-LEGACY_AUTOSAVE_KEYS.forEach(k => localStorage.removeItem(k)); // só apaga a antiga depois de gravar a nova
-      setAutosaveStatus(true);
-    } catch (e) { setAutosaveStatus(false); }
-  }, 800);
+  autosaveTimer = setTimeout(saveAutosaveNow, 800);
+}
+
+// Grava na hora ao recarregar, fechar ou trocar de aba
+function flushAutosave() {
+  try { if (appState.activeModuleUid && appState.currentModule) syncActiveModuleState(); } catch (e) {}
+  saveAutosaveNow();
+}
+window.addEventListener('pagehide', flushAutosave);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushAutosave();
+});
+
+function restoreSession(s) {
+  if (!s) return;
+  const uid = String(s.activeModuleUid || '').replace(/[^\w-]/g, '');
+  const rec = appState.loadedModules.find(m => m.uid === uid);
+  const views = ['home', 'bank', 'quiz', 'results', 'evolution', 'profile'];
+  const view = views.includes(s.view) ? s.view : 'home';
+
+  if (rec && rec.status !== 'concluido') {
+    resumeModule(uid);                       // recarrega questão, acertos, tempo, tudo
+    if (view !== 'quiz') showView(view === 'results' ? 'home' : view);
+  } else if (rec && view === 'results') {
+    viewModuleResults(uid);
+  } else if (view !== 'quiz' && view !== 'results') {
+    showView(view);
+  }
 }
 
 function restoreAutosave() {
+  let raw = null;
   try {
-    let raw = localStorage.getItem(AUTOSAVE_KEY);
+    raw = localStorage.getItem(AUTOSAVE_KEY);
     if (!raw) {
-      for (const k of LEGACY_AUTOSAVE_KEYS) {
-        raw = localStorage.getItem(k);
-        if (raw) break;
-      }
+      for (const k of LEGACY_AUTOSAVE_KEYS) { raw = localStorage.getItem(k); if (raw) break; }
     }
-    if (raw) restoreProfileFromText(raw); // o restore agenda o autosave, que grava na chave nova
   } catch (e) {}
+  if (raw) restoreProfileFromText(raw, { fromAutosave: true });
 }
 
 function clearAutosave() {
