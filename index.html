@@ -156,18 +156,20 @@
     details > summary::after { content:''; width:9px; height:9px; margin-right:6px; border:solid; border-width:0 2px 2px 0;
       transform:rotate(45deg); transition:transform .25s; }
     details[open] > summary::after { transform:rotate(225deg); }
-    details:has(#bank-manifest-list.hidden) { display:none; }
-
-    /* Provas disponíveis */
-    .exams { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:12px; }
-    .exam { padding:16px 18px; border:2px solid transparent; border-radius:18px; background:var(--hero); text-align:left;
+    /* Filtros de marcar */
+    #bank-sources-list { margin-top:4px; font-size:16px; font-weight:750; }
+    .opt-rows { display:flex; flex-wrap:wrap; gap:12px 28px; }
+    .opts { display:flex; align-items:baseline; gap:10px; min-width:0; }
+    .opts > b { font-size:14px; color:var(--muted); }
+    .opts > div { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+    .opt { display:flex; align-items:center; gap:8px; min-height:42px; padding:6px 14px 6px 12px; border:1px solid #8FA399;
+      border-radius:12px; background:#fff; font-size:15px; font-weight:700; line-height:1.3; cursor:pointer;
       transition:background-color .2s, border-color .2s; }
-    .exam strong { display:block; font-size:28px; font-weight:900; line-height:1.15; }
-    .exam span { display:block; font-size:15px; font-weight:750; }
-    .exam small { display:block; margin-top:4px; font-size:13px; color:#34413D; }
-    .exam:hover { border-color:var(--brand); }
-    .exam[aria-pressed="true"] { background:var(--brand); color:#fff; }
-    .exam[aria-pressed="true"] small { color:#fff; }
+    .opt input { width:18px; height:18px; flex-shrink:0; accent-color:var(--brand); cursor:inherit; }
+    .opt small { font-size:13px; font-weight:600; color:var(--muted); }
+    .opt:hover { border-color:var(--brand); background:var(--soft); }
+    .opt:has(input:checked) { border-color:var(--brand); background:var(--hero); color:var(--dark); }
+    .opt:has(input:disabled) { border-color:var(--line); background:#F6F8F7; color:var(--muted); cursor:not-allowed; }
 
     /* Caixas de seleção do site */
     .field select.pick-src { display:none; }
@@ -212,7 +214,7 @@
     @media (min-width:640px) { #home-profile-banner { margin-top:-32px !important; } }
     @media (min-width:768px) {
       #home-profile-banner { grid-template-columns:minmax(0,1fr) 340px; align-items:center; gap:40px; padding:40px 0 48px; }
-      #home-profile-banner h2 { font-size:42px; }}
+      #home-profile-banner h2 { font-size:42px; }
       .mod { grid-template-columns:60px minmax(0,1fr) auto; }
       .mod-actions { grid-column:auto; }
     }
@@ -322,36 +324,38 @@
     <!-- ==================== VIEW: QUESTÕES DO ENEM ==================== -->
     <section id="view-bank" class="hidden fade-in space-y-4">
       <div class="panel space-y-5">
-        <div>
-          <h2>Questões do ENEM</h2>
-          <p id="bank-summary-subtitle" class="note"></p>
-        </div>
-        <div>
-          <h3 class="text-sm">Provas disponíveis</h3>
-          <div id="bank-exams" class="exams"></div>
-        </div>
-        <h3 class="text-sm pt-4">Monte seu simulado</h3>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <label class="field">Ano<select id="filter-ano" onchange="updateBankFilterCounts()"></select></label>
-          <label class="field">Dia da prova<select id="filter-dia" onchange="updateBankFilterCounts()"></select></label>
-          <label class="field">Área<select id="filter-area" onchange="updateBankFilterCounts()"></select></label>
-          <label class="field">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts()"></select></label>
-          <label class="field">Tema<select id="filter-topico" onchange="updateBankFilterCounts()"></select></label>
-          <label class="field">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts()"></select></label>
-        </div>
-        <details>
-          <summary>Mais filtros</summary>
-          <div class="grid sm:grid-cols-3 gap-3 mt-2">
-            <label class="field">Formato<select id="filter-media" onchange="updateBankFilterCounts()"></select></label>
-            <label class="field">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts()"></select></label>
-            <label class="field">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts()"></select></label>
-            <label class="field sm:col-span-3">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo, circuito, Vargas" /></label>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2>Questões do ENEM</h2>
+            <p id="bank-sources-list" class="hidden"></p>
+            <p id="bank-summary-subtitle" class="note"></p>
+            <p id="bank-repo-status-text" class="note hidden" role="status"></p>
           </div>
-        </details>
-        <button class="btn" onclick="resetBankFilters()">Limpar filtros</button>
-        <div class="grid sm:grid-cols-3 gap-3 items-end pt-4 border-t border-slate-200">
-          <label class="field">Quantidade
-            <select id="filter-limit">
+          <div class="flex flex-wrap gap-2">
+            <button class="btn" onclick="tryLoadRepoManifest(true)">Atualizar provas</button>
+            <button id="btn-bank-demo" class="btn" onclick="loadDemoEnemBank()">Testar exemplo</button>
+          </div>
+        </div>
+        <div id="bank-msg" class="hidden"></div>
+
+        <div>
+          <div class="opt-rows">
+            <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
+            <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
+            <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Área</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
+          </div>
+          <p class="note">Marque quantas opções quiser. Sem nenhuma marcada, entram todas.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <label class="field min-w-0">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Tema<select id="filter-topico" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Formato<select id="filter-media" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts(this.id)"></select></label>
+          <label class="field min-w-0">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo" /></label>
+          <label class="field min-w-0">Quantidade<select id="filter-limit" onchange="updateBankFilterCounts()">
               <option value="5">5 questões</option>
               <option value="10" selected>10 questões</option>
               <option value="15">15 questões</option>
@@ -361,35 +365,22 @@
               <option value="90">90 questões (1 dia ENEM)</option>
               <option value="180">180 questões (2 dias ENEM)</option>
               <option value="all">Todas as filtradas</option>
-            </select>
-          </label>
-          <div>
-            <label class="check"><input type="checkbox" id="bank-shuffle-q" />Embaralhar questões</label>
-            <label class="check"><input type="checkbox" id="bank-shuffle-a" />Embaralhar alternativas</label>
+            </select></label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <label class="check"><input type="checkbox" id="bank-shuffle-q" />Embaralhar questões</label>
+          <label class="check"><input type="checkbox" id="bank-shuffle-a" />Embaralhar alternativas</label>
+          <div class="flex flex-wrap gap-2 sm:ml-auto">
+            <button class="btn" onclick="resetBankFilters()">Limpar filtros</button>
+            <button id="btn-start-bank-quiz" class="btn main" onclick="generateQuizFromBank()" disabled>Gerar simulado (0)</button>
           </div>
-          <button id="btn-start-bank-quiz" class="btn main" onclick="generateQuizFromBank()" disabled>Gerar Simulado (0)</button>
         </div>
       </div>
 
       <div class="hidden panel" data-mods="bank">
         <h2>Seus simulados do ENEM</h2>
         <div class="mod-list"></div>
-      </div>
-
-      <div class="panel space-y-3">
-        <h2>Provas disponíveis</h2>
-        <p id="bank-repo-status-text" class="note">Verificando provas disponíveis...</p>
-        <div id="bank-msg" class="hidden"></div>
-        <div class="flex flex-wrap gap-2">
-          <button class="btn" onclick="tryLoadRepoManifest(true)">Atualizar provas</button>
-          <button class="btn" onclick="loadDemoEnemBank()">Testar Estoque Exemplo</button>
-        </div>
-        <details>
-          <summary>Escolher provas</summary>
-          <button id="btn-load-all-manifest" class="hidden btn my-3" onclick="loadAllManifestEntries()">Carregar todas</button>
-          <div id="bank-manifest-list" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </details>
-        <div id="bank-sources-list" class="hidden flex flex-wrap gap-2"></div>
       </div>
     </section>
 
@@ -826,7 +817,7 @@
             </div>
             <textarea id="profile-export-preview" readonly rows="3" placeholder="Clique em Copiar ou Baixar Perfil para gerar seu código completo de backup aqui..." class="w-full rounded-xl border border-slate-200 p-2.5 text-xs font-mono text-slate-600 bg-slate-50 outline-none resize-y"></textarea>
           </div>
-          <button onclick="clearAutosave()" class="min-h-[34px] px-3 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">🗑 Apagar salvamento automático deste navegador</button>
+          <button onclick="clearAutosave()" class="min-h-[34px] px-3 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">🗑 Excluir perfil e progresso deste navegador</button>
           <span id="autosave-status" class="text-[11px] text-slate-500 ml-2"></span>
           <div id="profile-export-msg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"></div>
         </div>
@@ -2767,12 +2758,8 @@ function renderAlternativeContentHtml(altItem) {
         .slice(0, 5)
         .map(([name, st]) => ({ name, pct: Math.round((st.hits / st.attempts) * 100) }))
         .sort((a, b) => a.pct - b.pct);
-      const list = real.length ? real : [
-        { name: 'Matemática', pct: 45 },
-        { name: 'Ciências da Natureza', pct: 60 },
-        { name: 'Linguagens', pct: 78 },
-        { name: 'Ciências Humanas', pct: 85 }
-      ];
+      if (!real.length) return ''; // sem respostas, sem gráfico
+      const list = real;
       const color = pct => pct >= 70 ? '#16805A' : pct >= 50 ? '#F2A93B' : '#E57F6B';
       return `
         <div class="subjects">
@@ -3854,132 +3841,65 @@ function manifestMeta(item) {
 
 async function tryLoadRepoManifest(manualTrigger = false) {
       const statusEl = document.getElementById('bank-repo-status-text');
-      const listEl = document.getElementById('bank-manifest-list');
-      const loadAllBtn = document.getElementById('btn-load-all-manifest');
+      const status = text => {
+        statusEl.textContent = text;
+        statusEl.classList.toggle('hidden', !text);
+      };
 
       if (!window.location.protocol.startsWith('http')) {
         appState.bankRepoStatus = 'local';
-        if (statusEl) {
-          statusEl.innerHTML = '📁 <strong>Modo offline/preview:</strong> as provas do catálogo carregam automaticamente quando o site está publicado. Por enquanto, clique em <strong>Testar Estoque Exemplo</strong>.';
-        }
+        status('As provas carregam sozinhas no site publicado. Aqui, use "Testar exemplo".');
         return;
       }
 
+      status('Buscando provas...');
       try {
-        if (statusEl) statusEl.textContent = '🔄 Buscando catálogo de provas...';
         const resp = await fetch('./estoque/manifest.json', { cache: 'no-store' });
-        if (!resp.ok) throw new Error('Catálogo de provas indisponível neste endereço.');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const manifest = await resp.json();
-        const entries = Array.isArray(manifest) ? manifest : (Array.isArray(manifest.arquivos) ? manifest.arquivos : []);
-        appState.bankManifest = entries;
+        appState.bankManifest = Array.isArray(manifest) ? manifest : (Array.isArray(manifest.arquivos) ? manifest.arquivos : []);
         appState.bankRepoStatus = 'connected';
-
-        if (entries.length === 0) {
-          statusEl.textContent = '📚 Nenhum pacote de provas disponível no momento.';
-          listEl.classList.add('hidden');
-          loadAllBtn.classList.add('hidden');
-          return;
-        }
-
-        statusEl.innerHTML = `🌐 <strong>Catálogo disponível!</strong> ${entries.length} pacote(s) pronto(s) para carregar sob demanda.`;
-        loadAllBtn.classList.remove('hidden');
-        listEl.classList.remove('hidden');
-        listEl.innerHTML = entries.map((item, idx) => `
-          <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-bold text-xs text-slate-900 truncate">${escapeHtml(item.titulo || item.arquivo)}</p>
-              <p class="text-[11px] text-slate-500">${escapeHtml(manifestMeta(item).area)}${item.ano ? ` • ${item.ano}` : ''}${manifestMeta(item).total ? ` • ~${manifestMeta(item).total} q` : ''}</p>
-            </div>
-            <button onclick="loadManifestEntry(${idx})" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
-              Carregar
-            </button>
-          </div>
-        `).join('');
-        loadAllManifestEntries();
+        await loadAllManifestEntries(manualTrigger);
+        status(appState.bankManifest.length ? '' : 'Nenhuma prova disponível no momento.');
       } catch (err) {
         appState.bankRepoStatus = 'not_found';
-        if (statusEl) {
-          statusEl.innerHTML = manualTrigger
-            ? 'ℹ️ Nenhum pacote de provas encontrado no momento. Você pode usar <strong>Testar Estoque Exemplo</strong>.'
-            : '📁 Catálogo de provas indisponível no momento. Clique em <strong>Testar Estoque Exemplo</strong> para experimentar.';
-        }
-        if (listEl) listEl.classList.add('hidden');
-        if (loadAllBtn) loadAllBtn.classList.add('hidden');
+        status('Não foi possível buscar as provas. Tente "Atualizar provas".');
       }
     }
 
-    async function loadManifestEntry(idx) {
-      const entries = appState.bankManifest || [];
-      const item = entries[idx];
-      if (!item) return;
-      try {
-        const resp = await fetch('./' + manifestPath(item), { cache: 'no-store' });
-        if (!resp.ok) throw new Error(`Falha ao abrir ${item.arquivo}`);
-        const data = await resp.json();
-        const res = addQuestionsToBank(data, item.titulo || item.arquivo);
-        showBankMsg(`${res.rejected.length ? '⚠' : '✓'} "${item.titulo || item.arquivo}" carregado (${bankResultText(res)}). Total no estoque: ${res.total}.`, res.rejected.length > 0);
-      } catch (err) {
-        showBankMsg('Erro ao carregar arquivo do repositório: ' + err.message, true);
-      }
-    }
-
-        async function loadAllManifestEntries() {
-      const entries = appState.bankManifest || [];
-      if (entries.length === 0) return;
-      let totalAdded = 0;
-      let totalSkipped = 0;
-	  let totalUpdated = 0;
-	  let totalRejected = 0;
-      const failed = [];
-      for (let i = 0; i < entries.length; i++) {
-        const name = entries[i].titulo || entries[i].arquivo;
+    async function loadAllManifestEntries(manualTrigger = false) {
+      const problems = [];
+      document.getElementById('bank-msg').classList.add('hidden');
+      for (const item of appState.bankManifest || []) {
+        const name = item.titulo || item.arquivo;
         try {
-          const resp = await fetch('./' + manifestPath(entries[i]), { cache: 'no-store' });
+          const resp = await fetch('./' + manifestPath(item), { cache: 'no-store' });
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
-          const data = await resp.json();
-          const res = addQuestionsToBank(data, name);
-          totalAdded += res.added;
-          totalSkipped += res.skipped;
-		  totalUpdated += res.updated;
-		  totalRejected += res.rejected.length;
+          const res = addQuestionsToBank(await resp.json(), name);
+          if (res.rejected.length) problems.push(`${name}: ${res.rejected.length} questão(ões) rejeitada(s), ${res.rejected.slice(0, 3).join(' | ')}`);
         } catch (e) {
-          failed.push(`${name} (${e.message})`);
+          problems.push(`${name}: ${e.message}`);
         }
       }
-      const base = `Provas carregadas (+${totalAdded} novas, ${totalUpdated} atualizadas, ${totalSkipped} sem mudança${totalRejected ? `, ⚠ ${totalRejected} questão(ões) rejeitada(s)` : ''}). Total: ${appState.bankQuestions.length}.`;
-      if (failed.length > 0) {
-        showBankMsg(`${base} Falharam: ${failed.join('; ')}`, true);
-      } else {
-        showBankMsg((totalRejected ? '⚠ ' : '✓ ') + base, totalRejected > 0);
-      }
+      if (problems.length) showBankMsg('Algumas provas têm problemas. ' + problems.join('; '), true);
+      else if (manualTrigger && (appState.bankManifest || []).length) toast('Provas atualizadas');
     }
 
     function renderBankView() {
-      const total = appState.bankQuestions.length;
-      const summaryEl = document.getElementById('bank-summary-subtitle');
+      const list = appState.bankQuestions;
       const sourcesEl = document.getElementById('bank-sources-list');
+      const stats = list.map(q => appState.questionStats[getQuestionKey(q)]);
+      const unseen = stats.filter(st => !st).length;
+      const missed = stats.filter(st => st && st.misses > 0).length;
 
-      if (total === 0) {
-        summaryEl.textContent = 'Nenhuma questão carregada ainda. Escolha um pacote no fim da página ou clique em "Testar Estoque Exemplo".';
-        sourcesEl.classList.add('hidden');
-      } else {
-        const unseen = appState.bankQuestions.filter(q => !appState.questionStats[getQuestionKey(q)]).length;
-        const missed = appState.bankQuestions.filter(q => {
-          const st = appState.questionStats[getQuestionKey(q)];
-          return st && st.misses > 0;
-        }).length;
-        summaryEl.textContent = `${total} questão(ões) carregadas • ${unseen} inéditas • ${missed} com erros registrados`;
-
-        sourcesEl.classList.remove('hidden');
-        sourcesEl.innerHTML = `<span class="text-xs font-semibold text-slate-500 self-center">Pacotes ativos:</span>` +
-          appState.bankSources.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(s)}</span>`).join('');
-      }
-
-      renderExams();
-      populateBankFilterOptions();
+      sourcesEl.textContent = 'Provas disponíveis: ' + appState.bankSources.join(', ');
+      sourcesEl.classList.toggle('hidden', !list.length);
+      document.getElementById('btn-bank-demo').classList.toggle('hidden', list.length > 0);
+      document.getElementById('bank-summary-subtitle').textContent = list.length
+        ? `${list.length} questões • ${unseen} inéditas • ${missed} com erros`
+        : 'Nenhuma questão carregada ainda.';
       updateBankFilterCounts();
     }
-
 
     function fillSelectKeepingValue(selectId, defaultLabel, items) {
       const sel = document.getElementById(selectId);
@@ -4049,14 +3969,18 @@ const BANK_FILTERS = [
 // filtros dinâmicos comparam como texto
 BANK_FILTERS.forEach(f => { if (f.val && !f.test) f.test = (q, v) => String(f.val(q)) === v; });
 
+const BANK_MULTI = ['filter-ano', 'filter-dia', 'filter-area'];
+
+// Cada filtro vira uma lista de valores; lista vazia = todos
 function readBankSel() {
   const sel = {};
   BANK_FILTERS.forEach(f => {
     const el = document.getElementById(f.id);
-    sel[f.id] = el ? el.value : 'all';
+    sel[f.id] = BANK_MULTI.includes(f.id)
+      ? [...el.querySelectorAll('input:checked')].map(i => i.value)
+      : (el.value && el.value !== 'all' ? [el.value] : []);
   });
-  const s = document.getElementById('filter-search');
-  sel.search = s ? s.value.trim().toLowerCase() : '';
+  sel.search = document.getElementById('filter-search').value.trim().toLowerCase();
   return sel;
 }
 
@@ -4064,124 +3988,86 @@ function readBankSel() {
 function bankMatch(q, sel, skipId) {
   if (q.anulada) return false;
   for (const f of BANK_FILTERS) {
-    if (f.id === skipId) continue;
-    const v = sel[f.id];
-    if (v !== 'all' && !f.test(q, v)) return false;
+    const chosen = sel[f.id];
+    if (f.id !== skipId && chosen.length && !chosen.some(v => f.test(q, v))) return false;
   }
-  if (sel.search) {
-    const hay = `${q.enunciadoAntes || ''} ${q.pergunta} ${q.topico} ${q.disciplina} ${q.area}`.toLowerCase();
-    if (!hay.includes(sel.search)) return false;
-  }
-  return true;
+  if (!sel.search) return true;
+  return `${q.enunciadoAntes || ''} ${q.pergunta} ${q.topico} ${q.disciplina} ${q.area}`.toLowerCase().includes(sel.search);
 }
 
 function getFilteredBankQuestions() {
   const sel = readBankSel();
-  return appState.bankQuestions.filter(q => bankMatch(q, sel, null));
+  return appState.bankQuestions.filter(q => bankMatch(q, sel));
 }
 
-function refreshBankFilterOptions() {
-  const all = appState.bankQuestions;
-  for (let pass = 0; pass < 3; pass++) {
-    const sel = readBankSel();
-    let reset = false;
+function bankValues(f, list) {
+  const values = new Set(list.map(f.val).filter(v => v !== undefined && v !== null && v !== '').map(String));
+  return [...values].sort((a, b) => (f.desc ? -1 : 1) * a.localeCompare(b, 'pt', { numeric: true }));
+}
 
-    BANK_FILTERS.forEach(f => {
-      const el = document.getElementById(f.id);
-      if (!el) return;
-      const pool = all.filter(q => bankMatch(q, sel, f.id)); // respeita todos os OUTROS filtros
-      let opts;
+function refreshBankFilterOptions(changedId) {
+  const all = appState.bankQuestions.filter(q => !q.anulada);
+  const sel = readBankSel();
 
-      if (f.options) {
-        opts = f.options.map(o => {
-          const n = pool.filter(q => f.test(q, o.value)).length;
-          const ok = n > 0 && (!o.needs || pool.some(q => q.idioma === o.needs));
-          return { value: o.value, label: o.label, n, disabled: !ok };
-        });
-      } else {
-        const counts = new Map();
-        pool.forEach(q => {
-          const v = f.val(q);
-          if (v === undefined || v === null || v === '') return;
-          const k = String(v);
-          counts.set(k, (counts.get(k) || 0) + 1);
-        });
-        const keys = [...counts.keys()].sort((a, b) =>
-          f.desc ? b.localeCompare(a, 'pt', { numeric: true }) : a.localeCompare(b, 'pt', { numeric: true }));
-        opts = keys.map(k => ({ value: k, label: f.label ? f.label(k) : k, n: counts.get(k), disabled: false }));
-      }
-
-      opts = opts.filter(o => !o.disabled); // incompatíveis somem da lista
-      const cur = sel[f.id];
-      let valid = cur === 'all' || opts.some(o => o.value === cur);
-
-      // se só a palavra-chave zerou o resultado, mantém a escolha
-      if (!valid && sel.search && all.some(q => bankMatch(q, { ...sel, search: '' }, f.id) && f.test(q, cur))) {
-        const fixed = f.options && f.options.find(o => o.value === cur);
-        opts.push({ value: cur, label: fixed ? fixed.label : (f.label ? f.label(cur) : cur), n: 0 });
-        valid = true;
-      }
-      if (!valid) { sel[f.id] = 'all'; reset = true; }
-
-      const allLabel = !opts.length && pool.length ? 'Não se aplica' : f.all;
-      el.innerHTML =
-        `<option value="all">${escapeHtml(allLabel)} (${pool.length})</option>` +
-        opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)} (${o.n})</option>`).join('');
-      el.value = valid ? cur : 'all';
-      el.disabled = !opts.length;
-    });
-
-    if (!reset) break; // se algo foi zerado, recalcula as outras listas
+  // Combinação impossível: mantém o que acabou de ser escolhido e solta os outros
+  for (const f of BANK_FILTERS) {
+    if (all.some(q => bankMatch(q, { ...sel, search: '' }))) break;
+    if (f.id !== changedId) sel[f.id] = [];
   }
-}
 
-function populateBankFilterOptions() {
-  refreshBankFilterOptions();
-}
+  BANK_FILTERS.forEach(f => {
+    const el = document.getElementById(f.id);
+    const pool = all.filter(q => bankMatch(q, sel, f.id));
+    const count = v => pool.filter(q => f.test(q, v)).length;
+    const label = v => f.label ? f.label(v) : v;
 
-function updateBankFilterCounts() {
-  refreshBankFilterOptions();
-  syncPicks();
-  markExam();
-  const filtered = getFilteredBankQuestions();
-  const btn = document.getElementById('btn-start-bank-quiz');
-  if (!btn) return;
-  btn.textContent = `▶ Gerar Simulado (${filtered.length})`;
-  btn.disabled = filtered.length === 0;
-}
+    if (BANK_MULTI.includes(f.id)) {
+      const values = bankValues(f, all);
+      const key = values.join('|');
+      if (el.dataset.key !== key) {
+        el.dataset.key = key;
+        el.innerHTML = values.map(v =>
+          `<label class="opt"><input type="checkbox" value="${escapeHtml(v)}" /><span>${escapeHtml(label(v))}</span><small></small></label>`).join('');
+      }
+      el.querySelectorAll('input').forEach(input => {
+        const n = count(input.value);
+        input.checked = sel[f.id].includes(input.value);
+        input.disabled = !n && !input.checked;
+        input.parentElement.querySelector('small').textContent = n;
+      });
+      return;
+    }
 
-// Provas em destaque
-function renderExams() {
-  const exams = new Map();
-  appState.bankQuestions.forEach(q => {
-    if (q.anulada || !q.ano) return;
-    const key = `${q.ano}|${q.dia || ''}`;
-    if (!exams.has(key)) exams.set(key, { ano: String(q.ano), dia: String(q.dia || ''), n: 0 });
-    exams.get(key).n++;
+    const opts = (f.options || bankValues(f, pool).map(v => ({ value: v, label: label(v) })))
+      .map(o => ({ ...o, n: count(o.value) }))
+      .filter(o => o.n && (!o.needs || pool.some(q => q.idioma === o.needs)));
+    let cur = sel[f.id][0];
+    if (cur && !opts.some(o => o.value === cur)) {
+      if (sel.search) {
+        const fixed = (f.options || []).find(o => o.value === cur);
+        opts.push({ value: cur, label: fixed ? fixed.label : label(cur), n: 0 });
+      } else {
+        sel[f.id] = [];
+        cur = '';
+      }
+    }
+    const allLabel = !opts.length && pool.length ? 'Não se aplica' : f.all;
+    el.innerHTML = `<option value="all">${escapeHtml(allLabel)} (${pool.length})</option>` +
+      opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)} (${o.n})</option>`).join('');
+    el.value = cur || 'all';
+    el.disabled = !opts.length;
   });
-  const list = [...exams.values()].sort((a, b) => Number(b.ano) - Number(a.ano) || a.dia.localeCompare(b.dia));
-  document.getElementById('bank-exams').innerHTML = list.map(e => `
-    <button type="button" class="exam" aria-pressed="false" data-ano="${escapeHtml(e.ano)}" data-dia="${escapeHtml(e.dia)}" onclick="chooseExam(this)">
-      <strong>${escapeHtml(e.ano)}</strong>
-      <span>${e.dia ? 'Dia ' + escapeHtml(e.dia) : 'ENEM'}</span>
-      <small>${e.n} ${e.n === 1 ? 'questão' : 'questões'}</small>
-    </button>`).join('') || '<p class="note">Nenhuma prova carregada ainda.</p>';
 }
 
-function chooseExam(btn) {
-  const wasOn = btn.getAttribute('aria-pressed') === 'true';
-  resetBankFilters();
-  if (wasOn) return;
-  document.getElementById('filter-ano').value = btn.dataset.ano;
-  document.getElementById('filter-dia').value = btn.dataset.dia || 'all';
-  updateBankFilterCounts();
-}
-
-function markExam() {
-  const ano = document.getElementById('filter-ano').value;
-  const dia = document.getElementById('filter-dia').value;
-  document.querySelectorAll('.exam').forEach(b =>
-    b.setAttribute('aria-pressed', String(b.dataset.ano === ano && (b.dataset.dia || 'all') === dia)));
+function updateBankFilterCounts(changedId) {
+  refreshBankFilterOptions(changedId);
+  syncPicks();
+  const total = getFilteredBankQuestions().length;
+  const limit = document.getElementById('filter-limit').value;
+  const n = limit === 'all' ? total : Math.min(total, Number(limit));
+  const btn = document.getElementById('btn-start-bank-quiz');
+  btn.textContent = n < total ? `▶ Gerar simulado (${n} de ${total})` : `▶ Gerar simulado (${total})`;
+  btn.disabled = total === 0;
 }
 
 // Caixas de seleção do site (o select original guarda o valor)
@@ -4236,10 +4122,11 @@ function openPick(sel) {
   pickMenu.hidden = false;
 
   const r = btn.getBoundingClientRect();
-  pickMenu.style.width = r.width + 'px';
+  const w = Math.min(Math.max(r.width, 280), document.documentElement.clientWidth - 24);
+  pickMenu.style.width = w + 'px';
   const h = pickMenu.offsetHeight;
   const above = innerHeight - r.bottom < h + 12 && r.top > h + 90;
-  pickMenu.style.left = r.left + scrollX + 'px';
+  pickMenu.style.left = Math.min(r.left, document.documentElement.clientWidth - w - 12) + scrollX + 'px';
   pickMenu.style.top = (above ? r.top - h - 6 : r.bottom + 6) + scrollY + 'px';
 
   const item = pickMenu.children[Math.max(0, sel.selectedIndex)];
@@ -4282,16 +4169,14 @@ document.addEventListener('pointerdown', e => {
 window.addEventListener('resize', () => closePick());
 
     function resetBankFilters() {
-       ['filter-area', 'filter-disciplina', 'filter-ano', 'filter-dia', 'filter-idioma', 'filter-topico', 'filter-media', 'filter-status', 'filter-dificuldade'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = 'all';
+      BANK_FILTERS.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (BANK_MULTI.includes(f.id)) el.querySelectorAll('input').forEach(i => { i.checked = false; });
+        else el.value = 'all';
       });
-      const searchEl = document.getElementById('filter-search');
-      if (searchEl) searchEl.value = '';
+      document.getElementById('filter-search').value = '';
       updateBankFilterCounts();
     }
-	
-    function sortByExamOrder(list) {
       const keyOf = (q, i) => {
         const m = String(q.id).match(/-d(\d)-q(\d+)(?:-(es|en))?$/);
         return m
@@ -4325,12 +4210,14 @@ window.addEventListener('resize', () => closePick());
         }
       }
 
-      const area = document.getElementById('filter-area').value;
-      const disc = document.getElementById('filter-disciplina').value;
-      const ano = document.getElementById('filter-ano').value;
-      const dia = document.getElementById('filter-dia').value;
-      const idioma = document.getElementById('filter-idioma').value;
-      const topico = document.getElementById('filter-topico').value;
+      const sel = readBankSel();
+      const chosen = id => sel[id].join(', ') || 'all';
+      const area = chosen('filter-area');
+      const disc = chosen('filter-disciplina');
+      const ano = chosen('filter-ano');
+      const dia = chosen('filter-dia');
+      const idioma = chosen('filter-idioma');
+      const topico = chosen('filter-topico');
 
       const parts = [];
       if (area !== 'all') parts.push(area);
@@ -4347,7 +4234,7 @@ window.addEventListener('resize', () => closePick());
         : `Simulado geral (${selected.length} questões)`) + ` • ${stamp}`;
 
       const moduleObj = {
-        materia: disc !== 'all' ? disc : (area !== 'all' ? area : 'ENEM'),
+        materia: disc !== 'all' ? disc : (sel['filter-area'].length === 1 ? area : 'ENEM'),
         modulo: moduleTitle,
         descricao: 'Simulado gerado dinamicamente a partir do Estoque de Questões.',
         shuffleOpts: { shuffleQ, shuffleA },
@@ -4478,8 +4365,16 @@ function restoreAutosave() {
   if (raw) restoreProfileFromText(raw, { fromAutosave: true });
 }
 
+// Se outra aba excluir o perfil, esta também zera em vez de regravar
+window.addEventListener('storage', e => {
+  if (e.key !== AUTOSAVE_KEY || e.newValue !== null) return;
+  clearTimeout(autosaveTimer);
+  autosaveBlocked = true;
+  location.reload();
+});
+
 async function clearAutosave() {
-  if (!await ask('Apagar o progresso salvo?', 'O progresso guardado neste navegador será apagado. O arquivo .json que você exportou continua intacto.', 'Apagar progresso', true)) return;
+  if (!await ask('Excluir perfil e progresso?', 'Perfil, estatísticas, simulados e módulos serão apagados deste navegador. Para recuperar tudo depois, você precisa ter um backup .json exportado.', 'Excluir tudo', true)) return;, 'O progresso guardado neste navegador será apagado. O arquivo .json que você exportou continua intacto.', 'Apagar progresso', true)) return;
   clearTimeout(autosaveTimer);
   autosaveBlocked = true; // impede o pagehide de regravar o que acabou de ser apagado
   try { [AUTOSAVE_KEY, ...LEGACY_AUTOSAVE_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {}
