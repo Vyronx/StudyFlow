@@ -4177,7 +4177,8 @@ window.addEventListener('resize', () => closePick());
       document.getElementById('filter-search').value = '';
       updateBankFilterCounts();
     }
-      const keyOf = (q, i) => {
+         function sortByExamOrder(list) {
+        const keyOf = (q, i) => {
         const m = String(q.id).match(/-d(\d)-q(\d+)(?:-(es|en))?$/);
         return m
           ? [q.ano || 0, +m[1], m[3] ? 0 : 1, m[3] || '', +m[2], i]
@@ -4374,7 +4375,7 @@ window.addEventListener('storage', e => {
 });
 
 async function clearAutosave() {
-  if (!await ask('Excluir perfil e progresso?', 'Perfil, estatísticas, simulados e módulos serão apagados deste navegador. Para recuperar tudo depois, você precisa ter um backup .json exportado.', 'Excluir tudo', true)) return;, 'O progresso guardado neste navegador será apagado. O arquivo .json que você exportou continua intacto.', 'Apagar progresso', true)) return;
+    if (!await ask('Excluir perfil e progresso?', 'Perfil, estatísticas, simulados e módulos serão apagados deste navegador. Para recuperar tudo depois, você precisa ter um backup .json exportado.', 'Excluir tudo', true)) return;
   clearTimeout(autosaveTimer);
   autosaveBlocked = true; // impede o pagehide de regravar o que acabou de ser apagado
   try { [AUTOSAVE_KEY, ...LEGACY_AUTOSAVE_KEYS].forEach(k => localStorage.removeItem(k)); } catch (e) {}
