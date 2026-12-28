@@ -158,6 +158,38 @@
     details[open] > summary::after { transform:rotate(225deg); }
     details:has(#bank-manifest-list.hidden) { display:none; }
 
+    /* Provas disponíveis */
+    .exams { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:12px; }
+    .exam { padding:16px 18px; border:2px solid transparent; border-radius:18px; background:var(--hero); text-align:left;
+      transition:background-color .2s, border-color .2s; }
+    .exam strong { display:block; font-size:28px; font-weight:900; line-height:1.15; }
+    .exam span { display:block; font-size:15px; font-weight:750; }
+    .exam small { display:block; margin-top:4px; font-size:13px; color:#34413D; }
+    .exam:hover { border-color:var(--brand); }
+    .exam[aria-pressed="true"] { background:var(--brand); color:#fff; }
+    .exam[aria-pressed="true"] small { color:#fff; }
+
+    /* Caixas de seleção do site */
+    .field select.pick-src { display:none; }
+    .pick { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:48px; margin-top:6px;
+      padding:10px 20px 10px 16px; border:1px solid #B9C7C0; border-radius:14px; background:#fff; color:var(--ink);
+      font-size:16px; font-weight:600; text-align:left; transition:border-color .2s, background-color .2s; }
+    .pick span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .pick::after { content:''; flex-shrink:0; width:8px; height:8px; margin-top:-4px; border:solid var(--brand);
+      border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .2s; }
+    .pick:hover:not(:disabled), .pick[aria-expanded="true"] { border-color:var(--brand); }
+    .pick[aria-expanded="true"]::after { margin-top:4px; transform:rotate(225deg); }
+    .pick:disabled { background:#F6F8F7; color:var(--muted); cursor:not-allowed; }
+    .pick:disabled::after { opacity:.35; }
+    #pick { position:absolute; z-index:25; max-height:320px; overflow-y:auto; overscroll-behavior:contain; padding:6px;
+      border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 14px 36px rgba(18,63,48,.18); }
+    #pick button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:44px;
+      padding:8px 12px; border-radius:11px; font-size:15px; font-weight:600; line-height:1.35; text-align:left; }
+    #pick small { font-size:13px; color:var(--muted); }
+    #pick button:hover, #pick button:focus { background:var(--soft); outline:none; }
+    #pick button:focus-visible { box-shadow:inset 0 0 0 2px var(--brand); }
+    #pick button[aria-selected="true"] { background:var(--hero); color:var(--dark); font-weight:800; }
+
     /* Diálogo do site */
     #ask { width:min(420px, calc(100vw - 32px)); margin:auto; padding:26px; border:0; border-radius:20px; background:#fff; color:var(--ink); }
     #ask[open] { animation:fadeIn .25s var(--ease); }
@@ -294,24 +326,29 @@
           <h2>Questões do ENEM</h2>
           <p id="bank-summary-subtitle" class="note"></p>
         </div>
+        <div>
+          <h3 class="text-sm">Provas disponíveis</h3>
+          <div id="bank-exams" class="exams"></div>
+        </div>
+        <h3 class="text-sm pt-4">Monte seu simulado</h3>
         <div class="grid sm:grid-cols-3 gap-3">
+          <label class="field">Ano<select id="filter-ano" onchange="updateBankFilterCounts()"></select></label>
+          <label class="field">Dia da prova<select id="filter-dia" onchange="updateBankFilterCounts()"></select></label>
           <label class="field">Área<select id="filter-area" onchange="updateBankFilterCounts()"></select></label>
           <label class="field">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts()"></select></label>
           <label class="field">Tema<select id="filter-topico" onchange="updateBankFilterCounts()"></select></label>
+          <label class="field">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts()"></select></label>
         </div>
         <details>
           <summary>Mais filtros</summary>
           <div class="grid sm:grid-cols-3 gap-3 mt-2">
-            <label class="field">Ano<select id="filter-ano" onchange="updateBankFilterCounts()"></select></label>
-            <label class="field">Dia da prova<select id="filter-dia" onchange="updateBankFilterCounts()"></select></label>
-            <label class="field">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts()"></select></label>
             <label class="field">Formato<select id="filter-media" onchange="updateBankFilterCounts()"></select></label>
             <label class="field">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts()"></select></label>
             <label class="field">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts()"></select></label>
             <label class="field sm:col-span-3">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo, circuito, Vargas" /></label>
           </div>
-          <button class="btn mt-3" onclick="resetBankFilters()">Limpar filtros</button>
         </details>
+        <button class="btn" onclick="resetBankFilters()">Limpar filtros</button>
         <div class="grid sm:grid-cols-3 gap-3 items-end pt-4 border-t border-slate-200">
           <label class="field">Quantidade
             <select id="filter-limit">
@@ -3923,7 +3960,7 @@ async function tryLoadRepoManifest(manualTrigger = false) {
       const sourcesEl = document.getElementById('bank-sources-list');
 
       if (total === 0) {
-        summaryEl.textContent = 'Nenhuma questão carregada ainda. Selecione um pacote acima ou clique em "Testar Estoque Exemplo".';
+        summaryEl.textContent = 'Nenhuma questão carregada ainda. Escolha um pacote no fim da página ou clique em "Testar Estoque Exemplo".';
         sourcesEl.classList.add('hidden');
       } else {
         const unseen = appState.bankQuestions.filter(q => !appState.questionStats[getQuestionKey(q)]).length;
@@ -3938,6 +3975,7 @@ async function tryLoadRepoManifest(manualTrigger = false) {
           appState.bankSources.map(s => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(s)}</span>`).join('');
       }
 
+      renderExams();
       populateBankFilterOptions();
       updateBankFilterCounts();
     }
@@ -4073,16 +4111,24 @@ function refreshBankFilterOptions() {
         opts = keys.map(k => ({ value: k, label: f.label ? f.label(k) : k, n: counts.get(k), disabled: false }));
       }
 
+      opts = opts.filter(o => !o.disabled); // incompatíveis somem da lista
       const cur = sel[f.id];
-      const valid = cur === 'all' || opts.some(o => o.value === cur && !o.disabled);
+      let valid = cur === 'all' || opts.some(o => o.value === cur);
+
+      // se só a palavra-chave zerou o resultado, mantém a escolha
+      if (!valid && sel.search && all.some(q => bankMatch(q, { ...sel, search: '' }, f.id) && f.test(q, cur))) {
+        const fixed = f.options && f.options.find(o => o.value === cur);
+        opts.push({ value: cur, label: fixed ? fixed.label : (f.label ? f.label(cur) : cur), n: 0 });
+        valid = true;
+      }
       if (!valid) { sel[f.id] = 'all'; reset = true; }
 
+      const allLabel = !opts.length && pool.length ? 'Não se aplica' : f.all;
       el.innerHTML =
-        `<option value="all">${escapeHtml(f.all)} (${pool.length})</option>` +
-        opts.map(o => `<option value="${escapeHtml(o.value)}"${o.disabled ? ' disabled' : ''}>${escapeHtml(o.label)} (${o.n})</option>`).join('');
+        `<option value="all">${escapeHtml(allLabel)} (${pool.length})</option>` +
+        opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)} (${o.n})</option>`).join('');
       el.value = valid ? cur : 'all';
-      el.disabled = opts.every(o => o.disabled); // nada aplicável: trava o filtro
-      el.classList.toggle('opacity-50', el.disabled);
+      el.disabled = !opts.length;
     });
 
     if (!reset) break; // se algo foi zerado, recalcula as outras listas
@@ -4095,12 +4141,145 @@ function populateBankFilterOptions() {
 
 function updateBankFilterCounts() {
   refreshBankFilterOptions();
+  syncPicks();
+  markExam();
   const filtered = getFilteredBankQuestions();
   const btn = document.getElementById('btn-start-bank-quiz');
   if (!btn) return;
   btn.textContent = `▶ Gerar Simulado (${filtered.length})`;
   btn.disabled = filtered.length === 0;
 }
+
+// Provas em destaque
+function renderExams() {
+  const exams = new Map();
+  appState.bankQuestions.forEach(q => {
+    if (q.anulada || !q.ano) return;
+    const key = `${q.ano}|${q.dia || ''}`;
+    if (!exams.has(key)) exams.set(key, { ano: String(q.ano), dia: String(q.dia || ''), n: 0 });
+    exams.get(key).n++;
+  });
+  const list = [...exams.values()].sort((a, b) => Number(b.ano) - Number(a.ano) || a.dia.localeCompare(b.dia));
+  document.getElementById('bank-exams').innerHTML = list.map(e => `
+    <button type="button" class="exam" aria-pressed="false" data-ano="${escapeHtml(e.ano)}" data-dia="${escapeHtml(e.dia)}" onclick="chooseExam(this)">
+      <strong>${escapeHtml(e.ano)}</strong>
+      <span>${e.dia ? 'Dia ' + escapeHtml(e.dia) : 'ENEM'}</span>
+      <small>${e.n} ${e.n === 1 ? 'questão' : 'questões'}</small>
+    </button>`).join('') || '<p class="note">Nenhuma prova carregada ainda.</p>';
+}
+
+function chooseExam(btn) {
+  const wasOn = btn.getAttribute('aria-pressed') === 'true';
+  resetBankFilters();
+  if (wasOn) return;
+  document.getElementById('filter-ano').value = btn.dataset.ano;
+  document.getElementById('filter-dia').value = btn.dataset.dia || 'all';
+  updateBankFilterCounts();
+}
+
+function markExam() {
+  const ano = document.getElementById('filter-ano').value;
+  const dia = document.getElementById('filter-dia').value;
+  document.querySelectorAll('.exam').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.ano === ano && (b.dataset.dia || 'all') === dia)));
+}
+
+// Caixas de seleção do site (o select original guarda o valor)
+const pickMenu = document.createElement('div');
+pickMenu.id = 'pick';
+pickMenu.hidden = true;
+pickMenu.setAttribute('role', 'listbox');
+document.body.appendChild(pickMenu);
+let pickSel = null;
+
+function splitCount(text) {
+  const m = text.trim().match(/^(.*) \((\d+)\)$/);
+  return m ? { name: m[1], n: m[2] } : { name: text.trim(), n: '' };
+}
+
+function syncPicks() {
+  document.querySelectorAll('#view-bank .field select').forEach(sel => {
+    if (!sel.pickBtn) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick';
+      btn.dataset.name = sel.parentElement.firstChild.textContent.trim();
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.appendChild(document.createElement('span'));
+      btn.onclick = () => pickSel === sel ? closePick() : openPick(sel);
+      btn.onkeydown = e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openPick(sel); }
+      };
+      sel.before(btn);
+      sel.classList.add('pick-src');
+      sel.pickBtn = btn;
+    }
+    const opt = sel.selectedOptions[0];
+    const name = opt ? splitCount(opt.textContent).name : '';
+    sel.pickBtn.firstChild.textContent = name;
+    sel.pickBtn.setAttribute('aria-label', `${sel.pickBtn.dataset.name}: ${name}`);
+    sel.pickBtn.disabled = sel.disabled;
+  });
+}
+
+function openPick(sel) {
+  closePick();
+  pickSel = sel;
+  const btn = sel.pickBtn;
+  btn.setAttribute('aria-expanded', 'true');
+  pickMenu.setAttribute('aria-label', btn.dataset.name);
+  pickMenu.innerHTML = [...sel.options].map((o, i) => {
+    const t = splitCount(o.textContent);
+    return `<button type="button" role="option" tabindex="-1" data-i="${i}" aria-selected="${o.selected}"><span>${escapeHtml(t.name)}</span>${t.n ? `<small>${t.n}</small>` : ''}</button>`;
+  }).join('');
+  pickMenu.hidden = false;
+
+  const r = btn.getBoundingClientRect();
+  pickMenu.style.width = r.width + 'px';
+  const h = pickMenu.offsetHeight;
+  const above = innerHeight - r.bottom < h + 12 && r.top > h + 90;
+  pickMenu.style.left = r.left + scrollX + 'px';
+  pickMenu.style.top = (above ? r.top - h - 6 : r.bottom + 6) + scrollY + 'px';
+
+  const item = pickMenu.children[Math.max(0, sel.selectedIndex)];
+  if (item) {
+    item.focus({ preventScroll: true });
+    pickMenu.scrollTop = item.offsetTop - 60;
+  }
+}
+
+function closePick(refocus = false) {
+  if (!pickSel) return;
+  const btn = pickSel.pickBtn;
+  pickSel = null;
+  btn.setAttribute('aria-expanded', 'false');
+  pickMenu.hidden = true;
+  if (refocus) btn.focus({ preventScroll: true });
+}
+
+pickMenu.addEventListener('click', e => {
+  const item = e.target.closest('[data-i]');
+  if (!item || !pickSel) return;
+  const sel = pickSel;
+  sel.selectedIndex = Number(item.dataset.i);
+  closePick(true);
+  sel.dispatchEvent(new Event('change'));
+  syncPicks();
+});
+
+pickMenu.addEventListener('keydown', e => {
+  const items = [...pickMenu.children];
+  const i = items.indexOf(document.activeElement);
+  const to = { ArrowDown: Math.min(i + 1, items.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: items.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); items[to].focus(); }
+  else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closePick(true); }
+});
+
+document.addEventListener('pointerdown', e => {
+  if (pickSel && !pickMenu.contains(e.target) && !pickSel.parentElement.contains(e.target)) closePick();
+});
+window.addEventListener('resize', () => closePick());
 
     function resetBankFilters() {
        ['filter-area', 'filter-disciplina', 'filter-ano', 'filter-dia', 'filter-idioma', 'filter-topico', 'filter-media', 'filter-status', 'filter-dificuldade'].forEach(id => {
