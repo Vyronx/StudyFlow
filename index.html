@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>StudyFlow | Simulados e evolução nos estudos</title>
+  <title>StudyFlow</title>
   <meta name="description" content="Resolva questões, entenda seus erros e acompanhe sua evolução." />
   <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="website" />
@@ -170,6 +170,21 @@
     .opt:hover { border-color:var(--brand); background:var(--soft); }
     .opt:has(input:checked) { border-color:var(--brand); background:var(--hero); color:var(--dark); }
     .opt:has(input:disabled) { border-color:var(--line); background:#F6F8F7; color:var(--muted); cursor:not-allowed; }
+
+    /* Caixas que expandem no ENEM */
+    .fboxes { display:grid; gap:10px; }
+    .fbox { border:1px solid #B9C7C0; border-radius:16px; background:#fff; transition:border-color .2s, background-color .2s; }
+    .fbox > summary { gap:14px; min-height:58px; padding:8px 18px; border-radius:16px; }
+    .fbox > summary:hover { background:var(--soft); }
+    .fbox > summary::after { flex-shrink:0; border-color:var(--brand); }
+    .fbox > summary span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      text-align:right; font-size:15px; font-weight:600; color:var(--muted); }
+    .fbox.on { border-color:var(--brand); background:var(--soft); }
+    .fbox.on > summary span { color:var(--brand); font-weight:800; }
+    .fbox[open] { border-color:var(--brand); background:#fff; box-shadow:0 8px 24px rgba(18,63,48,.1); }
+    .fbox-in { display:grid; gap:18px; padding:8px 18px 20px; }
+    .fbox .opts { display:block; }
+    .fbox .opts > b { display:block; margin-bottom:8px; }
 
     /* Caixas de seleção do site */
     .field select.pick-src { display:none; }
@@ -338,43 +353,64 @@
         </div>
         <div id="bank-msg" class="hidden"></div>
 
-        <div>
-          <div class="opt-rows">
-            <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
-            <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
-            <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Área</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
-          </div>
-          <p class="note">Marque quantas opções quiser. Sem nenhuma marcada, entram todas.</p>
+        <div class="fboxes">
+          <details class="fbox" name="bank-box" id="box-provas">
+            <summary>Provas<span></span></summary>
+            <div class="fbox-in">
+              <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
+              <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
+            </div>
+          </details>
+
+          <details class="fbox" name="bank-box" id="box-materias">
+            <summary>Matérias<span></span></summary>
+            <div class="fbox-in">
+              <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Área</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <label class="field min-w-0">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></select></label>
+                <label class="field min-w-0">Tema<select id="filter-topico" onchange="updateBankFilterCounts(this.id)"></select></label>
+                <label class="field min-w-0">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts(this.id)"></select></label>
+              </div>
+            </div>
+          </details>
+
+          <details class="fbox" name="bank-box" id="box-tipo">
+            <summary>Tipo de questão<span></span></summary>
+            <div class="fbox-in">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="field min-w-0">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts(this.id)"></select></label>
+                <label class="field min-w-0">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts(this.id)"></select></label>
+                <label class="field min-w-0">Formato<select id="filter-media" onchange="updateBankFilterCounts(this.id)"></select></label>
+                <label class="field min-w-0">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo" /></label>
+              </div>
+            </div>
+          </details>
+
+          <details class="fbox" name="bank-box" id="box-qtd">
+            <summary>Quantidade e ordem<span></span></summary>
+            <div class="fbox-in">
+              <label class="field min-w-0">Quantidade<select id="filter-limit" onchange="updateBankFilterCounts()">
+                <option value="5">5 questões</option>
+                <option value="10" selected>10 questões</option>
+                <option value="15">15 questões</option>
+                <option value="20">20 questões</option>
+                <option value="30">30 questões</option>
+                <option value="45">45 questões (bloco ENEM)</option>
+                <option value="90">90 questões (1 dia ENEM)</option>
+                <option value="180">180 questões (2 dias ENEM)</option>
+                <option value="all">Todas as filtradas</option>
+              </select></label>
+              <div class="flex flex-wrap gap-x-6">
+                <label class="check"><input type="checkbox" id="bank-shuffle-q" onchange="syncBankBoxes()" />Embaralhar questões</label>
+                <label class="check"><input type="checkbox" id="bank-shuffle-a" onchange="syncBankBoxes()" />Embaralhar alternativas</label>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <label class="field min-w-0">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Tema<select id="filter-topico" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Formato<select id="filter-media" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts(this.id)"></select></label>
-          <label class="field min-w-0">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo" /></label>
-          <label class="field min-w-0">Quantidade<select id="filter-limit" onchange="updateBankFilterCounts()">
-              <option value="5">5 questões</option>
-              <option value="10" selected>10 questões</option>
-              <option value="15">15 questões</option>
-              <option value="20">20 questões</option>
-              <option value="30">30 questões</option>
-              <option value="45">45 questões (bloco ENEM)</option>
-              <option value="90">90 questões (1 dia ENEM)</option>
-              <option value="180">180 questões (2 dias ENEM)</option>
-              <option value="all">Todas as filtradas</option>
-            </select></label>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <label class="check"><input type="checkbox" id="bank-shuffle-q" />Embaralhar questões</label>
-          <label class="check"><input type="checkbox" id="bank-shuffle-a" />Embaralhar alternativas</label>
-          <div class="flex flex-wrap gap-2 sm:ml-auto">
-            <button class="btn" onclick="resetBankFilters()">Limpar filtros</button>
-            <button id="btn-start-bank-quiz" class="btn main" onclick="generateQuizFromBank()" disabled>Gerar simulado (0)</button>
-          </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="btn" onclick="resetBankFilters()">Limpar filtros</button>
+          <button id="btn-start-bank-quiz" class="btn main" onclick="generateQuizFromBank()" disabled>Gerar simulado (0)</button>
         </div>
       </div>
 
@@ -3892,7 +3928,7 @@ async function tryLoadRepoManifest(manualTrigger = false) {
       const unseen = stats.filter(st => !st).length;
       const missed = stats.filter(st => st && st.misses > 0).length;
 
-      sourcesEl.textContent = 'Provas disponíveis: ' + appState.bankSources.join(', ');
+      sourcesEl.textContent = 'Provas disponíveis: ENEM ' + [...new Set(list.map(q => q.ano).filter(Boolean))].sort((a, b) => b - a).join(', ');
       sourcesEl.classList.toggle('hidden', !list.length);
       document.getElementById('btn-bank-demo').classList.toggle('hidden', list.length > 0);
       document.getElementById('bank-summary-subtitle').textContent = list.length
@@ -4059,9 +4095,35 @@ function refreshBankFilterOptions(changedId) {
   });
 }
 
+function syncBankBoxes() {
+  const el = id => document.getElementById(id);
+  const short = text => text.replace(/ \(.*\)$/, '');
+  const marked = id => [...el(id).querySelectorAll('input:checked')].map(i => short(i.nextElementSibling.textContent));
+  const picked = id => {
+    const s = el(id);
+    return s.value && s.value !== 'all' ? [short(splitCount(s.selectedOptions[0].textContent).name)] : [];
+  };
+  const show = (id, items, empty) => {
+    const box = el(id);
+    box.querySelector('summary span').textContent = items.join(', ') || empty;
+    box.classList.toggle('on', items.length > 0);
+  };
+  const word = el('filter-search').value.trim();
+
+  show('box-provas', [...marked('filter-ano'), ...marked('filter-dia')], 'Todas');
+  show('box-materias', [...marked('filter-area'), ...picked('filter-disciplina'), ...picked('filter-topico'), ...picked('filter-idioma')], 'Todas');
+  show('box-tipo', [...picked('filter-status'), ...picked('filter-dificuldade'), ...picked('filter-media'), ...(word ? [`"${word}"`] : [])], 'Qualquer');
+
+  const order = [];
+  if (el('bank-shuffle-q').checked) order.push('questões embaralhadas');
+  if (el('bank-shuffle-a').checked) order.push('alternativas embaralhadas');
+  show('box-qtd', [], [short(el('filter-limit').selectedOptions[0].textContent), ...order].join(', '));
+}
+
 function updateBankFilterCounts(changedId) {
   refreshBankFilterOptions(changedId);
   syncPicks();
+  syncBankBoxes();
   const total = getFilteredBankQuestions().length;
   const limit = document.getElementById('filter-limit').value;
   const n = limit === 'all' ? total : Math.min(total, Number(limit));
