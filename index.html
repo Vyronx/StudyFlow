@@ -347,11 +347,12 @@
         <div id="bank-msg" class="hidden"></div>
 
                 <div class="filters">
+                    <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div id="bank-anuladas" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm"></div>
           <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Áreas</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
           <div class="opts" role="group" aria-labelledby="lbl-disciplina"><b id="lbl-disciplina">Disciplinas</b><div id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></div></div>
           <div class="opts" role="group" aria-labelledby="lbl-topico"><b id="lbl-topico">Temas</b><div id="filter-topico" onchange="updateBankFilterCounts(this.id)"></div></div>
-          <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
-          <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
 
           <div class="filters-extra">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -3892,20 +3893,57 @@ async function tryLoadRepoManifest(manualTrigger = false) {
       else if (manualTrigger && (appState.bankManifest || []).length) toast('Provas atualizadas');
     }
 
-    function renderBankView() {
+        function renderBankView() {
       const list = appState.bankQuestions;
+      const valid = list.filter(q => !q.anulada);
+      const nulled = list.length - valid.length;
       const sourcesEl = document.getElementById('bank-sources-list');
-      const stats = list.map(q => appState.questionStats[getQuestionKey(q)]);
+      const stats = valid.map(q => appState.questionStats[getQuestionKey(q)]);
       const unseen = stats.filter(st => !st).length;
       const missed = stats.filter(st => st && st.misses > 0).length;
+      const nulledText = nulled
+        ? ` (${valid.length} disponíveis e ${nulled} ${nulled === 1 ? 'anulada' : 'anuladas'})`
+        : '';
 
       sourcesEl.textContent = 'Provas disponíveis: ENEM ' + [...new Set(list.map(q => q.ano).filter(Boolean))].sort((a, b) => b - a).join(', ');
       sourcesEl.classList.toggle('hidden', !list.length);
       document.getElementById('btn-bank-demo').classList.toggle('hidden', list.length > 0);
       document.getElementById('bank-summary-subtitle').textContent = list.length
-        ? `${list.length} questões • ${unseen} inéditas • ${missed} com erros`
+        ? `${list.length} questões${nulledText} • ${unseen} inéditas • ${missed} com erros`
         : 'Nenhuma questão carregada ainda.';
+      renderNulledNotice(list);
       updateBankFilterCounts();
+    }
+
+    // Explica por que questões anuladas não entram na contagem dos filtros
+    function renderNulledNotice(list) {
+      const el = document.getElementById('bank-anuladas');
+      const nulled = list.filter(q => q.anulada);
+      el.classList.toggle('hidden', !nulled.length);
+      if (!nulled.length) {
+        el.innerHTML = '';
+        return;
+      }
+
+      const change = items => `${items.filter(q => !q.anulada).length} questões em vez de ${items.length}`;
+      const lines = nulled.map(q => {
+        const num = String(q.id).match(/-q(\d+)/);
+        const where = [q.ano && `ENEM ${q.ano}`, q.dia && `Dia ${q.dia}`, q.disciplina, num && `questão ${Number(num[1])}`];
+        return `<li>${escapeHtml(where.filter(Boolean).join(', '))}</li>`;
+      }).join('');
+
+      const counts = [...new Set(nulled.map(q => q.ano).filter(Boolean))].map(ano => {
+        const year = list.filter(q => q.ano === ano);
+        const days = [...new Set(nulled.filter(q => q.ano === ano && q.dia).map(q => q.dia))].sort();
+        const dayText = days.map(dia => `o Dia ${dia} tem ${change(year.filter(q => q.dia === dia))}`);
+        return `<p class="mt-2">No ENEM ${ano}, ${[...dayText, `o ano tem ${change(year)}`].join(' e ')}.</p>`;
+      }).join('');
+
+      el.innerHTML = `
+        <strong>${nulled.length === 1 ? 'Por que falta 1 questão?' : `Por que faltam ${nulled.length} questões?`}</strong>
+        <p class="mt-1">Questões anuladas ficam fora dos filtros e dos simulados porque não têm uma resposta correta válida.</p>
+        <ul class="mt-2 list-disc pl-5">${lines}</ul>
+        ${counts}`;
     }
 
     function fillSelectKeepingValue(selectId, defaultLabel, items) {
