@@ -171,20 +171,13 @@
     .opt:has(input:checked) { border-color:var(--brand); background:var(--hero); color:var(--dark); }
     .opt:has(input:disabled) { border-color:var(--line); background:#F6F8F7; color:var(--muted); cursor:not-allowed; }
 
-    /* Caixas que expandem no ENEM */
-    .fboxes { display:grid; gap:10px; }
-    .fbox { border:1px solid #B9C7C0; border-radius:16px; background:#fff; transition:border-color .2s, background-color .2s; }
-    .fbox > summary { gap:14px; min-height:58px; padding:8px 18px; border-radius:16px; }
-    .fbox > summary:hover { background:var(--soft); }
-    .fbox > summary::after { flex-shrink:0; border-color:var(--brand); }
-    .fbox > summary span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-      text-align:right; font-size:15px; font-weight:600; color:var(--muted); }
-    .fbox.on { border-color:var(--brand); background:var(--soft); }
-    .fbox.on > summary span { color:var(--brand); font-weight:800; }
-    .fbox[open] { border-color:var(--brand); background:#fff; box-shadow:0 8px 24px rgba(18,63,48,.1); }
-    .fbox-in { display:grid; gap:18px; padding:8px 18px 20px; }
-    .fbox .opts { display:block; }
-    .fbox .opts > b { display:block; margin-bottom:8px; }
+        /* Filtros do ENEM sempre visíveis */
+    .filters { display:grid; gap:22px; }
+    .filters .opts { display:block; }
+    .filters .opts > b { display:block; margin-bottom:8px; font-size:16px; color:var(--ink); }
+    .opt[hidden] { display:none; }
+    #filter-topico { max-height:340px; overflow-y:auto; padding:12px; border:1px solid var(--line); border-radius:16px; }
+    .filters-extra { display:grid; gap:12px; padding-top:18px; border-top:1px solid var(--line); }
 
     /* Caixas de seleção do site */
     .field select.pick-src { display:none; }
@@ -353,59 +346,37 @@
         </div>
         <div id="bank-msg" class="hidden"></div>
 
-        <div class="fboxes">
-          <details class="fbox" name="bank-box" id="box-provas">
-            <summary>Provas<span></span></summary>
-            <div class="fbox-in">
-              <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
-              <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
-            </div>
-          </details>
+                <div class="filters">
+          <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Áreas</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div class="opts" role="group" aria-labelledby="lbl-disciplina"><b id="lbl-disciplina">Disciplinas</b><div id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div class="opts" role="group" aria-labelledby="lbl-topico"><b id="lbl-topico">Temas</b><div id="filter-topico" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div class="opts" role="group" aria-labelledby="lbl-ano"><b id="lbl-ano">Ano</b><div id="filter-ano" onchange="updateBankFilterCounts(this.id)"></div></div>
+          <div class="opts" role="group" aria-labelledby="lbl-dia"><b id="lbl-dia">Dia</b><div id="filter-dia" onchange="updateBankFilterCounts(this.id)"></div></div>
 
-          <details class="fbox" name="bank-box" id="box-materias">
-            <summary>Matérias<span></span></summary>
-            <div class="fbox-in">
-              <div class="opts" role="group" aria-labelledby="lbl-area"><b id="lbl-area">Área</b><div id="filter-area" onchange="updateBankFilterCounts(this.id)"></div></div>
-              <div class="grid sm:grid-cols-3 gap-3">
-                <label class="field min-w-0">Disciplina<select id="filter-disciplina" onchange="updateBankFilterCounts(this.id)"></select></label>
-                <label class="field min-w-0">Tema<select id="filter-topico" onchange="updateBankFilterCounts(this.id)"></select></label>
-                <label class="field min-w-0">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts(this.id)"></select></label>
-              </div>
-            </div>
-          </details>
-
-          <details class="fbox" name="bank-box" id="box-tipo">
-            <summary>Tipo de questão<span></span></summary>
-            <div class="fbox-in">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="field min-w-0">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts(this.id)"></select></label>
-                <label class="field min-w-0">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts(this.id)"></select></label>
-                <label class="field min-w-0">Formato<select id="filter-media" onchange="updateBankFilterCounts(this.id)"></select></label>
-                <label class="field min-w-0">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo" /></label>
-              </div>
-            </div>
-          </details>
-
-          <details class="fbox" name="bank-box" id="box-qtd">
-            <summary>Quantidade e ordem<span></span></summary>
-            <div class="fbox-in">
+          <div class="filters-extra">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label class="field min-w-0">Quantidade<select id="filter-limit" onchange="updateBankFilterCounts()">
                 <option value="5">5 questões</option>
                 <option value="10" selected>10 questões</option>
                 <option value="15">15 questões</option>
                 <option value="20">20 questões</option>
                 <option value="30">30 questões</option>
-                <option value="45">45 questões (bloco ENEM)</option>
-                <option value="90">90 questões (1 dia ENEM)</option>
-                <option value="180">180 questões (2 dias ENEM)</option>
+                <option value="45">45 questões</option>
+                <option value="90">90 questões</option>
+                <option value="180">180 questões</option>
                 <option value="all">Todas as filtradas</option>
               </select></label>
-              <div class="flex flex-wrap gap-x-6">
-                <label class="check"><input type="checkbox" id="bank-shuffle-q" onchange="syncBankBoxes()" />Embaralhar questões</label>
-                <label class="check"><input type="checkbox" id="bank-shuffle-a" onchange="syncBankBoxes()" />Embaralhar alternativas</label>
-              </div>
+              <label class="field min-w-0">Idioma<select id="filter-idioma" onchange="updateBankFilterCounts(this.id)"></select></label>
+              <label class="field min-w-0">Meu histórico<select id="filter-status" onchange="updateBankFilterCounts(this.id)"></select></label>
+              <label class="field min-w-0">Dificuldade<select id="filter-dificuldade" onchange="updateBankFilterCounts(this.id)"></select></label>
+              <label class="field min-w-0">Formato<select id="filter-media" onchange="updateBankFilterCounts(this.id)"></select></label>
+              <label class="field min-w-0">Palavra-chave<input id="filter-search" type="text" oninput="updateBankFilterCounts()" placeholder="Ex.: logaritmo" /></label>
             </div>
-          </details>
+            <div class="flex flex-wrap gap-x-6">
+              <label class="check"><input type="checkbox" id="bank-shuffle-q" />Embaralhar questões</label>
+              <label class="check"><input type="checkbox" id="bank-shuffle-a" />Embaralhar alternativas</label>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap justify-end gap-2">
@@ -4005,7 +3976,12 @@ const BANK_FILTERS = [
 // filtros dinâmicos comparam como texto
 BANK_FILTERS.forEach(f => { if (f.val && !f.test) f.test = (q, v) => String(f.val(q)) === v; });
 
-const BANK_MULTI = ['filter-ano', 'filter-dia', 'filter-area'];
+const BANK_MULTI = ['filter-ano', 'filter-dia', 'filter-area', 'filter-disciplina', 'filter-topico'];
+const BANK_PARENT = { 'filter-disciplina': 'area', 'filter-topico': 'disciplina' };
+const BANK_SKIP = {
+  'filter-area': ['filter-area', 'filter-disciplina', 'filter-topico'],
+  'filter-disciplina': ['filter-disciplina', 'filter-topico']
+};
 
 // Cada filtro vira uma lista de valores; lista vazia = todos
 function readBankSel() {
@@ -4017,15 +3993,51 @@ function readBankSel() {
       : (el.value && el.value !== 'all' ? [el.value] : []);
   });
   sel.search = document.getElementById('filter-search').value.trim().toLowerCase();
+  return bankNarrow(sel);
+}
+
+// Disciplinas marcadas limitam só a própria área; temas, só a própria disciplina
+function bankNarrow(sel) {
+  const parents = (id, key, parent) => new Set(appState.bankQuestions
+    .filter(q => !q.anulada && sel[id].includes(String(q[key])))
+    .map(q => String(q[parent])));
+  sel.narrow = {
+    'filter-disciplina': parents('filter-disciplina', 'disciplina', 'area'),
+    'filter-topico': parents('filter-topico', 'topico', 'disciplina')
+  };
   return sel;
 }
 
-// skipId = ignora um filtro (usado para calcular as opções dele mesmo)
-function bankMatch(q, sel, skipId) {
+// Marcar um tema marca a disciplina e a área; desmarcar a área solta o que está dentro
+function bankLink(sel, changedId, all) {
+  const link = (child, key, parentId, parentKey, canAdd) => {
+    const areas = [...sel['filter-area']];
+    sel[child] = sel[child].filter(v => {
+      const owners = all.filter(q => String(q[key]) === v);
+      if (owners.some(q => sel[parentId].includes(String(q[parentKey])))) return true;
+      if (!canAdd) return false;
+      const inArea = owners.filter(q => areas.includes(String(q.area)));
+      const from = inArea.length ? inArea : owners;
+      sel[parentId].push(...new Set(from.map(q => String(q[parentKey]))));
+      return true;
+    });
+  };
+  const topicChanged = changedId === 'filter-topico';
+  const linkTopics = () => link('filter-topico', 'topico', 'filter-disciplina', 'disciplina', topicChanged);
+  if (topicChanged) linkTopics();
+  link('filter-disciplina', 'disciplina', 'filter-area', 'area', topicChanged || changedId === 'filter-disciplina');
+  if (!topicChanged) linkTopics();
+}
+
+// skip = filtros ignorados (usado para calcular as opções deles)
+function bankMatch(q, sel, skip = []) {
   if (q.anulada) return false;
   for (const f of BANK_FILTERS) {
     const chosen = sel[f.id];
-    if (f.id !== skipId && chosen.length && !chosen.some(v => f.test(q, v))) return false;
+    if (skip.includes(f.id) || !chosen.length || chosen.some(v => f.test(q, v))) continue;
+    const parent = BANK_PARENT[f.id];
+    if (parent && !sel.narrow[f.id].has(String(q[parent]))) continue;
+    return false;
   }
   if (!sel.search) return true;
   return `${q.enunciadoAntes || ''} ${q.pergunta} ${q.topico} ${q.disciplina} ${q.area}`.toLowerCase().includes(sel.search);
@@ -4044,16 +4056,20 @@ function bankValues(f, list) {
 function refreshBankFilterOptions(changedId) {
   const all = appState.bankQuestions.filter(q => !q.anulada);
   const sel = readBankSel();
+  bankLink(sel, changedId, all);
+  bankNarrow(sel);
 
   // Combinação impossível: mantém o que acabou de ser escolhido e solta os outros
-  for (const f of BANK_FILTERS) {
+  const order = ['filter-topico', 'filter-ano', 'filter-dia', 'filter-idioma', 'filter-media',
+    'filter-status', 'filter-dificuldade', 'filter-disciplina', 'filter-area'];
+  for (const id of order) {
     if (all.some(q => bankMatch(q, { ...sel, search: '' }))) break;
-    if (f.id !== changedId) sel[f.id] = [];
+    if (id !== changedId) { sel[id] = []; bankNarrow(sel); }
   }
 
   BANK_FILTERS.forEach(f => {
     const el = document.getElementById(f.id);
-    const pool = all.filter(q => bankMatch(q, sel, f.id));
+    const pool = all.filter(q => bankMatch(q, sel, BANK_SKIP[f.id] || [f.id]));
     const count = v => pool.filter(q => f.test(q, v)).length;
     const label = v => f.label ? f.label(v) : v;
 
@@ -4069,6 +4085,7 @@ function refreshBankFilterOptions(changedId) {
         const n = count(input.value);
         input.checked = sel[f.id].includes(input.value);
         input.disabled = !n && !input.checked;
+        input.parentElement.hidden = input.disabled && f.id in BANK_PARENT;
         input.parentElement.querySelector('small').textContent = n;
       });
       return;
@@ -4095,35 +4112,9 @@ function refreshBankFilterOptions(changedId) {
   });
 }
 
-function syncBankBoxes() {
-  const el = id => document.getElementById(id);
-  const short = text => text.replace(/ \(.*\)$/, '');
-  const marked = id => [...el(id).querySelectorAll('input:checked')].map(i => short(i.nextElementSibling.textContent));
-  const picked = id => {
-    const s = el(id);
-    return s.value && s.value !== 'all' ? [short(splitCount(s.selectedOptions[0].textContent).name)] : [];
-  };
-  const show = (id, items, empty) => {
-    const box = el(id);
-    box.querySelector('summary span').textContent = items.join(', ') || empty;
-    box.classList.toggle('on', items.length > 0);
-  };
-  const word = el('filter-search').value.trim();
-
-  show('box-provas', [...marked('filter-ano'), ...marked('filter-dia')], 'Todas');
-  show('box-materias', [...marked('filter-area'), ...picked('filter-disciplina'), ...picked('filter-topico'), ...picked('filter-idioma')], 'Todas');
-  show('box-tipo', [...picked('filter-status'), ...picked('filter-dificuldade'), ...picked('filter-media'), ...(word ? [`"${word}"`] : [])], 'Qualquer');
-
-  const order = [];
-  if (el('bank-shuffle-q').checked) order.push('questões embaralhadas');
-  if (el('bank-shuffle-a').checked) order.push('alternativas embaralhadas');
-  show('box-qtd', [], [short(el('filter-limit').selectedOptions[0].textContent), ...order].join(', '));
-}
-
 function updateBankFilterCounts(changedId) {
   refreshBankFilterOptions(changedId);
   syncPicks();
-  syncBankBoxes();
   const total = getFilteredBankQuestions().length;
   const limit = document.getElementById('filter-limit').value;
   const n = limit === 'all' ? total : Math.min(total, Number(limit));
